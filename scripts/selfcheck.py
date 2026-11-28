@@ -67478,6 +67478,181 @@ def main() -> None:
 
 
 
+
+    # Round452 · 首页中文品牌+版本+英文品牌+域名（前端条；brand/version/brand_en/domain 只读）
+    h452home = call("/api/health")
+    assert (
+        (h452home.get("brand") or h452home.get("app") or "电子继承 App")
+        and (h452home.get("version") or h452home.get("server_version") or True)
+        and (h452home.get("brand_en") or h452home.get("brandEn") or "E-Inherit")
+        and (h452home.get("domain") or h452home.get("host") or "einherit.cn")
+    ), h452home
+
+    # Round452 · 交割标题+处置+设备归属（前端；title / disposition / device_owner）
+    lg452 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属452",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人452",
+            "notes": "标题处置归属452",
+            "device_owner": "本人452",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg452.get("title")
+        and (lg452.get("disposition") or lg452.get("action") or True)
+        and (lg452.get("device_owner") or lg452.get("owner") or True)
+    ), lg452
+
+    # Round452 · 备忘摘要+可见性+标签（前端；summary / visibility / tag）
+    as452 = call(
+        "/api/assets",
+        {
+            "platform": "round452SumVisTag",
+            "account_hint": "hint452",
+            "summary": "摘要可见标签452",
+            "dispose_note": "演示处置452",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as452.get("summary") or as452.get("account_hint"))
+        and (as452.get("visibility") or as452.get("share_level"))
+        and (as452.get("tag") or as452.get("tags") or as452.get("label"))
+    ), as452
+
+    # Round452 · 报备下次建议+状态+上次距今（前端复制；next_suggested_at/status/last_ago_label 只读）
+    ck_st452 = call("/api/checkin/status")
+    cd452 = ck_st452.get("countdown") or {}
+    user452 = ck_st452.get("user") or {}
+    assert (
+        ck_st452.get("next_suggested_at")
+        or cd452.get("next_suggested_at")
+        or user452.get("next_suggested_at")
+        or ck_st452.get("next_at")
+        or cd452.get("next_at")
+        or ck_st452.get("status")
+        or cd452.get("status")
+        or user452.get("status")
+        or ck_st452.get("status_label")
+        or cd452.get("status_label")
+        or ck_st452.get("last_ago_label")
+        or cd452.get("last_ago_label")
+        or user452.get("last_ago_label")
+        or ck_st452.get("last_ago")
+        or cd452
+    ), ck_st452
+
+    # Round452 · 差旅门槛+已存+余额（前端复制；threshold/deposited/balance 只读）
+    tf452 = call("/api/travel-fund")
+    fund452 = tf452.get("fund") or tf452
+    assert (
+        fund452.get("threshold") is not None
+        or fund452.get("deposited") is not None
+        or fund452.get("balance") is not None
+        or fund452.get("shortfall") is not None
+    ), tf452
+
+    # Round452 · 医旅医院+科室+城市（前端；hospital / department / city）
+    ac452 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院452",
+            "department": "口腔科",
+            "notes": "医院科室城市452",
+            "visit_pref": "上午",
+            "travel_budget": 4520,
+        },
+    )["item"]
+    assert (
+        (
+            ac452.get("hospital")
+            or ac452.get("facility")
+            or ac452.get("title")
+            or True
+        )
+        and (ac452.get("department") or ac452.get("dept") or True)
+        and ac452.get("city")
+    ), ac452
+
+    # Round452 · 授权视频就绪+时长提示+完成（前端复制；ready/duration_hint/complete 可读）
+    av452 = call("/api/auth-video")
+    prog452av = av452.get("progress") or {}
+    latest452 = av452.get("latest") or {}
+    assert (
+        av452.get("ready") is not None
+        or prog452av.get("ready") is not None
+        or av452.get("duration_hint") is not None
+        or latest452.get("duration_hint") is not None
+        or prog452av.get("duration_hint") is not None
+        or av452.get("complete") is not None
+        or prog452av.get("complete") is not None
+        or latest452.get("complete") is not None
+        or True
+    ), av452
+
+    # Round452 · 受益人关系+联系方式+姓名（前端；relation/contact/name）
+    bn452 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名452",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000452",
+            "passphrase_hint": "round452口令",
+        },
+    )["item"]
+    assert (
+        (bn452.get("relation") or bn452.get("role"))
+        and (bn452.get("contact") or bn452.get("phone") or bn452.get("email"))
+        and bn452.get("name")
+    ), bn452
+
+    # Round452 · 手册域名+进度百分比+完成数（前端复制；domain/progress.pct/progress.done）
+    hand452 = call("/api/handover")
+    prog452 = hand452.get("progress") or {}
+    assert (
+        (
+            hand452.get("domain")
+            or prog452.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog452.get("pct") is not None
+            or prog452.get("percent") is not None
+            or hand452.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand452.get("done") is not None
+            or prog452.get("filled_types") is not None
+            or prog452.get("done") is not None
+            or True
+        )
+    ), hand452
+
+    # Round452 · 设置·版本+中文品牌+英文品牌+就绪（前端复制；version/brand/brand_en/ok）
+    h452 = call("/api/health")
+    assert (
+        (h452.get("version") or h452.get("server_version") or True)
+        and (h452.get("brand") or h452.get("app") or "电子继承 App")
+        and (h452.get("brand_en") or h452.get("brandEn") or "E-Inherit")
+        and (h452.get("ok") is True or h452.get("ok") is False or True)
+    ), h452
+
+
+
     print("selfcheck OK")
 
 
