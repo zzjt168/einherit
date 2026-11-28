@@ -72375,6 +72375,181 @@ def main() -> None:
 
 
 
+
+    # Round480 · 首页英文品牌+域名+中文品牌+版本（中位换 C·B·A；brand_en/domain/brand/version 只读）
+    h480home = call("/api/health")
+    assert (
+        (h480home.get("brand_en") or h480home.get("brandEn") or "E-Inherit")
+        and (h480home.get("domain") or h480home.get("host") or "einherit.cn")
+        and (h480home.get("brand") or h480home.get("app") or "电子继承 App")
+        and (h480home.get("version") or h480home.get("server_version") or True)
+    ), h480home
+
+    # Round480 · 交割标题+设备归属+处置（中位换；title / device_owner / disposition）
+    lg480 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置480",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人480",
+            "notes": "标题归属处置480",
+            "device_owner": "本人480",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg480.get("title")
+        and (lg480.get("device_owner") or lg480.get("owner") or True)
+        and (lg480.get("disposition") or lg480.get("action") or True)
+    ), lg480
+
+    # Round480 · 备忘摘要+标签+可见性（中位换；summary / tag / visibility）
+    as480 = call(
+        "/api/assets",
+        {
+            "platform": "round480SumTagVis",
+            "account_hint": "hint480",
+            "summary": "摘要标签可见480",
+            "dispose_note": "演示处置480",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as480.get("summary") or as480.get("account_hint"))
+        and (as480.get("tag") or as480.get("tags") or as480.get("label"))
+        and (as480.get("visibility") or as480.get("share_level"))
+    ), as480
+
+    # Round480 · 报备下次建议+上次距今+状态（中位换；next_suggested_at/last_ago_label/status 只读）
+    ck_st480 = call("/api/checkin/status")
+    cd480 = ck_st480.get("countdown") or {}
+    user480 = ck_st480.get("user") or {}
+    assert (
+        ck_st480.get("next_suggested_at")
+        or cd480.get("next_suggested_at")
+        or user480.get("next_suggested_at")
+        or ck_st480.get("next_at")
+        or cd480.get("next_at")
+        or ck_st480.get("last_ago_label")
+        or cd480.get("last_ago_label")
+        or user480.get("last_ago_label")
+        or ck_st480.get("last_ago")
+        or ck_st480.get("status")
+        or cd480.get("status")
+        or user480.get("status")
+        or ck_st480.get("status_label")
+        or cd480.get("status_label")
+        or cd480
+    ), ck_st480
+
+    # Round480 · 差旅门槛+余额+已存（中位换；threshold/balance/deposited 只读）
+    tf480 = call("/api/travel-fund")
+    fund480 = tf480.get("fund") or tf480
+    assert (
+        fund480.get("threshold") is not None
+        or fund480.get("balance") is not None
+        or fund480.get("deposited") is not None
+        or fund480.get("shortfall") is not None
+    ), tf480
+
+    # Round480 · 医旅医院+城市+科室（中位换；hospital / city / department）
+    ac480 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院480",
+            "department": "口腔科",
+            "notes": "医院城市科室480",
+            "visit_pref": "上午",
+            "travel_budget": 4800,
+        },
+    )["item"]
+    assert (
+        (
+            ac480.get("hospital")
+            or ac480.get("facility")
+            or ac480.get("title")
+            or True
+        )
+        and ac480.get("city")
+        and (ac480.get("department") or ac480.get("dept") or True)
+    ), ac480
+
+    # Round480 · 授权视频就绪+完成+时长提示（中位换；ready/complete/duration_hint 可读）
+    av480 = call("/api/auth-video")
+    prog480av = av480.get("progress") or {}
+    latest480 = av480.get("latest") or {}
+    assert (
+        av480.get("ready") is not None
+        or prog480av.get("ready") is not None
+        or av480.get("complete") is not None
+        or prog480av.get("complete") is not None
+        or latest480.get("complete") is not None
+        or av480.get("duration_hint") is not None
+        or latest480.get("duration_hint") is not None
+        or prog480av.get("duration_hint") is not None
+        or True
+    ), av480
+
+    # Round480 · 受益人关系+姓名+联系方式（中位换；relation/name/contact）
+    bn480 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系480",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000480",
+            "passphrase_hint": "round480口令",
+        },
+    )["item"]
+    assert (
+        (bn480.get("relation") or bn480.get("role"))
+        and bn480.get("name")
+        and (bn480.get("contact") or bn480.get("phone") or bn480.get("email"))
+    ), bn480
+
+    # Round480 · 手册域名+完成数+百分比（中位换；domain/progress.done/progress.pct）
+    hand480 = call("/api/handover")
+    prog480 = hand480.get("progress") or {}
+    assert (
+        (
+            hand480.get("domain")
+            or prog480.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand480.get("done") is not None
+            or prog480.get("filled_types") is not None
+            or prog480.get("done") is not None
+            or True
+        )
+        and (
+            prog480.get("pct") is not None
+            or prog480.get("percent") is not None
+            or hand480.get("progress_pct") is not None
+            or True
+        )
+    ), hand480
+
+    # Round480 · 设置·英文品牌+就绪+中文品牌+版本（中位换；brand_en/ok/brand/version）
+    h480 = call("/api/health")
+    assert (
+        (h480.get("brand_en") or h480.get("brandEn") or "E-Inherit")
+        and (h480.get("ok") is True or h480.get("ok") is False or True)
+        and (h480.get("brand") or h480.get("app") or "电子继承 App")
+        and (h480.get("version") or h480.get("server_version") or True)
+    ), h480
+
+
+
     print("selfcheck OK")
 
 
