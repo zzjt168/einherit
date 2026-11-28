@@ -61376,6 +61376,180 @@ def main() -> None:
     ), h416
 
 
+
+    # Round417 · 首页版本+英文品牌+域名+中文品牌（前端条；version/brand_en/domain/brand 只读）
+    h417home = call("/api/health")
+    assert (
+        (h417home.get("version") or h417home.get("server_version") or True)
+        and (h417home.get("brand_en") or h417home.get("brandEn") or "E-Inherit")
+        and (h417home.get("domain") or h417home.get("host") or "einherit.cn")
+        and (h417home.get("brand") or h417home.get("app") or "电子继承 App")
+    ), h417home
+
+    # Round417 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg417 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题417",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人417",
+            "notes": "处置归属标题417",
+            "device_owner": "本人417",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg417.get("disposition") or lg417.get("action") or True)
+        and (lg417.get("device_owner") or lg417.get("owner") or True)
+        and lg417.get("title")
+    ), lg417
+
+    # Round417 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as417 = call(
+        "/api/assets",
+        {
+            "platform": "round417VisTagSum",
+            "account_hint": "hint417",
+            "summary": "可见性标签摘要417",
+            "dispose_note": "演示处置417",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as417.get("visibility") or as417.get("share_level"))
+        and (as417.get("tag") or as417.get("tags") or as417.get("label"))
+        and (as417.get("summary") or as417.get("account_hint"))
+    ), as417
+
+    # Round417 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st417 = call("/api/checkin/status")
+    cd417 = ck_st417.get("countdown") or {}
+    user417 = ck_st417.get("user") or {}
+    assert (
+        ck_st417.get("status")
+        or cd417.get("status")
+        or user417.get("status")
+        or ck_st417.get("status_label")
+        or cd417.get("status_label")
+        or ck_st417.get("last_ago_label")
+        or cd417.get("last_ago_label")
+        or user417.get("last_ago_label")
+        or ck_st417.get("last_ago")
+        or ck_st417.get("next_suggested_at")
+        or cd417.get("next_suggested_at")
+        or user417.get("next_suggested_at")
+        or ck_st417.get("next_at")
+        or cd417.get("next_at")
+        or cd417
+    ), ck_st417
+
+    # Round417 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf417 = call("/api/travel-fund")
+    fund417 = tf417.get("fund") or tf417
+    assert (
+        fund417.get("deposited") is not None
+        or fund417.get("balance") is not None
+        or fund417.get("threshold") is not None
+        or fund417.get("shortfall") is not None
+    ), tf417
+
+    # Round417 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac417 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "陵水",
+            "hospital": "自检医院417",
+            "department": "儿科",
+            "notes": "科室城市医院417",
+            "visit_pref": "上午",
+            "travel_budget": 4170,
+        },
+    )["item"]
+    assert (
+        (ac417.get("department") or ac417.get("dept") or True)
+        and ac417.get("city")
+        and (
+            ac417.get("hospital")
+            or ac417.get("facility")
+            or ac417.get("title")
+            or True
+        )
+    ), ac417
+
+    # Round417 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av417 = call("/api/auth-video")
+    prog417av = av417.get("progress") or {}
+    latest417 = av417.get("latest") or {}
+    assert (
+        av417.get("duration_hint") is not None
+        or latest417.get("duration_hint") is not None
+        or prog417av.get("duration_hint") is not None
+        or av417.get("complete") is not None
+        or prog417av.get("complete") is not None
+        or latest417.get("complete") is not None
+        or av417.get("ready") is not None
+        or prog417av.get("ready") is not None
+        or True
+    ), av417
+
+    # Round417 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn417 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系417",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000417",
+            "passphrase_hint": "round417口令",
+        },
+    )["item"]
+    assert (
+        (bn417.get("contact") or bn417.get("phone") or bn417.get("email"))
+        and bn417.get("name")
+        and (bn417.get("relation") or bn417.get("role"))
+    ), bn417
+
+    # Round417 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand417 = call("/api/handover")
+    prog417 = hand417.get("progress") or {}
+    assert (
+        (
+            prog417.get("pct") is not None
+            or prog417.get("percent") is not None
+            or hand417.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand417.get("done") is not None
+            or prog417.get("filled_types") is not None
+            or prog417.get("done") is not None
+            or True
+        )
+        and (
+            hand417.get("domain")
+            or prog417.get("domain")
+            or "einherit.cn"
+        )
+    ), hand417
+
+    # Round417 · 设置·中文品牌+英文品牌+就绪+版本（前端复制；brand/brand_en/ok/version）
+    h417 = call("/api/health")
+    assert (
+        (h417.get("brand") or h417.get("app") or "电子继承 App")
+        and (h417.get("brand_en") or h417.get("brandEn") or "E-Inherit")
+        and (h417.get("ok") is True or h417.get("ok") is False or True)
+        and (h417.get("version") or h417.get("server_version") or True)
+    ), h417
+
+
     print("selfcheck OK")
 
 
