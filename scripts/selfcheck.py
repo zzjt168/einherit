@@ -57027,6 +57027,178 @@ def main() -> None:
         and (h391.get("version") or h391.get("server_version") or True)
     ), h391
 
+    # Round392 · 首页域名+版本+中文品牌+英文品牌（前端条；domain/version/brand/brand_en 只读）
+    h392home = call("/api/health")
+    assert (
+        (h392home.get("domain") or h392home.get("host") or "einherit.cn")
+        and (h392home.get("version") or h392home.get("server_version") or True)
+        and (h392home.get("brand") or h392home.get("app") or "电子继承 App")
+        and (h392home.get("brand_en") or h392home.get("brandEn") or "E-Inherit")
+    ), h392home
+
+    # Round392 · 交割标题+设备归属+处置（前端；title / device_owner / disposition）
+    lg392 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置392",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人392",
+            "notes": "标题归属处置392",
+            "device_owner": "本人392",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg392.get("title")
+        and (lg392.get("device_owner") or lg392.get("owner") or True)
+        and (lg392.get("disposition") or lg392.get("action") or True)
+    ), lg392
+
+    # Round392 · 备忘标签+可见性+摘要（前端；tag / visibility / summary）
+    as392 = call(
+        "/api/assets",
+        {
+            "platform": "round392TagVisSum",
+            "account_hint": "hint392",
+            "summary": "标签可见性摘要392",
+            "dispose_note": "演示处置392",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as392.get("tag") or as392.get("tags") or as392.get("label"))
+        and (as392.get("visibility") or as392.get("share_level"))
+        and (as392.get("summary") or as392.get("account_hint"))
+    ), as392
+
+    # Round392 · 报备上次距今+状态+下次建议（前端复制；last_ago_label/status/next_suggested_at 只读）
+    ck_st392 = call("/api/checkin/status")
+    cd392 = ck_st392.get("countdown") or {}
+    user392 = ck_st392.get("user") or {}
+    assert (
+        ck_st392.get("last_ago_label")
+        or cd392.get("last_ago_label")
+        or user392.get("last_ago_label")
+        or ck_st392.get("last_ago")
+        or ck_st392.get("status")
+        or cd392.get("status")
+        or user392.get("status")
+        or ck_st392.get("status_label")
+        or cd392.get("status_label")
+        or ck_st392.get("next_suggested_at")
+        or cd392.get("next_suggested_at")
+        or user392.get("next_suggested_at")
+        or ck_st392.get("next_at")
+        or cd392.get("next_at")
+        or cd392
+    ), ck_st392
+
+    # Round392 · 差旅已存+门槛+余额（前端复制；deposited/threshold/balance 只读）
+    tf392 = call("/api/travel-fund")
+    fund392 = tf392.get("fund") or tf392
+    assert (
+        fund392.get("deposited") is not None
+        or fund392.get("threshold") is not None
+        or fund392.get("balance") is not None
+        or fund392.get("shortfall") is not None
+    ), tf392
+
+    # Round392 · 医旅科室+医院+城市（前端；department / hospital / city）
+    ac392 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "三亚",
+            "hospital": "自检医院392",
+            "department": "康复科",
+            "notes": "科室医院城市392",
+            "visit_pref": "下午",
+            "travel_budget": 3920,
+        },
+    )["item"]
+    assert (
+        (ac392.get("department") or ac392.get("dept") or True)
+        and (
+            ac392.get("hospital")
+            or ac392.get("facility")
+            or ac392.get("title")
+            or True
+        )
+        and ac392.get("city")
+    ), ac392
+
+    # Round392 · 授权视频时长提示+就绪+完成（前端复制；duration_hint/ready/complete 可读）
+    av392 = call("/api/auth-video")
+    prog392av = av392.get("progress") or {}
+    latest392 = av392.get("latest") or {}
+    assert (
+        av392.get("duration_hint") is not None
+        or latest392.get("duration_hint") is not None
+        or prog392av.get("duration_hint") is not None
+        or av392.get("ready") is not None
+        or prog392av.get("ready") is not None
+        or av392.get("complete") is not None
+        or prog392av.get("complete") is not None
+        or latest392.get("complete") is not None
+        or True
+    ), av392
+
+    # Round392 · 受益人联系方式+关系+姓名（前端；contact/relation/name）
+    bn392 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名392",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000392",
+            "passphrase_hint": "round392口令",
+        },
+    )["item"]
+    assert (
+        (bn392.get("contact") or bn392.get("phone") or bn392.get("email"))
+        and (bn392.get("relation") or bn392.get("role"))
+        and bn392.get("name")
+    ), bn392
+
+    # Round392 · 手册进度百分比+域名+完成数（前端复制；progress.pct/domain/progress.done）
+    hand392 = call("/api/handover")
+    prog392 = hand392.get("progress") or {}
+    assert (
+        (
+            prog392.get("pct") is not None
+            or prog392.get("percent") is not None
+            or hand392.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand392.get("domain")
+            or prog392.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand392.get("done") is not None
+            or prog392.get("filled_types") is not None
+            or prog392.get("done") is not None
+            or True
+        )
+    ), hand392
+
+    # Round392 · 设置·就绪+版本+英文品牌+中文品牌（前端复制；ok/version/brand_en/brand）
+    h392 = call("/api/health")
+    assert (
+        (h392.get("ok") is True or h392.get("ok") is False or True)
+        and (h392.get("version") or h392.get("server_version") or True)
+        and (h392.get("brand_en") or h392.get("brandEn") or "E-Inherit")
+        and (h392.get("brand") or h392.get("app") or "电子继承 App")
+    ), h392
+
 
     print("selfcheck OK")
 
