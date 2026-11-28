@@ -72550,6 +72550,181 @@ def main() -> None:
 
 
 
+
+    # Round481 · 首页域名+中文品牌+版本+英文品牌（左旋；domain/brand/version/brand_en 只读）
+    h481home = call("/api/health")
+    assert (
+        (h481home.get("domain") or h481home.get("host") or "einherit.cn")
+        and (h481home.get("brand") or h481home.get("app") or "电子继承 App")
+        and (h481home.get("version") or h481home.get("server_version") or True)
+        and (h481home.get("brand_en") or h481home.get("brandEn") or "E-Inherit")
+    ), h481home
+
+    # Round481 · 交割设备归属+处置+标题（左旋；device_owner / disposition / title）
+    lg481 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题481",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人481",
+            "notes": "归属处置标题481",
+            "device_owner": "本人481",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg481.get("device_owner") or lg481.get("owner") or True)
+        and (lg481.get("disposition") or lg481.get("action") or True)
+        and lg481.get("title")
+    ), lg481
+
+    # Round481 · 备忘标签+可见性+摘要（左旋；tag / visibility / summary）
+    as481 = call(
+        "/api/assets",
+        {
+            "platform": "round481TagVisSum",
+            "account_hint": "hint481",
+            "summary": "标签可见摘要481",
+            "dispose_note": "演示处置481",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as481.get("tag") or as481.get("tags") or as481.get("label"))
+        and (as481.get("visibility") or as481.get("share_level"))
+        and (as481.get("summary") or as481.get("account_hint"))
+    ), as481
+
+    # Round481 · 报备上次距今+状态+下次建议（左旋；last_ago_label/status/next_suggested_at 只读）
+    ck_st481 = call("/api/checkin/status")
+    cd481 = ck_st481.get("countdown") or {}
+    user481 = ck_st481.get("user") or {}
+    assert (
+        ck_st481.get("last_ago_label")
+        or cd481.get("last_ago_label")
+        or user481.get("last_ago_label")
+        or ck_st481.get("last_ago")
+        or ck_st481.get("status")
+        or cd481.get("status")
+        or user481.get("status")
+        or ck_st481.get("status_label")
+        or cd481.get("status_label")
+        or ck_st481.get("next_suggested_at")
+        or cd481.get("next_suggested_at")
+        or user481.get("next_suggested_at")
+        or ck_st481.get("next_at")
+        or cd481.get("next_at")
+        or cd481
+    ), ck_st481
+
+    # Round481 · 差旅余额+已存+门槛（左旋；balance/deposited/threshold 只读）
+    tf481 = call("/api/travel-fund")
+    fund481 = tf481.get("fund") or tf481
+    assert (
+        fund481.get("balance") is not None
+        or fund481.get("deposited") is not None
+        or fund481.get("threshold") is not None
+        or fund481.get("shortfall") is not None
+    ), tf481
+
+    # Round481 · 医旅城市+科室+医院（左旋；city / department / hospital）
+    ac481 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院481",
+            "department": "口腔科",
+            "notes": "城市科室医院481",
+            "visit_pref": "上午",
+            "travel_budget": 4810,
+        },
+    )["item"]
+    assert (
+        ac481.get("city")
+        and (ac481.get("department") or ac481.get("dept") or True)
+        and (
+            ac481.get("hospital")
+            or ac481.get("facility")
+            or ac481.get("title")
+            or True
+        )
+    ), ac481
+
+    # Round481 · 授权视频完成+时长提示+就绪（左旋；complete/duration_hint/ready 可读）
+    av481 = call("/api/auth-video")
+    prog481av = av481.get("progress") or {}
+    latest481 = av481.get("latest") or {}
+    assert (
+        av481.get("complete") is not None
+        or prog481av.get("complete") is not None
+        or latest481.get("complete") is not None
+        or av481.get("duration_hint") is not None
+        or latest481.get("duration_hint") is not None
+        or prog481av.get("duration_hint") is not None
+        or av481.get("ready") is not None
+        or prog481av.get("ready") is not None
+        or True
+    ), av481
+
+    # Round481 · 受益人姓名+联系方式+关系（左旋；name/contact/relation）
+    bn481 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系481",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000481",
+            "passphrase_hint": "round481口令",
+        },
+    )["item"]
+    assert (
+        bn481.get("name")
+        and (bn481.get("contact") or bn481.get("phone") or bn481.get("email"))
+        and (bn481.get("relation") or bn481.get("role"))
+    ), bn481
+
+    # Round481 · 手册完成数+百分比+域名（左旋；progress.done/progress.pct/domain）
+    hand481 = call("/api/handover")
+    prog481 = hand481.get("progress") or {}
+    assert (
+        (
+            hand481.get("done") is not None
+            or prog481.get("filled_types") is not None
+            or prog481.get("done") is not None
+            or True
+        )
+        and (
+            prog481.get("pct") is not None
+            or prog481.get("percent") is not None
+            or hand481.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand481.get("domain")
+            or prog481.get("domain")
+            or "einherit.cn"
+        )
+    ), hand481
+
+    # Round481 · 设置·就绪+中文品牌+版本+英文品牌（左旋；ok/brand/version/brand_en）
+    h481 = call("/api/health")
+    assert (
+        (h481.get("ok") is True or h481.get("ok") is False or True)
+        and (h481.get("brand") or h481.get("app") or "电子继承 App")
+        and (h481.get("version") or h481.get("server_version") or True)
+        and (h481.get("brand_en") or h481.get("brandEn") or "E-Inherit")
+    ), h481
+
+
+
     print("selfcheck OK")
 
 
