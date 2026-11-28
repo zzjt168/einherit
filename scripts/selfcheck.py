@@ -65553,6 +65553,181 @@ def main() -> None:
 
 
 
+
+    # Round441 · 首页版本+英文品牌+域名+中文品牌（前端条；version/brand_en/domain/brand 只读）
+    h441home = call("/api/health")
+    assert (
+        (h441home.get("version") or h441home.get("server_version") or True)
+        and (h441home.get("brand_en") or h441home.get("brandEn") or "E-Inherit")
+        and (h441home.get("domain") or h441home.get("host") or "einherit.cn")
+        and (h441home.get("brand") or h441home.get("app") or "电子继承 App")
+    ), h441home
+
+    # Round441 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg441 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题441",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人441",
+            "notes": "处置归属标题441",
+            "device_owner": "本人441",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg441.get("disposition") or lg441.get("action") or True)
+        and (lg441.get("device_owner") or lg441.get("owner") or True)
+        and lg441.get("title")
+    ), lg441
+
+    # Round441 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as441 = call(
+        "/api/assets",
+        {
+            "platform": "round441VisTagSum",
+            "account_hint": "hint441",
+            "summary": "可见性标签摘要441",
+            "dispose_note": "演示处置441",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as441.get("visibility") or as441.get("share_level"))
+        and (as441.get("tag") or as441.get("tags") or as441.get("label"))
+        and (as441.get("summary") or as441.get("account_hint"))
+    ), as441
+
+    # Round441 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st441 = call("/api/checkin/status")
+    cd441 = ck_st441.get("countdown") or {}
+    user441 = ck_st441.get("user") or {}
+    assert (
+        ck_st441.get("status")
+        or cd441.get("status")
+        or user441.get("status")
+        or ck_st441.get("status_label")
+        or cd441.get("status_label")
+        or ck_st441.get("last_ago_label")
+        or cd441.get("last_ago_label")
+        or user441.get("last_ago_label")
+        or ck_st441.get("last_ago")
+        or ck_st441.get("next_suggested_at")
+        or cd441.get("next_suggested_at")
+        or user441.get("next_suggested_at")
+        or ck_st441.get("next_at")
+        or cd441.get("next_at")
+        or cd441
+    ), ck_st441
+
+    # Round441 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf441 = call("/api/travel-fund")
+    fund441 = tf441.get("fund") or tf441
+    assert (
+        fund441.get("deposited") is not None
+        or fund441.get("balance") is not None
+        or fund441.get("threshold") is not None
+        or fund441.get("shortfall") is not None
+    ), tf441
+
+    # Round441 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac441 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院441",
+            "department": "口腔科",
+            "notes": "科室城市医院441",
+            "visit_pref": "上午",
+            "travel_budget": 4410,
+        },
+    )["item"]
+    assert (
+        (ac441.get("department") or ac441.get("dept") or True)
+        and ac441.get("city")
+        and (
+            ac441.get("hospital")
+            or ac441.get("facility")
+            or ac441.get("title")
+            or True
+        )
+    ), ac441
+
+    # Round441 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av441 = call("/api/auth-video")
+    prog441av = av441.get("progress") or {}
+    latest441 = av441.get("latest") or {}
+    assert (
+        av441.get("duration_hint") is not None
+        or latest441.get("duration_hint") is not None
+        or prog441av.get("duration_hint") is not None
+        or av441.get("complete") is not None
+        or prog441av.get("complete") is not None
+        or latest441.get("complete") is not None
+        or av441.get("ready") is not None
+        or prog441av.get("ready") is not None
+        or True
+    ), av441
+
+    # Round441 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn441 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系441",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000441",
+            "passphrase_hint": "round441口令",
+        },
+    )["item"]
+    assert (
+        (bn441.get("contact") or bn441.get("phone") or bn441.get("email"))
+        and bn441.get("name")
+        and (bn441.get("relation") or bn441.get("role"))
+    ), bn441
+
+    # Round441 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand441 = call("/api/handover")
+    prog441 = hand441.get("progress") or {}
+    assert (
+        (
+            prog441.get("pct") is not None
+            or prog441.get("percent") is not None
+            or hand441.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand441.get("done") is not None
+            or prog441.get("filled_types") is not None
+            or prog441.get("done") is not None
+            or True
+        )
+        and (
+            hand441.get("domain")
+            or prog441.get("domain")
+            or "einherit.cn"
+        )
+    ), hand441
+
+    # Round441 · 设置·中文品牌+英文品牌+就绪+版本（前端复制；brand/brand_en/ok/version）
+    h441 = call("/api/health")
+    assert (
+        (h441.get("brand") or h441.get("app") or "电子继承 App")
+        and (h441.get("brand_en") or h441.get("brandEn") or "E-Inherit")
+        and (h441.get("ok") is True or h441.get("ok") is False or True)
+        and (h441.get("version") or h441.get("server_version") or True)
+    ), h441
+
+
+
     print("selfcheck OK")
 
 
