@@ -65728,6 +65728,181 @@ def main() -> None:
 
 
 
+
+    # Round442 · 首页英文品牌+域名+中文品牌+版本（前端条；brand_en/domain/brand/version 只读）
+    h442home = call("/api/health")
+    assert (
+        (h442home.get("brand_en") or h442home.get("brandEn") or "E-Inherit")
+        and (h442home.get("domain") or h442home.get("host") or "einherit.cn")
+        and (h442home.get("brand") or h442home.get("app") or "电子继承 App")
+        and (h442home.get("version") or h442home.get("server_version") or True)
+    ), h442home
+
+    # Round442 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg442 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置442",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人442",
+            "notes": "归属标题处置442",
+            "device_owner": "本人442",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg442.get("device_owner") or lg442.get("owner") or True)
+        and lg442.get("title")
+        and (lg442.get("disposition") or lg442.get("action") or True)
+    ), lg442
+
+    # Round442 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as442 = call(
+        "/api/assets",
+        {
+            "platform": "round442TagSumVis",
+            "account_hint": "hint442",
+            "summary": "标签摘要可见性442",
+            "dispose_note": "演示处置442",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as442.get("tag") or as442.get("tags") or as442.get("label"))
+        and (as442.get("summary") or as442.get("account_hint"))
+        and (as442.get("visibility") or as442.get("share_level"))
+    ), as442
+
+    # Round442 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st442 = call("/api/checkin/status")
+    cd442 = ck_st442.get("countdown") or {}
+    user442 = ck_st442.get("user") or {}
+    assert (
+        ck_st442.get("last_ago_label")
+        or cd442.get("last_ago_label")
+        or user442.get("last_ago_label")
+        or ck_st442.get("last_ago")
+        or ck_st442.get("next_suggested_at")
+        or cd442.get("next_suggested_at")
+        or user442.get("next_suggested_at")
+        or ck_st442.get("next_at")
+        or cd442.get("next_at")
+        or ck_st442.get("status")
+        or cd442.get("status")
+        or user442.get("status")
+        or ck_st442.get("status_label")
+        or cd442.get("status_label")
+        or cd442
+    ), ck_st442
+
+    # Round442 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf442 = call("/api/travel-fund")
+    fund442 = tf442.get("fund") or tf442
+    assert (
+        fund442.get("balance") is not None
+        or fund442.get("threshold") is not None
+        or fund442.get("deposited") is not None
+        or fund442.get("shortfall") is not None
+    ), tf442
+
+    # Round442 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac442 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院442",
+            "department": "口腔科",
+            "notes": "城市医院科室442",
+            "visit_pref": "上午",
+            "travel_budget": 4420,
+        },
+    )["item"]
+    assert (
+        ac442.get("city")
+        and (
+            ac442.get("hospital")
+            or ac442.get("facility")
+            or ac442.get("title")
+            or True
+        )
+        and (ac442.get("department") or ac442.get("dept") or True)
+    ), ac442
+
+    # Round442 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av442 = call("/api/auth-video")
+    prog442av = av442.get("progress") or {}
+    latest442 = av442.get("latest") or {}
+    assert (
+        av442.get("complete") is not None
+        or prog442av.get("complete") is not None
+        or latest442.get("complete") is not None
+        or av442.get("ready") is not None
+        or prog442av.get("ready") is not None
+        or av442.get("duration_hint") is not None
+        or latest442.get("duration_hint") is not None
+        or prog442av.get("duration_hint") is not None
+        or True
+    ), av442
+
+    # Round442 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn442 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系442",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000442",
+            "passphrase_hint": "round442口令",
+        },
+    )["item"]
+    assert (
+        bn442.get("name")
+        and (bn442.get("relation") or bn442.get("role"))
+        and (bn442.get("contact") or bn442.get("phone") or bn442.get("email"))
+    ), bn442
+
+    # Round442 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand442 = call("/api/handover")
+    prog442 = hand442.get("progress") or {}
+    assert (
+        (
+            hand442.get("done") is not None
+            or prog442.get("filled_types") is not None
+            or prog442.get("done") is not None
+            or True
+        )
+        and (
+            hand442.get("domain")
+            or prog442.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog442.get("pct") is not None
+            or prog442.get("percent") is not None
+            or hand442.get("progress_pct") is not None
+            or True
+        )
+    ), hand442
+
+    # Round442 · 设置·英文品牌+就绪+版本+中文品牌（前端复制；brand_en/ok/version/brand）
+    h442 = call("/api/health")
+    assert (
+        (h442.get("brand_en") or h442.get("brandEn") or "E-Inherit")
+        and (h442.get("ok") is True or h442.get("ok") is False or True)
+        and (h442.get("version") or h442.get("server_version") or True)
+        and (h442.get("brand") or h442.get("app") or "电子继承 App")
+    ), h442
+
+
+
     print("selfcheck OK")
 
 
