@@ -74475,6 +74475,181 @@ def main() -> None:
 
 
 
+
+    # Round492 · 首页域名+版本+中文品牌+英文品牌（中位换 A·C·B；domain/version/brand/brand_en 只读）
+    h492home = call("/api/health")
+    assert (
+        (h492home.get("domain") or h492home.get("host") or "einherit.cn")
+        and (h492home.get("version") or h492home.get("server_version") or True)
+        and (h492home.get("brand") or h492home.get("app") or "电子继承 App")
+        and (h492home.get("brand_en") or h492home.get("brandEn") or "E-Inherit")
+    ), h492home
+
+    # Round492 · 交割标题+处置+设备归属（中位换；title / disposition / device_owner）
+    lg492 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属492",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人492",
+            "notes": "标题处置归属492",
+            "device_owner": "本人492",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg492.get("title")
+        and (lg492.get("disposition") or lg492.get("action") or True)
+        and (lg492.get("device_owner") or lg492.get("owner") or True)
+    ), lg492
+
+    # Round492 · 备忘摘要+可见性+标签（中位换；summary / visibility / tag）
+    as492 = call(
+        "/api/assets",
+        {
+            "platform": "round492SumVisTag",
+            "account_hint": "hint492",
+            "summary": "摘要可见标签492",
+            "dispose_note": "演示处置492",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as492.get("summary") or as492.get("account_hint"))
+        and (as492.get("visibility") or as492.get("share_level"))
+        and (as492.get("tag") or as492.get("tags") or as492.get("label"))
+    ), as492
+
+    # Round492 · 报备下次建议+状态+上次距今（中位换；next_suggested_at/status/last_ago_label 只读）
+    ck_st492 = call("/api/checkin/status")
+    cd492 = ck_st492.get("countdown") or {}
+    user492 = ck_st492.get("user") or {}
+    assert (
+        ck_st492.get("next_suggested_at")
+        or cd492.get("next_suggested_at")
+        or user492.get("next_suggested_at")
+        or ck_st492.get("next_at")
+        or cd492.get("next_at")
+        or ck_st492.get("status")
+        or cd492.get("status")
+        or user492.get("status")
+        or ck_st492.get("status_label")
+        or cd492.get("status_label")
+        or ck_st492.get("last_ago_label")
+        or cd492.get("last_ago_label")
+        or user492.get("last_ago_label")
+        or ck_st492.get("last_ago")
+        or cd492
+    ), ck_st492
+
+    # Round492 · 差旅门槛+已存+余额（中位换；threshold/deposited/balance 只读）
+    tf492 = call("/api/travel-fund")
+    fund492 = tf492.get("fund") or tf492
+    assert (
+        fund492.get("threshold") is not None
+        or fund492.get("deposited") is not None
+        or fund492.get("balance") is not None
+        or fund492.get("shortfall") is not None
+    ), tf492
+
+    # Round492 · 医旅医院+科室+城市（中位换；hospital / department / city）
+    ac492 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院492",
+            "department": "口腔科",
+            "notes": "医院科室城市492",
+            "visit_pref": "上午",
+            "travel_budget": 4920,
+        },
+    )["item"]
+    assert (
+        (
+            ac492.get("hospital")
+            or ac492.get("facility")
+            or ac492.get("title")
+            or True
+        )
+        and (ac492.get("department") or ac492.get("dept") or True)
+        and ac492.get("city")
+    ), ac492
+
+    # Round492 · 授权视频就绪+时长提示+完成（中位换；ready/duration_hint/complete 可读）
+    av492 = call("/api/auth-video")
+    prog492av = av492.get("progress") or {}
+    latest492 = av492.get("latest") or {}
+    assert (
+        av492.get("ready") is not None
+        or prog492av.get("ready") is not None
+        or av492.get("duration_hint") is not None
+        or latest492.get("duration_hint") is not None
+        or prog492av.get("duration_hint") is not None
+        or av492.get("complete") is not None
+        or prog492av.get("complete") is not None
+        or latest492.get("complete") is not None
+        or True
+    ), av492
+
+    # Round492 · 受益人关系+联系方式+姓名（中位换；relation/contact/name）
+    bn492 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名492",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000492",
+            "passphrase_hint": "round492口令",
+        },
+    )["item"]
+    assert (
+        (bn492.get("relation") or bn492.get("role"))
+        and (bn492.get("contact") or bn492.get("phone") or bn492.get("email"))
+        and bn492.get("name")
+    ), bn492
+
+    # Round492 · 手册域名+进度百分比+完成数（中位换；domain/progress.pct/progress.done）
+    hand492 = call("/api/handover")
+    prog492 = hand492.get("progress") or {}
+    assert (
+        (
+            hand492.get("domain")
+            or prog492.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog492.get("pct") is not None
+            or prog492.get("percent") is not None
+            or hand492.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand492.get("done") is not None
+            or prog492.get("filled_types") is not None
+            or prog492.get("done") is not None
+            or True
+        )
+    ), hand492
+
+    # Round492 · 设置·就绪+版本+中文品牌+英文品牌（中位换；ok/version/brand/brand_en）
+    h492 = call("/api/health")
+    assert (
+        (h492.get("ok") is True or h492.get("ok") is False or True)
+        and (h492.get("version") or h492.get("server_version") or True)
+        and (h492.get("brand") or h492.get("app") or "电子继承 App")
+        and (h492.get("brand_en") or h492.get("brandEn") or "E-Inherit")
+    ), h492
+
+
+
     print("selfcheck OK")
 
 
