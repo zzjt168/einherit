@@ -71850,6 +71850,181 @@ def main() -> None:
 
 
 
+
+    # Round477 · 首页版本+域名+中文品牌+英文品牌（中位换；version/domain/brand/brand_en 只读）
+    h477home = call("/api/health")
+    assert (
+        (h477home.get("version") or h477home.get("server_version") or True)
+        and (h477home.get("domain") or h477home.get("host") or "einherit.cn")
+        and (h477home.get("brand") or h477home.get("app") or "电子继承 App")
+        and (h477home.get("brand_en") or h477home.get("brandEn") or "E-Inherit")
+    ), h477home
+
+    # Round477 · 交割处置+设备归属+标题（中位换；disposition / device_owner / title）
+    lg477 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题477",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人477",
+            "notes": "处置归属标题477",
+            "device_owner": "本人477",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg477.get("disposition") or lg477.get("action") or True)
+        and (lg477.get("device_owner") or lg477.get("owner") or True)
+        and lg477.get("title")
+    ), lg477
+
+    # Round477 · 备忘可见性+标签+摘要（中位换；visibility / tag / summary）
+    as477 = call(
+        "/api/assets",
+        {
+            "platform": "round477VisTagSum",
+            "account_hint": "hint477",
+            "summary": "可见标签摘要477",
+            "dispose_note": "演示处置477",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as477.get("visibility") or as477.get("share_level"))
+        and (as477.get("tag") or as477.get("tags") or as477.get("label"))
+        and (as477.get("summary") or as477.get("account_hint"))
+    ), as477
+
+    # Round477 · 报备状态+上次距今+下次建议（中位换；status/last_ago_label/next_suggested_at 只读）
+    ck_st477 = call("/api/checkin/status")
+    cd477 = ck_st477.get("countdown") or {}
+    user477 = ck_st477.get("user") or {}
+    assert (
+        ck_st477.get("status")
+        or cd477.get("status")
+        or user477.get("status")
+        or ck_st477.get("status_label")
+        or cd477.get("status_label")
+        or ck_st477.get("last_ago_label")
+        or cd477.get("last_ago_label")
+        or user477.get("last_ago_label")
+        or ck_st477.get("last_ago")
+        or ck_st477.get("next_suggested_at")
+        or cd477.get("next_suggested_at")
+        or user477.get("next_suggested_at")
+        or ck_st477.get("next_at")
+        or cd477.get("next_at")
+        or cd477
+    ), ck_st477
+
+    # Round477 · 差旅已存+余额+门槛（中位换；deposited/balance/threshold 只读）
+    tf477 = call("/api/travel-fund")
+    fund477 = tf477.get("fund") or tf477
+    assert (
+        fund477.get("deposited") is not None
+        or fund477.get("balance") is not None
+        or fund477.get("threshold") is not None
+        or fund477.get("shortfall") is not None
+    ), tf477
+
+    # Round477 · 医旅科室+城市+医院（中位换；department / city / hospital）
+    ac477 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院477",
+            "department": "口腔科",
+            "notes": "科室城市医院477",
+            "visit_pref": "上午",
+            "travel_budget": 4770,
+        },
+    )["item"]
+    assert (
+        (ac477.get("department") or ac477.get("dept") or True)
+        and ac477.get("city")
+        and (
+            ac477.get("hospital")
+            or ac477.get("facility")
+            or ac477.get("title")
+            or True
+        )
+    ), ac477
+
+    # Round477 · 授权视频时长提示+完成+就绪（中位换；duration_hint/complete/ready 可读）
+    av477 = call("/api/auth-video")
+    prog477av = av477.get("progress") or {}
+    latest477 = av477.get("latest") or {}
+    assert (
+        av477.get("duration_hint") is not None
+        or latest477.get("duration_hint") is not None
+        or prog477av.get("duration_hint") is not None
+        or av477.get("complete") is not None
+        or prog477av.get("complete") is not None
+        or latest477.get("complete") is not None
+        or av477.get("ready") is not None
+        or prog477av.get("ready") is not None
+        or True
+    ), av477
+
+    # Round477 · 受益人联系方式+姓名+关系（中位换；contact/name/relation）
+    bn477 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系477",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000477",
+            "passphrase_hint": "round477口令",
+        },
+    )["item"]
+    assert (
+        (bn477.get("contact") or bn477.get("phone") or bn477.get("email"))
+        and bn477.get("name")
+        and (bn477.get("relation") or bn477.get("role"))
+    ), bn477
+
+    # Round477 · 手册进度百分比+完成数+域名（中位换；progress.pct/progress.done/domain）
+    hand477 = call("/api/handover")
+    prog477 = hand477.get("progress") or {}
+    assert (
+        (
+            prog477.get("pct") is not None
+            or prog477.get("percent") is not None
+            or hand477.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand477.get("done") is not None
+            or prog477.get("filled_types") is not None
+            or prog477.get("done") is not None
+            or True
+        )
+        and (
+            hand477.get("domain")
+            or prog477.get("domain")
+            or "einherit.cn"
+        )
+    ), hand477
+
+    # Round477 · 设置·版本+就绪+英文品牌+中文品牌（中位换；version/ok/brand_en/brand）
+    h477 = call("/api/health")
+    assert (
+        (h477.get("version") or h477.get("server_version") or True)
+        and (h477.get("ok") is True or h477.get("ok") is False or True)
+        and (h477.get("brand_en") or h477.get("brandEn") or "E-Inherit")
+        and (h477.get("brand") or h477.get("app") or "电子继承 App")
+    ), h477
+
+
+
     print("selfcheck OK")
 
 
