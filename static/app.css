@@ -19888,3 +19888,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsOkVersionBrandBrandEnR492CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round493 中位换 B·A·C：版本·域名·品牌·英文 / 处置标题归属 / 可见摘要标签 / 状态下次距今 / 已存门槛余额 —— */
+#homeVersionDomainBrandBrandEnCalmBarR493,
+#checkinStatusNextSuggestedLastAgoPlainR493CopyCard,
+#travelDepositedThresholdBalancePlainR493CopyCard,
+#avDurationHintReadyCompleteCopyR493Card,
+#handProgressPctDomainDoneCopyR493Card,
+#settingsVersionOkBrandBrandEnR493CopyCard {
+  letter-spacing: 0.01em;
+}

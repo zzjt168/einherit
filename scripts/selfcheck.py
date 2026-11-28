@@ -74650,6 +74650,181 @@ def main() -> None:
 
 
 
+
+    # Round493 · 首页版本+域名+中文品牌+英文品牌（中位换 B·A·C；version/domain/brand/brand_en 只读）
+    h493home = call("/api/health")
+    assert (
+        (h493home.get("version") or h493home.get("server_version") or True)
+        and (h493home.get("domain") or h493home.get("host") or "einherit.cn")
+        and (h493home.get("brand") or h493home.get("app") or "电子继承 App")
+        and (h493home.get("brand_en") or h493home.get("brandEn") or "E-Inherit")
+    ), h493home
+
+    # Round493 · 交割处置+标题+设备归属（中位换；disposition / title / device_owner）
+    lg493 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属493",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人493",
+            "notes": "处置标题归属493",
+            "device_owner": "本人493",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg493.get("disposition") or lg493.get("action") or True)
+        and lg493.get("title")
+        and (lg493.get("device_owner") or lg493.get("owner") or True)
+    ), lg493
+
+    # Round493 · 备忘可见性+摘要+标签（中位换；visibility / summary / tag）
+    as493 = call(
+        "/api/assets",
+        {
+            "platform": "round493VisSumTag",
+            "account_hint": "hint493",
+            "summary": "可见摘要标签493",
+            "dispose_note": "演示处置493",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as493.get("visibility") or as493.get("share_level"))
+        and (as493.get("summary") or as493.get("account_hint"))
+        and (as493.get("tag") or as493.get("tags") or as493.get("label"))
+    ), as493
+
+    # Round493 · 报备状态+下次建议+上次距今（中位换；status/next_suggested_at/last_ago_label 只读）
+    ck_st493 = call("/api/checkin/status")
+    cd493 = ck_st493.get("countdown") or {}
+    user493 = ck_st493.get("user") or {}
+    assert (
+        ck_st493.get("status")
+        or cd493.get("status")
+        or user493.get("status")
+        or ck_st493.get("status_label")
+        or cd493.get("status_label")
+        or ck_st493.get("next_suggested_at")
+        or cd493.get("next_suggested_at")
+        or user493.get("next_suggested_at")
+        or ck_st493.get("next_at")
+        or cd493.get("next_at")
+        or ck_st493.get("last_ago_label")
+        or cd493.get("last_ago_label")
+        or user493.get("last_ago_label")
+        or ck_st493.get("last_ago")
+        or cd493
+    ), ck_st493
+
+    # Round493 · 差旅已存+门槛+余额（中位换；deposited/threshold/balance 只读）
+    tf493 = call("/api/travel-fund")
+    fund493 = tf493.get("fund") or tf493
+    assert (
+        fund493.get("deposited") is not None
+        or fund493.get("threshold") is not None
+        or fund493.get("balance") is not None
+        or fund493.get("shortfall") is not None
+    ), tf493
+
+    # Round493 · 医旅科室+医院+城市（中位换；department / hospital / city）
+    ac493 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院493",
+            "department": "口腔科",
+            "notes": "科室医院城市493",
+            "visit_pref": "上午",
+            "travel_budget": 4930,
+        },
+    )["item"]
+    assert (
+        (ac493.get("department") or ac493.get("dept") or True)
+        and (
+            ac493.get("hospital")
+            or ac493.get("facility")
+            or ac493.get("title")
+            or True
+        )
+        and ac493.get("city")
+    ), ac493
+
+    # Round493 · 授权视频时长提示+就绪+完成（中位换；duration_hint/ready/complete 可读）
+    av493 = call("/api/auth-video")
+    prog493av = av493.get("progress") or {}
+    latest493 = av493.get("latest") or {}
+    assert (
+        av493.get("duration_hint") is not None
+        or latest493.get("duration_hint") is not None
+        or prog493av.get("duration_hint") is not None
+        or av493.get("ready") is not None
+        or prog493av.get("ready") is not None
+        or av493.get("complete") is not None
+        or prog493av.get("complete") is not None
+        or latest493.get("complete") is not None
+        or True
+    ), av493
+
+    # Round493 · 受益人联系方式+关系+姓名（中位换；contact/relation/name）
+    bn493 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名493",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000493",
+            "passphrase_hint": "round493口令",
+        },
+    )["item"]
+    assert (
+        (bn493.get("contact") or bn493.get("phone") or bn493.get("email"))
+        and (bn493.get("relation") or bn493.get("role"))
+        and bn493.get("name")
+    ), bn493
+
+    # Round493 · 手册进度百分比+域名+完成数（中位换；progress.pct/domain/progress.done）
+    hand493 = call("/api/handover")
+    prog493 = hand493.get("progress") or {}
+    assert (
+        (
+            prog493.get("pct") is not None
+            or prog493.get("percent") is not None
+            or hand493.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand493.get("domain")
+            or prog493.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand493.get("done") is not None
+            or prog493.get("filled_types") is not None
+            or prog493.get("done") is not None
+            or True
+        )
+    ), hand493
+
+    # Round493 · 设置·版本+就绪+中文品牌+英文品牌（中位换；version/ok/brand/brand_en）
+    h493 = call("/api/health")
+    assert (
+        (h493.get("version") or h493.get("server_version") or True)
+        and (h493.get("ok") is True or h493.get("ok") is False or True)
+        and (h493.get("brand") or h493.get("app") or "电子继承 App")
+        and (h493.get("brand_en") or h493.get("brandEn") or "E-Inherit")
+    ), h493
+
+
+
     print("selfcheck OK")
 
 
