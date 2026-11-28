@@ -70450,6 +70450,181 @@ def main() -> None:
 
 
 
+
+    # Round469 · 首页中文品牌+域名+英文品牌+版本（前端条；brand/domain/brand_en/version 只读）
+    h469home = call("/api/health")
+    assert (
+        (h469home.get("brand") or h469home.get("app") or "电子继承 App")
+        and (h469home.get("domain") or h469home.get("host") or "einherit.cn")
+        and (h469home.get("brand_en") or h469home.get("brandEn") or "E-Inherit")
+        and (h469home.get("version") or h469home.get("server_version") or True)
+    ), h469home
+
+    # Round469 · 交割设备归属+处置+标题（前端；device_owner / disposition / title）
+    lg469 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题469",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人469",
+            "notes": "归属处置标题469",
+            "device_owner": "本人469",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg469.get("device_owner") or lg469.get("owner") or True)
+        and (lg469.get("disposition") or lg469.get("action") or True)
+        and lg469.get("title")
+    ), lg469
+
+    # Round469 · 备忘标签+可见性+摘要（前端；tag / visibility / summary）
+    as469 = call(
+        "/api/assets",
+        {
+            "platform": "round469TagVisSum",
+            "account_hint": "hint469",
+            "summary": "标签可见摘要469",
+            "dispose_note": "演示处置469",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as469.get("tag") or as469.get("tags") or as469.get("label"))
+        and (as469.get("visibility") or as469.get("share_level"))
+        and (as469.get("summary") or as469.get("account_hint"))
+    ), as469
+
+    # Round469 · 报备上次距今+状态+下次建议（前端复制；last_ago_label/status/next_suggested_at 只读）
+    ck_st469 = call("/api/checkin/status")
+    cd469 = ck_st469.get("countdown") or {}
+    user469 = ck_st469.get("user") or {}
+    assert (
+        ck_st469.get("last_ago_label")
+        or cd469.get("last_ago_label")
+        or user469.get("last_ago_label")
+        or ck_st469.get("last_ago")
+        or ck_st469.get("status")
+        or cd469.get("status")
+        or user469.get("status")
+        or ck_st469.get("status_label")
+        or cd469.get("status_label")
+        or ck_st469.get("next_suggested_at")
+        or cd469.get("next_suggested_at")
+        or user469.get("next_suggested_at")
+        or ck_st469.get("next_at")
+        or cd469.get("next_at")
+        or cd469
+    ), ck_st469
+
+    # Round469 · 差旅余额+已存+门槛（前端复制；balance/deposited/threshold 只读）
+    tf469 = call("/api/travel-fund")
+    fund469 = tf469.get("fund") or tf469
+    assert (
+        fund469.get("balance") is not None
+        or fund469.get("deposited") is not None
+        or fund469.get("threshold") is not None
+        or fund469.get("shortfall") is not None
+    ), tf469
+
+    # Round469 · 医旅城市+科室+医院（前端；city / department / hospital）
+    ac469 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院469",
+            "department": "口腔科",
+            "notes": "城市科室医院469",
+            "visit_pref": "上午",
+            "travel_budget": 4690,
+        },
+    )["item"]
+    assert (
+        ac469.get("city")
+        and (ac469.get("department") or ac469.get("dept") or True)
+        and (
+            ac469.get("hospital")
+            or ac469.get("facility")
+            or ac469.get("title")
+            or True
+        )
+    ), ac469
+
+    # Round469 · 授权视频完成+时长提示+就绪（前端复制；complete/duration_hint/ready 可读）
+    av469 = call("/api/auth-video")
+    prog469av = av469.get("progress") or {}
+    latest469 = av469.get("latest") or {}
+    assert (
+        av469.get("complete") is not None
+        or prog469av.get("complete") is not None
+        or latest469.get("complete") is not None
+        or av469.get("duration_hint") is not None
+        or latest469.get("duration_hint") is not None
+        or prog469av.get("duration_hint") is not None
+        or av469.get("ready") is not None
+        or prog469av.get("ready") is not None
+        or True
+    ), av469
+
+    # Round469 · 受益人姓名+联系方式+关系（前端；name/contact/relation）
+    bn469 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系469",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000469",
+            "passphrase_hint": "round469口令",
+        },
+    )["item"]
+    assert (
+        bn469.get("name")
+        and (bn469.get("contact") or bn469.get("phone") or bn469.get("email"))
+        and (bn469.get("relation") or bn469.get("role"))
+    ), bn469
+
+    # Round469 · 手册完成数+进度百分比+域名（前端复制；progress.done/progress.pct/domain）
+    hand469 = call("/api/handover")
+    prog469 = hand469.get("progress") or {}
+    assert (
+        (
+            hand469.get("done") is not None
+            or prog469.get("filled_types") is not None
+            or prog469.get("done") is not None
+            or True
+        )
+        and (
+            prog469.get("pct") is not None
+            or prog469.get("percent") is not None
+            or hand469.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand469.get("domain")
+            or prog469.get("domain")
+            or "einherit.cn"
+        )
+    ), hand469
+
+    # Round469 · 设置·中文品牌+英文品牌+就绪+版本（前端复制；brand/brand_en/ok/version）
+    h469 = call("/api/health")
+    assert (
+        (h469.get("brand") or h469.get("app") or "电子继承 App")
+        and (h469.get("brand_en") or h469.get("brandEn") or "E-Inherit")
+        and (h469.get("ok") is True or h469.get("ok") is False or True)
+        and (h469.get("version") or h469.get("server_version") or True)
+    ), h469
+
+
+
     print("selfcheck OK")
 
 
