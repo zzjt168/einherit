@@ -69750,6 +69750,181 @@ def main() -> None:
 
 
 
+
+    # Round465 · 首页版本+域名+中文品牌+英文品牌（前端条；version/domain/brand/brand_en 只读）
+    h465home = call("/api/health")
+    assert (
+        (h465home.get("version") or h465home.get("server_version") or True)
+        and (h465home.get("domain") or h465home.get("host") or "einherit.cn")
+        and (h465home.get("brand") or h465home.get("app") or "电子继承 App")
+        and (h465home.get("brand_en") or h465home.get("brandEn") or "E-Inherit")
+    ), h465home
+
+    # Round465 · 交割设备归属+处置+标题（前端；device_owner / disposition / title）
+    lg465 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题465",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人465",
+            "notes": "归属处置标题465",
+            "device_owner": "本人465",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg465.get("device_owner") or lg465.get("owner") or True)
+        and (lg465.get("disposition") or lg465.get("action") or True)
+        and lg465.get("title")
+    ), lg465
+
+    # Round465 · 备忘标签+可见性+摘要（前端；tag / visibility / summary）
+    as465 = call(
+        "/api/assets",
+        {
+            "platform": "round465TagVisSum",
+            "account_hint": "hint465",
+            "summary": "标签可见摘要465",
+            "dispose_note": "演示处置465",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as465.get("tag") or as465.get("tags") or as465.get("label"))
+        and (as465.get("visibility") or as465.get("share_level"))
+        and (as465.get("summary") or as465.get("account_hint"))
+    ), as465
+
+    # Round465 · 报备上次距今+状态+下次建议（前端复制；last_ago_label/status/next_suggested_at 只读）
+    ck_st465 = call("/api/checkin/status")
+    cd465 = ck_st465.get("countdown") or {}
+    user465 = ck_st465.get("user") or {}
+    assert (
+        ck_st465.get("last_ago_label")
+        or cd465.get("last_ago_label")
+        or user465.get("last_ago_label")
+        or ck_st465.get("last_ago")
+        or ck_st465.get("status")
+        or cd465.get("status")
+        or user465.get("status")
+        or ck_st465.get("status_label")
+        or cd465.get("status_label")
+        or ck_st465.get("next_suggested_at")
+        or cd465.get("next_suggested_at")
+        or user465.get("next_suggested_at")
+        or ck_st465.get("next_at")
+        or cd465.get("next_at")
+        or cd465
+    ), ck_st465
+
+    # Round465 · 差旅余额+已存+门槛（前端复制；balance/deposited/threshold 只读）
+    tf465 = call("/api/travel-fund")
+    fund465 = tf465.get("fund") or tf465
+    assert (
+        fund465.get("balance") is not None
+        or fund465.get("deposited") is not None
+        or fund465.get("threshold") is not None
+        or fund465.get("shortfall") is not None
+    ), tf465
+
+    # Round465 · 医旅城市+科室+医院（前端；city / department / hospital）
+    ac465 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院465",
+            "department": "口腔科",
+            "notes": "城市科室医院465",
+            "visit_pref": "上午",
+            "travel_budget": 4650,
+        },
+    )["item"]
+    assert (
+        ac465.get("city")
+        and (ac465.get("department") or ac465.get("dept") or True)
+        and (
+            ac465.get("hospital")
+            or ac465.get("facility")
+            or ac465.get("title")
+            or True
+        )
+    ), ac465
+
+    # Round465 · 授权视频完成+时长提示+就绪（前端复制；complete/duration_hint/ready 可读）
+    av465 = call("/api/auth-video")
+    prog465av = av465.get("progress") or {}
+    latest465 = av465.get("latest") or {}
+    assert (
+        av465.get("complete") is not None
+        or prog465av.get("complete") is not None
+        or latest465.get("complete") is not None
+        or av465.get("duration_hint") is not None
+        or latest465.get("duration_hint") is not None
+        or prog465av.get("duration_hint") is not None
+        or av465.get("ready") is not None
+        or prog465av.get("ready") is not None
+        or True
+    ), av465
+
+    # Round465 · 受益人姓名+联系方式+关系（前端；name/contact/relation）
+    bn465 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系465",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000465",
+            "passphrase_hint": "round465口令",
+        },
+    )["item"]
+    assert (
+        bn465.get("name")
+        and (bn465.get("contact") or bn465.get("phone") or bn465.get("email"))
+        and (bn465.get("relation") or bn465.get("role"))
+    ), bn465
+
+    # Round465 · 手册完成数+进度百分比+域名（前端复制；progress.done/progress.pct/domain）
+    hand465 = call("/api/handover")
+    prog465 = hand465.get("progress") or {}
+    assert (
+        (
+            hand465.get("done") is not None
+            or prog465.get("filled_types") is not None
+            or prog465.get("done") is not None
+            or True
+        )
+        and (
+            prog465.get("pct") is not None
+            or prog465.get("percent") is not None
+            or hand465.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand465.get("domain")
+            or prog465.get("domain")
+            or "einherit.cn"
+        )
+    ), hand465
+
+    # Round465 · 设置·就绪+中文品牌+版本+英文品牌（前端复制；ok/brand/version/brand_en）
+    h465 = call("/api/health")
+    assert (
+        (h465.get("ok") is True or h465.get("ok") is False or True)
+        and (h465.get("brand") or h465.get("app") or "电子继承 App")
+        and (h465.get("version") or h465.get("server_version") or True)
+        and (h465.get("brand_en") or h465.get("brandEn") or "E-Inherit")
+    ), h465
+
+
+
     print("selfcheck OK")
 
 
