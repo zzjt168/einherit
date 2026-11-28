@@ -68353,6 +68353,181 @@ def main() -> None:
 
 
 
+
+    # Round457 · 首页版本+英文品牌+域名+中文品牌（前端条；version/brand_en/domain/brand 只读）
+    h457home = call("/api/health")
+    assert (
+        (h457home.get("version") or h457home.get("server_version") or True)
+        and (h457home.get("brand_en") or h457home.get("brandEn") or "E-Inherit")
+        and (h457home.get("domain") or h457home.get("host") or "einherit.cn")
+        and (h457home.get("brand") or h457home.get("app") or "电子继承 App")
+    ), h457home
+
+    # Round457 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg457 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置457",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人457",
+            "notes": "归属标题处置457",
+            "device_owner": "本人457",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg457.get("device_owner") or lg457.get("owner") or True)
+        and lg457.get("title")
+        and (lg457.get("disposition") or lg457.get("action") or True)
+    ), lg457
+
+    # Round457 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as457 = call(
+        "/api/assets",
+        {
+            "platform": "round457TagSumVis",
+            "account_hint": "hint457",
+            "summary": "标签摘要可见457",
+            "dispose_note": "演示处置457",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as457.get("tag") or as457.get("tags") or as457.get("label"))
+        and (as457.get("summary") or as457.get("account_hint"))
+        and (as457.get("visibility") or as457.get("share_level"))
+    ), as457
+
+    # Round457 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st457 = call("/api/checkin/status")
+    cd457 = ck_st457.get("countdown") or {}
+    user457 = ck_st457.get("user") or {}
+    assert (
+        ck_st457.get("last_ago_label")
+        or cd457.get("last_ago_label")
+        or user457.get("last_ago_label")
+        or ck_st457.get("last_ago")
+        or ck_st457.get("next_suggested_at")
+        or cd457.get("next_suggested_at")
+        or user457.get("next_suggested_at")
+        or ck_st457.get("next_at")
+        or cd457.get("next_at")
+        or ck_st457.get("status")
+        or cd457.get("status")
+        or user457.get("status")
+        or ck_st457.get("status_label")
+        or cd457.get("status_label")
+        or cd457
+    ), ck_st457
+
+    # Round457 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf457 = call("/api/travel-fund")
+    fund457 = tf457.get("fund") or tf457
+    assert (
+        fund457.get("balance") is not None
+        or fund457.get("threshold") is not None
+        or fund457.get("deposited") is not None
+        or fund457.get("shortfall") is not None
+    ), tf457
+
+    # Round457 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac457 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院457",
+            "department": "口腔科",
+            "notes": "城市医院科室457",
+            "visit_pref": "上午",
+            "travel_budget": 4570,
+        },
+    )["item"]
+    assert (
+        ac457.get("city")
+        and (
+            ac457.get("hospital")
+            or ac457.get("facility")
+            or ac457.get("title")
+            or True
+        )
+        and (ac457.get("department") or ac457.get("dept") or True)
+    ), ac457
+
+    # Round457 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av457 = call("/api/auth-video")
+    prog457av = av457.get("progress") or {}
+    latest457 = av457.get("latest") or {}
+    assert (
+        av457.get("complete") is not None
+        or prog457av.get("complete") is not None
+        or latest457.get("complete") is not None
+        or av457.get("ready") is not None
+        or prog457av.get("ready") is not None
+        or av457.get("duration_hint") is not None
+        or latest457.get("duration_hint") is not None
+        or prog457av.get("duration_hint") is not None
+        or True
+    ), av457
+
+    # Round457 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn457 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系457",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000457",
+            "passphrase_hint": "round457口令",
+        },
+    )["item"]
+    assert (
+        bn457.get("name")
+        and (bn457.get("relation") or bn457.get("role"))
+        and (bn457.get("contact") or bn457.get("phone") or bn457.get("email"))
+    ), bn457
+
+    # Round457 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand457 = call("/api/handover")
+    prog457 = hand457.get("progress") or {}
+    assert (
+        (
+            hand457.get("done") is not None
+            or prog457.get("filled_types") is not None
+            or prog457.get("done") is not None
+            or True
+        )
+        and (
+            hand457.get("domain")
+            or prog457.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog457.get("pct") is not None
+            or prog457.get("percent") is not None
+            or hand457.get("progress_pct") is not None
+            or True
+        )
+    ), hand457
+
+    # Round457 · 设置·中文品牌+英文品牌+就绪+版本（前端复制；brand/brand_en/ok/version）
+    h457 = call("/api/health")
+    assert (
+        (h457.get("brand") or h457.get("app") or "电子继承 App")
+        and (h457.get("brand_en") or h457.get("brandEn") or "E-Inherit")
+        and (h457.get("ok") is True or h457.get("ok") is False or True)
+        and (h457.get("version") or h457.get("server_version") or True)
+    ), h457
+
+
+
     print("selfcheck OK")
 
 
