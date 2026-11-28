@@ -17256,3 +17256,38 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
   margin: 8px 0 10px; padding: 8px 10px; border-radius: 8px; background: #f5f8f6;
   word-break: break-word; font-weight: 600; color: var(--sage-deep, #2f5d45);
 }
+
+/* Round394 · 温和增量 */
+.home-brand-en-version-domain-brand-calm-r394 {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin: 8px 0 12px; padding: 10px 12px; border-radius: 10px;
+  background: linear-gradient(160deg, #eef5f3 0%, #fff 75%);
+  border: 1px solid var(--line, #e2e8e4);
+}
+.home-brand-en-version-domain-brand-calm-r394[hidden] { display: none; }
+.home-brand-en-version-domain-brand-calm-r394-mark { font-weight: 600; color: var(--sage-deep, #2f5d45); font-size: 13px; }
+.home-brand-en-version-domain-brand-calm-r394-sub { flex: 1; min-width: 8em; font-size: 12px; }
+.lg-copy-disposition-device-owner-title-r394 { margin-top: 8px; margin-left: 6px; }
+.as-copy-summary-visibility-tag-r394 { margin-top: 8px; margin-left: 6px; }
+.checkin-next-suggested-last-ago-status-plain-r394-copy {
+  margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #f5f8f6;
+}
+.checkin-next-suggested-last-ago-status-plain-r394-copy-line { margin: 0 0 8px; }
+.travel-balance-threshold-deposited-plain-r394-copy {
+  margin: 8px 0 10px; padding: 10px 12px; border-radius: 10px; background: #f5f8f6;
+}
+.travel-balance-threshold-deposited-plain-r394-copy-line { margin: 0 0 8px; }
+.ac-copy-city-hospital-department-r394 { margin-top: 8px; margin-left: 6px; }
+.av-complete-ready-duration-hint-copy-r394 {
+  margin: 8px 0 10px; padding: 10px 12px; border-radius: 10px; background: #f5f8f6;
+}
+.av-complete-ready-duration-hint-copy-r394-line { margin: 0 0 8px; }
+.bn-copy-name-relation-contact-r394 { margin-top: 8px; margin-left: 6px; }
+.hand-done-domain-progress-pct-copy-r394 {
+  margin: 8px 0 12px; padding: 10px 12px; border-radius: 10px; background: #f5f8f6;
+}
+.hand-done-domain-progress-pct-copy-r394-line { margin: 0 0 8px; }
+.settings-version-brand-ok-brand-en-r394-copy-card .settings-version-brand-ok-brand-en-r394-copy-preview {
+  margin: 8px 0 10px; padding: 8px 10px; border-radius: 8px; background: #f5f8f6;
+  word-break: break-word; font-weight: 600; color: var(--sage-deep, #2f5d45);
+}

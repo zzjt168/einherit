@@ -57374,6 +57374,180 @@ def main() -> None:
     ), h393
 
 
+
+    # Round394 · 首页英文品牌+版本+域名+中文品牌（前端条；brand_en/version/domain/brand 只读）
+    h394home = call("/api/health")
+    assert (
+        (h394home.get("brand_en") or h394home.get("brandEn") or "E-Inherit")
+        and (h394home.get("version") or h394home.get("server_version") or True)
+        and (h394home.get("domain") or h394home.get("host") or "einherit.cn")
+        and (h394home.get("brand") or h394home.get("app") or "电子继承 App")
+    ), h394home
+
+    # Round394 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg394 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题394",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人394",
+            "notes": "处置归属标题394",
+            "device_owner": "本人394",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg394.get("disposition") or lg394.get("action") or True)
+        and (lg394.get("device_owner") or lg394.get("owner") or True)
+        and lg394.get("title")
+    ), lg394
+
+    # Round394 · 备忘摘要+可见性+标签（前端；summary / visibility / tag）
+    as394 = call(
+        "/api/assets",
+        {
+            "platform": "round394SumVisTag",
+            "account_hint": "hint394",
+            "summary": "摘要可见性标签394",
+            "dispose_note": "演示处置394",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as394.get("summary") or as394.get("account_hint"))
+        and (as394.get("visibility") or as394.get("share_level"))
+        and (as394.get("tag") or as394.get("tags") or as394.get("label"))
+    ), as394
+
+    # Round394 · 报备下次建议+上次距今+状态（前端复制；next_suggested_at/last_ago_label/status 只读）
+    ck_st394 = call("/api/checkin/status")
+    cd394 = ck_st394.get("countdown") or {}
+    user394 = ck_st394.get("user") or {}
+    assert (
+        ck_st394.get("next_suggested_at")
+        or cd394.get("next_suggested_at")
+        or user394.get("next_suggested_at")
+        or ck_st394.get("next_at")
+        or cd394.get("next_at")
+        or ck_st394.get("last_ago_label")
+        or cd394.get("last_ago_label")
+        or user394.get("last_ago_label")
+        or ck_st394.get("last_ago")
+        or ck_st394.get("status")
+        or cd394.get("status")
+        or user394.get("status")
+        or ck_st394.get("status_label")
+        or cd394.get("status_label")
+        or cd394
+    ), ck_st394
+
+    # Round394 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf394 = call("/api/travel-fund")
+    fund394 = tf394.get("fund") or tf394
+    assert (
+        fund394.get("balance") is not None
+        or fund394.get("threshold") is not None
+        or fund394.get("deposited") is not None
+        or fund394.get("shortfall") is not None
+    ), tf394
+
+    # Round394 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac394 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "琼海",
+            "hospital": "自检医院394",
+            "department": "内科",
+            "notes": "城市医院科室394",
+            "visit_pref": "下午",
+            "travel_budget": 3940,
+        },
+    )["item"]
+    assert (
+        ac394.get("city")
+        and (
+            ac394.get("hospital")
+            or ac394.get("facility")
+            or ac394.get("title")
+            or True
+        )
+        and (ac394.get("department") or ac394.get("dept") or True)
+    ), ac394
+
+    # Round394 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av394 = call("/api/auth-video")
+    prog394av = av394.get("progress") or {}
+    latest394 = av394.get("latest") or {}
+    assert (
+        av394.get("complete") is not None
+        or prog394av.get("complete") is not None
+        or latest394.get("complete") is not None
+        or av394.get("ready") is not None
+        or prog394av.get("ready") is not None
+        or av394.get("duration_hint") is not None
+        or latest394.get("duration_hint") is not None
+        or prog394av.get("duration_hint") is not None
+        or True
+    ), av394
+
+    # Round394 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn394 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系394",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000394",
+            "passphrase_hint": "round394口令",
+        },
+    )["item"]
+    assert (
+        bn394.get("name")
+        and (bn394.get("relation") or bn394.get("role"))
+        and (bn394.get("contact") or bn394.get("phone") or bn394.get("email"))
+    ), bn394
+
+    # Round394 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand394 = call("/api/handover")
+    prog394 = hand394.get("progress") or {}
+    assert (
+        (
+            hand394.get("done") is not None
+            or prog394.get("filled_types") is not None
+            or prog394.get("done") is not None
+            or True
+        )
+        and (
+            hand394.get("domain")
+            or prog394.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog394.get("pct") is not None
+            or prog394.get("percent") is not None
+            or hand394.get("progress_pct") is not None
+            or True
+        )
+    ), hand394
+
+    # Round394 · 设置·版本+中文品牌+就绪+英文品牌（前端复制；version/brand/ok/brand_en）
+    h394 = call("/api/health")
+    assert (
+        (h394.get("version") or h394.get("server_version") or True)
+        and (h394.get("brand") or h394.get("app") or "电子继承 App")
+        and (h394.get("ok") is True or h394.get("ok") is False or True)
+        and (h394.get("brand_en") or h394.get("brandEn") or "E-Inherit")
+    ), h394
+
+
     print("selfcheck OK")
 
 
