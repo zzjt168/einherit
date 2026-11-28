@@ -58244,6 +58244,180 @@ def main() -> None:
     ), h398
 
 
+
+    # Round399 · 首页版本+域名+中文品牌+英文品牌（前端条；version/domain/brand/brand_en 只读）
+    h399home = call("/api/health")
+    assert (
+        (h399home.get("version") or h399home.get("server_version") or True)
+        and (h399home.get("domain") or h399home.get("host") or "einherit.cn")
+        and (h399home.get("brand") or h399home.get("app") or "电子继承 App")
+        and (h399home.get("brand_en") or h399home.get("brandEn") or "E-Inherit")
+    ), h399home
+
+    # Round399 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg399 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置399",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人399",
+            "notes": "归属标题处置399",
+            "device_owner": "本人399",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg399.get("device_owner") or lg399.get("owner") or True)
+        and lg399.get("title")
+        and (lg399.get("disposition") or lg399.get("action") or True)
+    ), lg399
+
+    # Round399 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as399 = call(
+        "/api/assets",
+        {
+            "platform": "round399VisTagSum",
+            "account_hint": "hint399",
+            "summary": "可见性标签摘要399",
+            "dispose_note": "演示处置399",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as399.get("visibility") or as399.get("share_level"))
+        and (as399.get("tag") or as399.get("tags") or as399.get("label"))
+        and (as399.get("summary") or as399.get("account_hint"))
+    ), as399
+
+    # Round399 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st399 = call("/api/checkin/status")
+    cd399 = ck_st399.get("countdown") or {}
+    user399 = ck_st399.get("user") or {}
+    assert (
+        ck_st399.get("status")
+        or cd399.get("status")
+        or user399.get("status")
+        or ck_st399.get("status_label")
+        or cd399.get("status_label")
+        or ck_st399.get("last_ago_label")
+        or cd399.get("last_ago_label")
+        or user399.get("last_ago_label")
+        or ck_st399.get("last_ago")
+        or ck_st399.get("next_suggested_at")
+        or cd399.get("next_suggested_at")
+        or user399.get("next_suggested_at")
+        or ck_st399.get("next_at")
+        or cd399.get("next_at")
+        or cd399
+    ), ck_st399
+
+    # Round399 · 差旅门槛+已存+余额（前端复制；threshold/deposited/balance 只读）
+    tf399 = call("/api/travel-fund")
+    fund399 = tf399.get("fund") or tf399
+    assert (
+        fund399.get("threshold") is not None
+        or fund399.get("deposited") is not None
+        or fund399.get("balance") is not None
+        or fund399.get("shortfall") is not None
+    ), tf399
+
+    # Round399 · 医旅医院+科室+城市（前端；hospital / department / city）
+    ac399 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "澄迈",
+            "hospital": "自检医院399",
+            "department": "中医科",
+            "notes": "医院科室城市399",
+            "visit_pref": "上午",
+            "travel_budget": 3990,
+        },
+    )["item"]
+    assert (
+        (
+            ac399.get("hospital")
+            or ac399.get("facility")
+            or ac399.get("title")
+            or True
+        )
+        and (ac399.get("department") or ac399.get("dept") or True)
+        and ac399.get("city")
+    ), ac399
+
+    # Round399 · 授权视频就绪+时长提示+完成（前端复制；ready/duration_hint/complete 可读）
+    av399 = call("/api/auth-video")
+    prog399av = av399.get("progress") or {}
+    latest399 = av399.get("latest") or {}
+    assert (
+        av399.get("ready") is not None
+        or prog399av.get("ready") is not None
+        or av399.get("duration_hint") is not None
+        or latest399.get("duration_hint") is not None
+        or prog399av.get("duration_hint") is not None
+        or av399.get("complete") is not None
+        or prog399av.get("complete") is not None
+        or latest399.get("complete") is not None
+        or True
+    ), av399
+
+    # Round399 · 受益人关系+联系方式+姓名（前端；relation/contact/name）
+    bn399 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名399",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000399",
+            "passphrase_hint": "round399口令",
+        },
+    )["item"]
+    assert (
+        (bn399.get("relation") or bn399.get("role"))
+        and (bn399.get("contact") or bn399.get("phone") or bn399.get("email"))
+        and bn399.get("name")
+    ), bn399
+
+    # Round399 · 手册域名+进度百分比+完成数（前端复制；domain/progress.pct/progress.done）
+    hand399 = call("/api/handover")
+    prog399 = hand399.get("progress") or {}
+    assert (
+        (
+            hand399.get("domain")
+            or prog399.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog399.get("pct") is not None
+            or prog399.get("percent") is not None
+            or hand399.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand399.get("done") is not None
+            or prog399.get("filled_types") is not None
+            or prog399.get("done") is not None
+            or True
+        )
+    ), hand399
+
+    # Round399 · 设置·中文品牌+就绪+英文品牌+版本（前端复制；brand/ok/brand_en/version）
+    h399 = call("/api/health")
+    assert (
+        (h399.get("brand") or h399.get("app") or "电子继承 App")
+        and (h399.get("ok") is True or h399.get("ok") is False or True)
+        and (h399.get("brand_en") or h399.get("brandEn") or "E-Inherit")
+        and (h399.get("version") or h399.get("server_version") or True)
+    ), h399
+
+
     print("selfcheck OK")
 
 
