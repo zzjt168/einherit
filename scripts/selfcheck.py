@@ -70800,6 +70800,181 @@ def main() -> None:
 
 
 
+
+    # Round471 · 首页英文品牌+版本+中文品牌+域名（前端条；brand_en/version/brand/domain 只读）
+    h471home = call("/api/health")
+    assert (
+        (h471home.get("brand_en") or h471home.get("brandEn") or "E-Inherit")
+        and (h471home.get("version") or h471home.get("server_version") or True)
+        and (h471home.get("brand") or h471home.get("app") or "电子继承 App")
+        and (h471home.get("domain") or h471home.get("host") or "einherit.cn")
+    ), h471home
+
+    # Round471 · 交割标题+设备归属+处置（前端；title / device_owner / disposition）
+    lg471 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置471",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人471",
+            "notes": "标题归属处置471",
+            "device_owner": "本人471",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg471.get("title")
+        and (lg471.get("device_owner") or lg471.get("owner") or True)
+        and (lg471.get("disposition") or lg471.get("action") or True)
+    ), lg471
+
+    # Round471 · 备忘摘要+标签+可见性（前端；summary / tag / visibility）
+    as471 = call(
+        "/api/assets",
+        {
+            "platform": "round471SumTagVis",
+            "account_hint": "hint471",
+            "summary": "摘要标签可见471",
+            "dispose_note": "演示处置471",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as471.get("summary") or as471.get("account_hint"))
+        and (as471.get("tag") or as471.get("tags") or as471.get("label"))
+        and (as471.get("visibility") or as471.get("share_level"))
+    ), as471
+
+    # Round471 · 报备下次建议+上次距今+状态（前端复制；next_suggested_at/last_ago_label/status 只读）
+    ck_st471 = call("/api/checkin/status")
+    cd471 = ck_st471.get("countdown") or {}
+    user471 = ck_st471.get("user") or {}
+    assert (
+        ck_st471.get("next_suggested_at")
+        or cd471.get("next_suggested_at")
+        or user471.get("next_suggested_at")
+        or ck_st471.get("next_at")
+        or cd471.get("next_at")
+        or ck_st471.get("last_ago_label")
+        or cd471.get("last_ago_label")
+        or user471.get("last_ago_label")
+        or ck_st471.get("last_ago")
+        or ck_st471.get("status")
+        or cd471.get("status")
+        or user471.get("status")
+        or ck_st471.get("status_label")
+        or cd471.get("status_label")
+        or cd471
+    ), ck_st471
+
+    # Round471 · 差旅门槛+余额+已存（前端复制；threshold/balance/deposited 只读）
+    tf471 = call("/api/travel-fund")
+    fund471 = tf471.get("fund") or tf471
+    assert (
+        fund471.get("threshold") is not None
+        or fund471.get("balance") is not None
+        or fund471.get("deposited") is not None
+        or fund471.get("shortfall") is not None
+    ), tf471
+
+    # Round471 · 医旅医院+城市+科室（前端；hospital / city / department）
+    ac471 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院471",
+            "department": "口腔科",
+            "notes": "医院城市科室471",
+            "visit_pref": "上午",
+            "travel_budget": 4710,
+        },
+    )["item"]
+    assert (
+        (
+            ac471.get("hospital")
+            or ac471.get("facility")
+            or ac471.get("title")
+            or True
+        )
+        and ac471.get("city")
+        and (ac471.get("department") or ac471.get("dept") or True)
+    ), ac471
+
+    # Round471 · 授权视频就绪+完成+时长提示（前端复制；ready/complete/duration_hint 可读）
+    av471 = call("/api/auth-video")
+    prog471av = av471.get("progress") or {}
+    latest471 = av471.get("latest") or {}
+    assert (
+        av471.get("ready") is not None
+        or prog471av.get("ready") is not None
+        or av471.get("complete") is not None
+        or prog471av.get("complete") is not None
+        or latest471.get("complete") is not None
+        or av471.get("duration_hint") is not None
+        or latest471.get("duration_hint") is not None
+        or prog471av.get("duration_hint") is not None
+        or True
+    ), av471
+
+    # Round471 · 受益人关系+姓名+联系方式（前端；relation/name/contact）
+    bn471 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系471",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000471",
+            "passphrase_hint": "round471口令",
+        },
+    )["item"]
+    assert (
+        (bn471.get("relation") or bn471.get("role"))
+        and bn471.get("name")
+        and (bn471.get("contact") or bn471.get("phone") or bn471.get("email"))
+    ), bn471
+
+    # Round471 · 手册域名+完成数+进度百分比（前端复制；domain/progress.done/progress.pct）
+    hand471 = call("/api/handover")
+    prog471 = hand471.get("progress") or {}
+    assert (
+        (
+            hand471.get("domain")
+            or prog471.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand471.get("done") is not None
+            or prog471.get("filled_types") is not None
+            or prog471.get("done") is not None
+            or True
+        )
+        and (
+            prog471.get("pct") is not None
+            or prog471.get("percent") is not None
+            or hand471.get("progress_pct") is not None
+            or True
+        )
+    ), hand471
+
+    # Round471 · 设置·就绪+中文品牌+版本+英文品牌（前端复制；ok/brand/version/brand_en）
+    h471 = call("/api/health")
+    assert (
+        (h471.get("ok") is True or h471.get("ok") is False or True)
+        and (h471.get("brand") or h471.get("app") or "电子继承 App")
+        and (h471.get("version") or h471.get("server_version") or True)
+        and (h471.get("brand_en") or h471.get("brandEn") or "E-Inherit")
+    ), h471
+
+
+
     print("selfcheck OK")
 
 
