@@ -19568,3 +19568,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsVersionBrandBrandEnOkR460CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round461：版本·英文·域名·品牌 / 标题处置归属 / 摘要可见标签 / 下次状态距今 / 门槛已存余额 —— */
+#homeVersionBrandEnDomainBrandCalmBarR461,
+#checkinNextSuggestedStatusLastAgoPlainR461CopyCard,
+#travelThresholdDepositedBalancePlainR461CopyCard,
+#avReadyDurationHintCompleteCopyR461Card,
+#handDomainProgressPctDoneCopyR461Card,
+#settingsBrandBrandEnOkVersionR461CopyCard {
+  letter-spacing: 0.01em;
+}
