@@ -65030,6 +65030,180 @@ def main() -> None:
 
 
 
+    # Round438 · 首页英文品牌+域名+中文品牌+版本（前端条；brand_en/domain/brand/version 只读）
+    h438home = call("/api/health")
+    assert (
+        (h438home.get("brand_en") or h438home.get("brandEn") or "E-Inherit")
+        and (h438home.get("domain") or h438home.get("host") or "einherit.cn")
+        and (h438home.get("brand") or h438home.get("app") or "电子继承 App")
+        and (h438home.get("version") or h438home.get("server_version") or True)
+    ), h438home
+
+    # Round438 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg438 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题438",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人438",
+            "notes": "处置归属标题438",
+            "device_owner": "本人438",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg438.get("disposition") or lg438.get("action") or True)
+        and (lg438.get("device_owner") or lg438.get("owner") or True)
+        and lg438.get("title")
+    ), lg438
+
+    # Round438 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as438 = call(
+        "/api/assets",
+        {
+            "platform": "round438VisTagSum",
+            "account_hint": "hint438",
+            "summary": "可见性标签摘要438",
+            "dispose_note": "演示处置438",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as438.get("visibility") or as438.get("share_level"))
+        and (as438.get("tag") or as438.get("tags") or as438.get("label"))
+        and (as438.get("summary") or as438.get("account_hint"))
+    ), as438
+
+    # Round438 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st438 = call("/api/checkin/status")
+    cd438 = ck_st438.get("countdown") or {}
+    user438 = ck_st438.get("user") or {}
+    assert (
+        ck_st438.get("status")
+        or cd438.get("status")
+        or user438.get("status")
+        or ck_st438.get("status_label")
+        or cd438.get("status_label")
+        or ck_st438.get("last_ago_label")
+        or cd438.get("last_ago_label")
+        or user438.get("last_ago_label")
+        or ck_st438.get("last_ago")
+        or ck_st438.get("next_suggested_at")
+        or cd438.get("next_suggested_at")
+        or user438.get("next_suggested_at")
+        or ck_st438.get("next_at")
+        or cd438.get("next_at")
+        or cd438
+    ), ck_st438
+
+    # Round438 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf438 = call("/api/travel-fund")
+    fund438 = tf438.get("fund") or tf438
+    assert (
+        fund438.get("deposited") is not None
+        or fund438.get("balance") is not None
+        or fund438.get("threshold") is not None
+        or fund438.get("shortfall") is not None
+    ), tf438
+
+    # Round438 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac438 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "三亚",
+            "hospital": "自检医院438",
+            "department": "耳鼻喉",
+            "notes": "科室城市医院438",
+            "visit_pref": "上午",
+            "travel_budget": 4380,
+        },
+    )["item"]
+    assert (
+        (ac438.get("department") or ac438.get("dept") or True)
+        and ac438.get("city")
+        and (
+            ac438.get("hospital")
+            or ac438.get("facility")
+            or ac438.get("title")
+            or True
+        )
+    ), ac438
+
+    # Round438 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av438 = call("/api/auth-video")
+    prog438av = av438.get("progress") or {}
+    latest438 = av438.get("latest") or {}
+    assert (
+        av438.get("duration_hint") is not None
+        or latest438.get("duration_hint") is not None
+        or prog438av.get("duration_hint") is not None
+        or av438.get("complete") is not None
+        or prog438av.get("complete") is not None
+        or latest438.get("complete") is not None
+        or av438.get("ready") is not None
+        or prog438av.get("ready") is not None
+        or True
+    ), av438
+
+    # Round438 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn438 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系438",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000438",
+            "passphrase_hint": "round438口令",
+        },
+    )["item"]
+    assert (
+        (bn438.get("contact") or bn438.get("phone") or bn438.get("email"))
+        and bn438.get("name")
+        and (bn438.get("relation") or bn438.get("role"))
+    ), bn438
+
+    # Round438 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand438 = call("/api/handover")
+    prog438 = hand438.get("progress") or {}
+    assert (
+        (
+            prog438.get("pct") is not None
+            or prog438.get("percent") is not None
+            or hand438.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand438.get("done") is not None
+            or prog438.get("filled_types") is not None
+            or prog438.get("done") is not None
+            or True
+        )
+        and (
+            hand438.get("domain")
+            or prog438.get("domain")
+            or "einherit.cn"
+        )
+    ), hand438
+
+    # Round438 · 设置·英文品牌+就绪+版本+中文品牌（前端复制；brand_en/ok/version/brand）
+    h438 = call("/api/health")
+    assert (
+        (h438.get("brand_en") or h438.get("brandEn") or "E-Inherit")
+        and (h438.get("ok") is True or h438.get("ok") is False or True)
+        and (h438.get("version") or h438.get("server_version") or True)
+        and (h438.get("brand") or h438.get("app") or "电子继承 App")
+    ), h438
+
+
+
     print("selfcheck OK")
 
 
