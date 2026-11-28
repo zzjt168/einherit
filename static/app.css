@@ -19728,3 +19728,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsVersionBrandEnOkBrandR476CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round477 中位换：版本·域名·品牌·英文 / 处置归属标题 / 可见标签摘要 / 状态距今下次 / 已存余额门槛 —— */
+#homeVersionDomainBrandBrandEnCalmBarR477,
+#checkinStatusLastAgoNextSuggestedPlainR477CopyCard,
+#travelDepositedBalanceThresholdPlainR477CopyCard,
+#avDurationHintCompleteReadyCopyR477Card,
+#handProgressPctDoneDomainCopyR477Card,
+#settingsVersionOkBrandEnBrandR477CopyCard {
+  letter-spacing: 0.01em;
+}
