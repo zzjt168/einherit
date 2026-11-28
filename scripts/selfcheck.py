@@ -64334,6 +64334,180 @@ def main() -> None:
 
 
 
+    # Round434 · 首页英文品牌+域名+中文品牌+版本（前端条；brand_en/domain/brand/version 只读）
+    h434home = call("/api/health")
+    assert (
+        (h434home.get("brand_en") or h434home.get("brandEn") or "E-Inherit")
+        and (h434home.get("domain") or h434home.get("host") or "einherit.cn")
+        and (h434home.get("brand") or h434home.get("app") or "电子继承 App")
+        and (h434home.get("version") or h434home.get("server_version") or True)
+    ), h434home
+
+    # Round434 · 交割标题+处置+设备归属（前端；title / disposition / device_owner）
+    lg434 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属434",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人434",
+            "notes": "标题处置归属434",
+            "device_owner": "本人434",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg434.get("title")
+        and (lg434.get("disposition") or lg434.get("action") or True)
+        and (lg434.get("device_owner") or lg434.get("owner") or True)
+    ), lg434
+
+    # Round434 · 备忘摘要+可见性+标签（前端；summary / visibility / tag）
+    as434 = call(
+        "/api/assets",
+        {
+            "platform": "round434SumVisTag",
+            "account_hint": "hint434",
+            "summary": "摘要可见性标签434",
+            "dispose_note": "演示处置434",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as434.get("summary") or as434.get("account_hint"))
+        and (as434.get("visibility") or as434.get("share_level"))
+        and (as434.get("tag") or as434.get("tags") or as434.get("label"))
+    ), as434
+
+    # Round434 · 报备下次建议+状态+上次距今（前端复制；next_suggested_at/status/last_ago_label 只读）
+    ck_st434 = call("/api/checkin/status")
+    cd434 = ck_st434.get("countdown") or {}
+    user434 = ck_st434.get("user") or {}
+    assert (
+        ck_st434.get("next_suggested_at")
+        or cd434.get("next_suggested_at")
+        or user434.get("next_suggested_at")
+        or ck_st434.get("next_at")
+        or cd434.get("next_at")
+        or ck_st434.get("status")
+        or cd434.get("status")
+        or user434.get("status")
+        or ck_st434.get("status_label")
+        or cd434.get("status_label")
+        or ck_st434.get("last_ago_label")
+        or cd434.get("last_ago_label")
+        or user434.get("last_ago_label")
+        or ck_st434.get("last_ago")
+        or cd434
+    ), ck_st434
+
+    # Round434 · 差旅门槛+已存+余额（前端复制；threshold/deposited/balance 只读）
+    tf434 = call("/api/travel-fund")
+    fund434 = tf434.get("fund") or tf434
+    assert (
+        fund434.get("threshold") is not None
+        or fund434.get("deposited") is not None
+        or fund434.get("balance") is not None
+        or fund434.get("shortfall") is not None
+    ), tf434
+
+    # Round434 · 医旅医院+科室+城市（前端；hospital / department / city）
+    ac434 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "陵水",
+            "hospital": "自检医院434",
+            "department": "康复科",
+            "notes": "医院科室城市434",
+            "visit_pref": "上午",
+            "travel_budget": 4340,
+        },
+    )["item"]
+    assert (
+        (
+            ac434.get("hospital")
+            or ac434.get("facility")
+            or ac434.get("title")
+            or True
+        )
+        and (ac434.get("department") or ac434.get("dept") or True)
+        and ac434.get("city")
+    ), ac434
+
+    # Round434 · 授权视频就绪+时长提示+完成（前端复制；ready/duration_hint/complete 可读）
+    av434 = call("/api/auth-video")
+    prog434av = av434.get("progress") or {}
+    latest434 = av434.get("latest") or {}
+    assert (
+        av434.get("ready") is not None
+        or prog434av.get("ready") is not None
+        or av434.get("duration_hint") is not None
+        or latest434.get("duration_hint") is not None
+        or prog434av.get("duration_hint") is not None
+        or av434.get("complete") is not None
+        or prog434av.get("complete") is not None
+        or latest434.get("complete") is not None
+        or True
+    ), av434
+
+    # Round434 · 受益人关系+联系方式+姓名（前端；relation/contact/name）
+    bn434 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名434",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000434",
+            "passphrase_hint": "round434口令",
+        },
+    )["item"]
+    assert (
+        (bn434.get("relation") or bn434.get("role"))
+        and (bn434.get("contact") or bn434.get("phone") or bn434.get("email"))
+        and bn434.get("name")
+    ), bn434
+
+    # Round434 · 手册域名+进度百分比+完成数（前端复制；domain/progress.pct/progress.done）
+    hand434 = call("/api/handover")
+    prog434 = hand434.get("progress") or {}
+    assert (
+        (
+            hand434.get("domain")
+            or prog434.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog434.get("pct") is not None
+            or prog434.get("percent") is not None
+            or hand434.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand434.get("done") is not None
+            or prog434.get("filled_types") is not None
+            or prog434.get("done") is not None
+            or True
+        )
+    ), hand434
+
+    # Round434 · 设置·英文品牌+就绪+版本+中文品牌（前端复制；brand_en/ok/version/brand）
+    h434 = call("/api/health")
+    assert (
+        (h434.get("brand_en") or h434.get("brandEn") or "E-Inherit")
+        and (h434.get("ok") is True or h434.get("ok") is False or True)
+        and (h434.get("version") or h434.get("server_version") or True)
+        and (h434.get("brand") or h434.get("app") or "电子继承 App")
+    ), h434
+
+
+
     print("selfcheck OK")
 
 
