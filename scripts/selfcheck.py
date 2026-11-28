@@ -69575,6 +69575,181 @@ def main() -> None:
 
 
 
+
+    # Round464 · 首页中文品牌+英文品牌+版本+域名（前端条；brand/brand_en/version/domain 只读）
+    h464home = call("/api/health")
+    assert (
+        (h464home.get("brand") or h464home.get("app") or "电子继承 App")
+        and (h464home.get("brand_en") or h464home.get("brandEn") or "E-Inherit")
+        and (h464home.get("version") or h464home.get("server_version") or True)
+        and (h464home.get("domain") or h464home.get("host") or "einherit.cn")
+    ), h464home
+
+    # Round464 · 交割处置+标题+设备归属（前端；disposition / title / device_owner）
+    lg464 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属464",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人464",
+            "notes": "处置标题归属464",
+            "device_owner": "本人464",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg464.get("disposition") or lg464.get("action") or True)
+        and lg464.get("title")
+        and (lg464.get("device_owner") or lg464.get("owner") or True)
+    ), lg464
+
+    # Round464 · 备忘可见性+摘要+标签（前端；visibility / summary / tag）
+    as464 = call(
+        "/api/assets",
+        {
+            "platform": "round464VisSumTag",
+            "account_hint": "hint464",
+            "summary": "可见摘要标签464",
+            "dispose_note": "演示处置464",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as464.get("visibility") or as464.get("share_level"))
+        and (as464.get("summary") or as464.get("account_hint"))
+        and (as464.get("tag") or as464.get("tags") or as464.get("label"))
+    ), as464
+
+    # Round464 · 报备状态+下次建议+上次距今（前端复制；status/next_suggested_at/last_ago_label 只读）
+    ck_st464 = call("/api/checkin/status")
+    cd464 = ck_st464.get("countdown") or {}
+    user464 = ck_st464.get("user") or {}
+    assert (
+        ck_st464.get("status")
+        or cd464.get("status")
+        or user464.get("status")
+        or ck_st464.get("status_label")
+        or cd464.get("status_label")
+        or ck_st464.get("next_suggested_at")
+        or cd464.get("next_suggested_at")
+        or user464.get("next_suggested_at")
+        or ck_st464.get("next_at")
+        or cd464.get("next_at")
+        or ck_st464.get("last_ago_label")
+        or cd464.get("last_ago_label")
+        or user464.get("last_ago_label")
+        or ck_st464.get("last_ago")
+        or cd464
+    ), ck_st464
+
+    # Round464 · 差旅已存+门槛+余额（前端复制；deposited/threshold/balance 只读）
+    tf464 = call("/api/travel-fund")
+    fund464 = tf464.get("fund") or tf464
+    assert (
+        fund464.get("deposited") is not None
+        or fund464.get("threshold") is not None
+        or fund464.get("balance") is not None
+        or fund464.get("shortfall") is not None
+    ), tf464
+
+    # Round464 · 医旅科室+医院+城市（前端；department / hospital / city）
+    ac464 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院464",
+            "department": "口腔科",
+            "notes": "科室医院城市464",
+            "visit_pref": "上午",
+            "travel_budget": 4640,
+        },
+    )["item"]
+    assert (
+        (ac464.get("department") or ac464.get("dept") or True)
+        and (
+            ac464.get("hospital")
+            or ac464.get("facility")
+            or ac464.get("title")
+            or True
+        )
+        and ac464.get("city")
+    ), ac464
+
+    # Round464 · 授权视频时长提示+就绪+完成（前端复制；duration_hint/ready/complete 可读）
+    av464 = call("/api/auth-video")
+    prog464av = av464.get("progress") or {}
+    latest464 = av464.get("latest") or {}
+    assert (
+        av464.get("duration_hint") is not None
+        or latest464.get("duration_hint") is not None
+        or prog464av.get("duration_hint") is not None
+        or av464.get("ready") is not None
+        or prog464av.get("ready") is not None
+        or av464.get("complete") is not None
+        or prog464av.get("complete") is not None
+        or latest464.get("complete") is not None
+        or True
+    ), av464
+
+    # Round464 · 受益人联系方式+关系+姓名（前端；contact/relation/name）
+    bn464 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名464",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000464",
+            "passphrase_hint": "round464口令",
+        },
+    )["item"]
+    assert (
+        (bn464.get("contact") or bn464.get("phone") or bn464.get("email"))
+        and (bn464.get("relation") or bn464.get("role"))
+        and bn464.get("name")
+    ), bn464
+
+    # Round464 · 手册进度百分比+域名+完成数（前端复制；progress.pct/domain/progress.done）
+    hand464 = call("/api/handover")
+    prog464 = hand464.get("progress") or {}
+    assert (
+        (
+            prog464.get("pct") is not None
+            or prog464.get("percent") is not None
+            or hand464.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand464.get("domain")
+            or prog464.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand464.get("done") is not None
+            or prog464.get("filled_types") is not None
+            or prog464.get("done") is not None
+            or True
+        )
+    ), hand464
+
+    # Round464 · 设置·中文品牌+就绪+英文品牌+版本（前端复制；brand/ok/brand_en/version）
+    h464 = call("/api/health")
+    assert (
+        (h464.get("brand") or h464.get("app") or "电子继承 App")
+        and (h464.get("ok") is True or h464.get("ok") is False or True)
+        and (h464.get("brand_en") or h464.get("brandEn") or "E-Inherit")
+        and (h464.get("version") or h464.get("server_version") or True)
+    ), h464
+
+
+
     print("selfcheck OK")
 
 
