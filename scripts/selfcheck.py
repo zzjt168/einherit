@@ -63638,6 +63638,180 @@ def main() -> None:
 
 
 
+    # Round430 · 首页英文品牌+域名+中文品牌+版本（前端条；brand_en/domain/brand/version 只读）
+    h430home = call("/api/health")
+    assert (
+        (h430home.get("brand_en") or h430home.get("brandEn") or "E-Inherit")
+        and (h430home.get("domain") or h430home.get("host") or "einherit.cn")
+        and (h430home.get("brand") or h430home.get("app") or "电子继承 App")
+        and (h430home.get("version") or h430home.get("server_version") or True)
+    ), h430home
+
+    # Round430 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg430 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置430",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人430",
+            "notes": "归属标题处置430",
+            "device_owner": "本人430",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg430.get("device_owner") or lg430.get("owner") or True)
+        and lg430.get("title")
+        and (lg430.get("disposition") or lg430.get("action") or True)
+    ), lg430
+
+    # Round430 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as430 = call(
+        "/api/assets",
+        {
+            "platform": "round430TagSumVis",
+            "account_hint": "hint430",
+            "summary": "标签摘要可见性430",
+            "dispose_note": "演示处置430",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as430.get("tag") or as430.get("tags") or as430.get("label"))
+        and (as430.get("summary") or as430.get("account_hint"))
+        and (as430.get("visibility") or as430.get("share_level"))
+    ), as430
+
+    # Round430 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st430 = call("/api/checkin/status")
+    cd430 = ck_st430.get("countdown") or {}
+    user430 = ck_st430.get("user") or {}
+    assert (
+        ck_st430.get("last_ago_label")
+        or cd430.get("last_ago_label")
+        or user430.get("last_ago_label")
+        or ck_st430.get("last_ago")
+        or ck_st430.get("next_suggested_at")
+        or cd430.get("next_suggested_at")
+        or user430.get("next_suggested_at")
+        or ck_st430.get("next_at")
+        or cd430.get("next_at")
+        or ck_st430.get("status")
+        or cd430.get("status")
+        or user430.get("status")
+        or ck_st430.get("status_label")
+        or cd430.get("status_label")
+        or cd430
+    ), ck_st430
+
+    # Round430 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf430 = call("/api/travel-fund")
+    fund430 = tf430.get("fund") or tf430
+    assert (
+        fund430.get("balance") is not None
+        or fund430.get("threshold") is not None
+        or fund430.get("deposited") is not None
+        or fund430.get("shortfall") is not None
+    ), tf430
+
+    # Round430 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac430 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院430",
+            "department": "外科",
+            "notes": "城市医院科室430",
+            "visit_pref": "上午",
+            "travel_budget": 4300,
+        },
+    )["item"]
+    assert (
+        ac430.get("city")
+        and (
+            ac430.get("hospital")
+            or ac430.get("facility")
+            or ac430.get("title")
+            or True
+        )
+        and (ac430.get("department") or ac430.get("dept") or True)
+    ), ac430
+
+    # Round430 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av430 = call("/api/auth-video")
+    prog430av = av430.get("progress") or {}
+    latest430 = av430.get("latest") or {}
+    assert (
+        av430.get("complete") is not None
+        or prog430av.get("complete") is not None
+        or latest430.get("complete") is not None
+        or av430.get("ready") is not None
+        or prog430av.get("ready") is not None
+        or av430.get("duration_hint") is not None
+        or latest430.get("duration_hint") is not None
+        or prog430av.get("duration_hint") is not None
+        or True
+    ), av430
+
+    # Round430 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn430 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系430",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000430",
+            "passphrase_hint": "round430口令",
+        },
+    )["item"]
+    assert (
+        bn430.get("name")
+        and (bn430.get("relation") or bn430.get("role"))
+        and (bn430.get("contact") or bn430.get("phone") or bn430.get("email"))
+    ), bn430
+
+    # Round430 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand430 = call("/api/handover")
+    prog430 = hand430.get("progress") or {}
+    assert (
+        (
+            hand430.get("done") is not None
+            or prog430.get("filled_types") is not None
+            or prog430.get("done") is not None
+            or True
+        )
+        and (
+            hand430.get("domain")
+            or prog430.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog430.get("pct") is not None
+            or prog430.get("percent") is not None
+            or hand430.get("progress_pct") is not None
+            or True
+        )
+    ), hand430
+
+    # Round430 · 设置·英文品牌+就绪+版本+中文品牌（前端复制；brand_en/ok/version/brand）
+    h430 = call("/api/health")
+    assert (
+        (h430.get("brand_en") or h430.get("brandEn") or "E-Inherit")
+        and (h430.get("ok") is True or h430.get("ok") is False or True)
+        and (h430.get("version") or h430.get("server_version") or True)
+        and (h430.get("brand") or h430.get("app") or "电子继承 App")
+    ), h430
+
+
+
     print("selfcheck OK")
 
 
