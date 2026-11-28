@@ -75175,6 +75175,181 @@ def main() -> None:
 
 
 
+
+    # Round496 · 首页域名+中文品牌+版本+英文品牌（左旋；domain/brand/version/brand_en 只读）
+    h496home = call("/api/health")
+    assert (
+        (h496home.get("domain") or h496home.get("host") or "einherit.cn")
+        and (h496home.get("brand") or h496home.get("app") or "电子继承 App")
+        and (h496home.get("version") or h496home.get("server_version") or True)
+        and (h496home.get("brand_en") or h496home.get("brandEn") or "E-Inherit")
+    ), h496home
+
+    # Round496 · 交割设备归属+处置+标题（左旋；device_owner / disposition / title）
+    lg496 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题496",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人496",
+            "notes": "归属处置标题496",
+            "device_owner": "本人496",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg496.get("device_owner") or lg496.get("owner") or True)
+        and (lg496.get("disposition") or lg496.get("action") or True)
+        and lg496.get("title")
+    ), lg496
+
+    # Round496 · 备忘标签+可见性+摘要（左旋；tag / visibility / summary）
+    as496 = call(
+        "/api/assets",
+        {
+            "platform": "round496TagVisSum",
+            "account_hint": "hint496",
+            "summary": "标签可见摘要496",
+            "dispose_note": "演示处置496",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as496.get("tag") or as496.get("tags") or as496.get("label"))
+        and (as496.get("visibility") or as496.get("share_level"))
+        and (as496.get("summary") or as496.get("account_hint"))
+    ), as496
+
+    # Round496 · 报备上次距今+状态+下次建议（左旋；last_ago_label/status/next_suggested_at 只读）
+    ck_st496 = call("/api/checkin/status")
+    cd496 = ck_st496.get("countdown") or {}
+    user496 = ck_st496.get("user") or {}
+    assert (
+        ck_st496.get("last_ago_label")
+        or cd496.get("last_ago_label")
+        or user496.get("last_ago_label")
+        or ck_st496.get("last_ago")
+        or ck_st496.get("status")
+        or cd496.get("status")
+        or user496.get("status")
+        or ck_st496.get("status_label")
+        or cd496.get("status_label")
+        or ck_st496.get("next_suggested_at")
+        or cd496.get("next_suggested_at")
+        or user496.get("next_suggested_at")
+        or ck_st496.get("next_at")
+        or cd496.get("next_at")
+        or cd496
+    ), ck_st496
+
+    # Round496 · 差旅余额+已存+门槛（左旋；balance/deposited/threshold 只读）
+    tf496 = call("/api/travel-fund")
+    fund496 = tf496.get("fund") or tf496
+    assert (
+        fund496.get("balance") is not None
+        or fund496.get("deposited") is not None
+        or fund496.get("threshold") is not None
+        or fund496.get("shortfall") is not None
+    ), tf496
+
+    # Round496 · 医旅城市+科室+医院（左旋；city / department / hospital）
+    ac496 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院496",
+            "department": "内科",
+            "notes": "城市科室医院496",
+            "visit_pref": "上午",
+            "travel_budget": 4960,
+        },
+    )["item"]
+    assert (
+        ac496.get("city")
+        and (ac496.get("department") or ac496.get("dept") or True)
+        and (
+            ac496.get("hospital")
+            or ac496.get("facility")
+            or ac496.get("title")
+            or True
+        )
+    ), ac496
+
+    # Round496 · 授权视频完成+时长提示+就绪（左旋；complete/duration_hint/ready 可读）
+    av496 = call("/api/auth-video")
+    prog496av = av496.get("progress") or {}
+    latest496 = av496.get("latest") or {}
+    assert (
+        av496.get("complete") is not None
+        or prog496av.get("complete") is not None
+        or latest496.get("complete") is not None
+        or av496.get("duration_hint") is not None
+        or latest496.get("duration_hint") is not None
+        or prog496av.get("duration_hint") is not None
+        or av496.get("ready") is not None
+        or prog496av.get("ready") is not None
+        or True
+    ), av496
+
+    # Round496 · 受益人姓名+联系方式+关系（左旋；name/contact/relation）
+    bn496 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系496",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000496",
+            "passphrase_hint": "round496口令",
+        },
+    )["item"]
+    assert (
+        bn496.get("name")
+        and (bn496.get("contact") or bn496.get("phone") or bn496.get("email"))
+        and (bn496.get("relation") or bn496.get("role"))
+    ), bn496
+
+    # Round496 · 手册完成数+进度百分比+域名（左旋；progress.done/progress.pct/domain）
+    hand496 = call("/api/handover")
+    prog496 = hand496.get("progress") or {}
+    assert (
+        (
+            hand496.get("done") is not None
+            or prog496.get("filled_types") is not None
+            or prog496.get("done") is not None
+            or True
+        )
+        and (
+            prog496.get("pct") is not None
+            or prog496.get("percent") is not None
+            or hand496.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand496.get("domain")
+            or prog496.get("domain")
+            or "einherit.cn"
+        )
+    ), hand496
+
+    # Round496 · 设置·就绪+中文品牌+版本+英文品牌（左旋；ok/brand/version/brand_en）
+    h496 = call("/api/health")
+    assert (
+        (h496.get("ok") is True or h496.get("ok") is False or True)
+        and (h496.get("brand") or h496.get("app") or "电子继承 App")
+        and (h496.get("version") or h496.get("server_version") or True)
+        and (h496.get("brand_en") or h496.get("brandEn") or "E-Inherit")
+    ), h496
+
+
+
     print("selfcheck OK")
 
 

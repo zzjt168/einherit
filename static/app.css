@@ -19918,3 +19918,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandEnOkBrandVersionR495CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round496 左旋：域名·中文·版本·英文 / 归属处置标题 / 标签可见摘要 / 距今状态下次 / 余额已存门槛 —— */
+#homeDomainBrandVersionBrandEnCalmBarR496,
+#checkinLastAgoStatusNextSuggestedPlainR496CopyCard,
+#travelBalanceDepositedThresholdPlainR496CopyCard,
+#avCompleteDurationHintReadyCopyR496Card,
+#handDoneProgressPctDomainCopyR496Card,
+#settingsOkBrandVersionBrandEnR496CopyCard {
+  letter-spacing: 0.01em;
+}
