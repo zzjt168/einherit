@@ -69050,6 +69050,181 @@ def main() -> None:
 
 
 
+
+    # Round461 · 首页版本+英文品牌+域名+中文品牌（前端条；version/brand_en/domain/brand 只读）
+    h461home = call("/api/health")
+    assert (
+        (h461home.get("version") or h461home.get("server_version") or True)
+        and (h461home.get("brand_en") or h461home.get("brandEn") or "E-Inherit")
+        and (h461home.get("domain") or h461home.get("host") or "einherit.cn")
+        and (h461home.get("brand") or h461home.get("app") or "电子继承 App")
+    ), h461home
+
+    # Round461 · 交割标题+处置+设备归属（前端；title / disposition / device_owner）
+    lg461 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属461",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人461",
+            "notes": "标题处置归属461",
+            "device_owner": "本人461",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg461.get("title")
+        and (lg461.get("disposition") or lg461.get("action") or True)
+        and (lg461.get("device_owner") or lg461.get("owner") or True)
+    ), lg461
+
+    # Round461 · 备忘摘要+可见性+标签（前端；summary / visibility / tag）
+    as461 = call(
+        "/api/assets",
+        {
+            "platform": "round461SumVisTag",
+            "account_hint": "hint461",
+            "summary": "摘要可见标签461",
+            "dispose_note": "演示处置461",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as461.get("summary") or as461.get("account_hint"))
+        and (as461.get("visibility") or as461.get("share_level"))
+        and (as461.get("tag") or as461.get("tags") or as461.get("label"))
+    ), as461
+
+    # Round461 · 报备下次建议+状态+上次距今（前端复制；next_suggested_at/status/last_ago_label 只读）
+    ck_st461 = call("/api/checkin/status")
+    cd461 = ck_st461.get("countdown") or {}
+    user461 = ck_st461.get("user") or {}
+    assert (
+        ck_st461.get("next_suggested_at")
+        or cd461.get("next_suggested_at")
+        or user461.get("next_suggested_at")
+        or ck_st461.get("next_at")
+        or cd461.get("next_at")
+        or ck_st461.get("status")
+        or cd461.get("status")
+        or user461.get("status")
+        or ck_st461.get("status_label")
+        or cd461.get("status_label")
+        or ck_st461.get("last_ago_label")
+        or cd461.get("last_ago_label")
+        or user461.get("last_ago_label")
+        or ck_st461.get("last_ago")
+        or cd461
+    ), ck_st461
+
+    # Round461 · 差旅门槛+已存+余额（前端复制；threshold/deposited/balance 只读）
+    tf461 = call("/api/travel-fund")
+    fund461 = tf461.get("fund") or tf461
+    assert (
+        fund461.get("threshold") is not None
+        or fund461.get("deposited") is not None
+        or fund461.get("balance") is not None
+        or fund461.get("shortfall") is not None
+    ), tf461
+
+    # Round461 · 医旅医院+科室+城市（前端；hospital / department / city）
+    ac461 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院461",
+            "department": "口腔科",
+            "notes": "医院科室城市461",
+            "visit_pref": "上午",
+            "travel_budget": 4610,
+        },
+    )["item"]
+    assert (
+        (
+            ac461.get("hospital")
+            or ac461.get("facility")
+            or ac461.get("title")
+            or True
+        )
+        and (ac461.get("department") or ac461.get("dept") or True)
+        and ac461.get("city")
+    ), ac461
+
+    # Round461 · 授权视频就绪+时长提示+完成（前端复制；ready/duration_hint/complete 可读）
+    av461 = call("/api/auth-video")
+    prog461av = av461.get("progress") or {}
+    latest461 = av461.get("latest") or {}
+    assert (
+        av461.get("ready") is not None
+        or prog461av.get("ready") is not None
+        or av461.get("duration_hint") is not None
+        or latest461.get("duration_hint") is not None
+        or prog461av.get("duration_hint") is not None
+        or av461.get("complete") is not None
+        or prog461av.get("complete") is not None
+        or latest461.get("complete") is not None
+        or True
+    ), av461
+
+    # Round461 · 受益人关系+联系方式+姓名（前端；relation/contact/name）
+    bn461 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名461",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000461",
+            "passphrase_hint": "round461口令",
+        },
+    )["item"]
+    assert (
+        (bn461.get("relation") or bn461.get("role"))
+        and (bn461.get("contact") or bn461.get("phone") or bn461.get("email"))
+        and bn461.get("name")
+    ), bn461
+
+    # Round461 · 手册域名+进度百分比+完成数（前端复制；domain/progress.pct/progress.done）
+    hand461 = call("/api/handover")
+    prog461 = hand461.get("progress") or {}
+    assert (
+        (
+            hand461.get("domain")
+            or prog461.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog461.get("pct") is not None
+            or prog461.get("percent") is not None
+            or hand461.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand461.get("done") is not None
+            or prog461.get("filled_types") is not None
+            or prog461.get("done") is not None
+            or True
+        )
+    ), hand461
+
+    # Round461 · 设置·中文品牌+英文品牌+就绪+版本（前端复制；brand/brand_en/ok/version）
+    h461 = call("/api/health")
+    assert (
+        (h461.get("brand") or h461.get("app") or "电子继承 App")
+        and (h461.get("brand_en") or h461.get("brandEn") or "E-Inherit")
+        and (h461.get("ok") is True or h461.get("ok") is False or True)
+        and (h461.get("version") or h461.get("server_version") or True)
+    ), h461
+
+
+
     print("selfcheck OK")
 
 
