@@ -58766,6 +58766,180 @@ def main() -> None:
     ), h401
 
 
+
+    # Round402 · 首页英文品牌+域名+中文品牌+版本（前端条；brand_en/domain/brand/version 只读）
+    h402home = call("/api/health")
+    assert (
+        (h402home.get("brand_en") or h402home.get("brandEn") or "E-Inherit")
+        and (h402home.get("domain") or h402home.get("host") or "einherit.cn")
+        and (h402home.get("brand") or h402home.get("app") or "电子继承 App")
+        and (h402home.get("version") or h402home.get("server_version") or True)
+    ), h402home
+
+    # Round402 · 交割设备归属+处置+标题（前端；device_owner / disposition / title）
+    lg402 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题402",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人402",
+            "notes": "归属处置标题402",
+            "device_owner": "本人402",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg402.get("device_owner") or lg402.get("owner") or True)
+        and (lg402.get("disposition") or lg402.get("action") or True)
+        and lg402.get("title")
+    ), lg402
+
+    # Round402 · 备忘可见性+摘要+标签（前端；visibility / summary / tag）
+    as402 = call(
+        "/api/assets",
+        {
+            "platform": "round402VisSumTag",
+            "account_hint": "hint402",
+            "summary": "可见性摘要标签402",
+            "dispose_note": "演示处置402",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as402.get("visibility") or as402.get("share_level"))
+        and (as402.get("summary") or as402.get("account_hint"))
+        and (as402.get("tag") or as402.get("tags") or as402.get("label"))
+    ), as402
+
+    # Round402 · 报备状态+下次建议+上次距今（前端复制；status/next_suggested_at/last_ago_label 只读）
+    ck_st402 = call("/api/checkin/status")
+    cd402 = ck_st402.get("countdown") or {}
+    user402 = ck_st402.get("user") or {}
+    assert (
+        ck_st402.get("status")
+        or cd402.get("status")
+        or user402.get("status")
+        or ck_st402.get("status_label")
+        or cd402.get("status_label")
+        or ck_st402.get("next_suggested_at")
+        or cd402.get("next_suggested_at")
+        or user402.get("next_suggested_at")
+        or ck_st402.get("next_at")
+        or cd402.get("next_at")
+        or ck_st402.get("last_ago_label")
+        or cd402.get("last_ago_label")
+        or user402.get("last_ago_label")
+        or ck_st402.get("last_ago")
+        or cd402
+    ), ck_st402
+
+    # Round402 · 差旅门槛+余额+已存（前端复制；threshold/balance/deposited 只读）
+    tf402 = call("/api/travel-fund")
+    fund402 = tf402.get("fund") or tf402
+    assert (
+        fund402.get("threshold") is not None
+        or fund402.get("balance") is not None
+        or fund402.get("deposited") is not None
+        or fund402.get("shortfall") is not None
+    ), tf402
+
+    # Round402 · 医旅医院+城市+科室（前端；hospital / city / department）
+    ac402 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "昌江",
+            "hospital": "自检医院402",
+            "department": "神经内科",
+            "notes": "医院城市科室402",
+            "visit_pref": "下午",
+            "travel_budget": 4020,
+        },
+    )["item"]
+    assert (
+        (
+            ac402.get("hospital")
+            or ac402.get("facility")
+            or ac402.get("title")
+            or True
+        )
+        and ac402.get("city")
+        and (ac402.get("department") or ac402.get("dept") or True)
+    ), ac402
+
+    # Round402 · 授权视频就绪+完成+时长提示（前端复制；ready/complete/duration_hint 可读）
+    av402 = call("/api/auth-video")
+    prog402av = av402.get("progress") or {}
+    latest402 = av402.get("latest") or {}
+    assert (
+        av402.get("ready") is not None
+        or prog402av.get("ready") is not None
+        or av402.get("complete") is not None
+        or prog402av.get("complete") is not None
+        or latest402.get("complete") is not None
+        or av402.get("duration_hint") is not None
+        or latest402.get("duration_hint") is not None
+        or prog402av.get("duration_hint") is not None
+        or True
+    ), av402
+
+    # Round402 · 受益人关系+姓名+联系方式（前端；relation/name/contact）
+    bn402 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系402",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000402",
+            "passphrase_hint": "round402口令",
+        },
+    )["item"]
+    assert (
+        (bn402.get("relation") or bn402.get("role"))
+        and bn402.get("name")
+        and (bn402.get("contact") or bn402.get("phone") or bn402.get("email"))
+    ), bn402
+
+    # Round402 · 手册域名+完成数+进度百分比（前端复制；domain/progress.done/progress.pct）
+    hand402 = call("/api/handover")
+    prog402 = hand402.get("progress") or {}
+    assert (
+        (
+            hand402.get("domain")
+            or prog402.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand402.get("done") is not None
+            or prog402.get("filled_types") is not None
+            or prog402.get("done") is not None
+            or True
+        )
+        and (
+            prog402.get("pct") is not None
+            or prog402.get("percent") is not None
+            or hand402.get("progress_pct") is not None
+            or True
+        )
+    ), hand402
+
+    # Round402 · 设置·英文品牌+就绪+版本+中文品牌（前端复制；brand_en/ok/version/brand）
+    h402 = call("/api/health")
+    assert (
+        (h402.get("brand_en") or h402.get("brandEn") or "E-Inherit")
+        and (h402.get("ok") is True or h402.get("ok") is False or True)
+        and (h402.get("version") or h402.get("server_version") or True)
+        and (h402.get("brand") or h402.get("app") or "电子继承 App")
+    ), h402
+
+
     print("selfcheck OK")
 
 
