@@ -19708,3 +19708,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandEnOkBrandVersionR474CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round475：英文·版本·品牌·域名 / 归属处置标题 / 标签可见摘要 / 距今状态下次 / 余额已存门槛 —— */
+#homeBrandEnVersionBrandDomainCalmBarR475,
+#checkinLastAgoStatusNextSuggestedPlainR475CopyCard,
+#travelBalanceDepositedThresholdPlainR475CopyCard,
+#avCompleteDurationHintReadyCopyR475Card,
+#handDoneProgressPctDomainCopyR475Card,
+#settingsOkBrandVersionBrandEnR475CopyCard {
+  letter-spacing: 0.01em;
+}
