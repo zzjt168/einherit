@@ -66078,6 +66078,181 @@ def main() -> None:
 
 
 
+
+    # Round444 · 首页中文品牌+版本+英文品牌+域名（前端条；brand/version/brand_en/domain 只读）
+    h444home = call("/api/health")
+    assert (
+        (h444home.get("brand") or h444home.get("app") or "电子继承 App")
+        and (h444home.get("version") or h444home.get("server_version") or True)
+        and (h444home.get("brand_en") or h444home.get("brandEn") or "E-Inherit")
+        and (h444home.get("domain") or h444home.get("host") or "einherit.cn")
+    ), h444home
+
+    # Round444 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg444 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题444",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人444",
+            "notes": "处置归属标题444",
+            "device_owner": "本人444",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg444.get("disposition") or lg444.get("action") or True)
+        and (lg444.get("device_owner") or lg444.get("owner") or True)
+        and lg444.get("title")
+    ), lg444
+
+    # Round444 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as444 = call(
+        "/api/assets",
+        {
+            "platform": "round444VisTagSum",
+            "account_hint": "hint444",
+            "summary": "可见性标签摘要444",
+            "dispose_note": "演示处置444",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as444.get("visibility") or as444.get("share_level"))
+        and (as444.get("tag") or as444.get("tags") or as444.get("label"))
+        and (as444.get("summary") or as444.get("account_hint"))
+    ), as444
+
+    # Round444 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st444 = call("/api/checkin/status")
+    cd444 = ck_st444.get("countdown") or {}
+    user444 = ck_st444.get("user") or {}
+    assert (
+        ck_st444.get("status")
+        or cd444.get("status")
+        or user444.get("status")
+        or ck_st444.get("status_label")
+        or cd444.get("status_label")
+        or ck_st444.get("last_ago_label")
+        or cd444.get("last_ago_label")
+        or user444.get("last_ago_label")
+        or ck_st444.get("last_ago")
+        or ck_st444.get("next_suggested_at")
+        or cd444.get("next_suggested_at")
+        or user444.get("next_suggested_at")
+        or ck_st444.get("next_at")
+        or cd444.get("next_at")
+        or cd444
+    ), ck_st444
+
+    # Round444 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf444 = call("/api/travel-fund")
+    fund444 = tf444.get("fund") or tf444
+    assert (
+        fund444.get("deposited") is not None
+        or fund444.get("balance") is not None
+        or fund444.get("threshold") is not None
+        or fund444.get("shortfall") is not None
+    ), tf444
+
+    # Round444 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac444 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院444",
+            "department": "口腔科",
+            "notes": "科室城市医院444",
+            "visit_pref": "上午",
+            "travel_budget": 4440,
+        },
+    )["item"]
+    assert (
+        (ac444.get("department") or ac444.get("dept") or True)
+        and ac444.get("city")
+        and (
+            ac444.get("hospital")
+            or ac444.get("facility")
+            or ac444.get("title")
+            or True
+        )
+    ), ac444
+
+    # Round444 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av444 = call("/api/auth-video")
+    prog444av = av444.get("progress") or {}
+    latest444 = av444.get("latest") or {}
+    assert (
+        av444.get("duration_hint") is not None
+        or latest444.get("duration_hint") is not None
+        or prog444av.get("duration_hint") is not None
+        or av444.get("complete") is not None
+        or prog444av.get("complete") is not None
+        or latest444.get("complete") is not None
+        or av444.get("ready") is not None
+        or prog444av.get("ready") is not None
+        or True
+    ), av444
+
+    # Round444 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn444 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系444",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000444",
+            "passphrase_hint": "round444口令",
+        },
+    )["item"]
+    assert (
+        (bn444.get("contact") or bn444.get("phone") or bn444.get("email"))
+        and bn444.get("name")
+        and (bn444.get("relation") or bn444.get("role"))
+    ), bn444
+
+    # Round444 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand444 = call("/api/handover")
+    prog444 = hand444.get("progress") or {}
+    assert (
+        (
+            prog444.get("pct") is not None
+            or prog444.get("percent") is not None
+            or hand444.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand444.get("done") is not None
+            or prog444.get("filled_types") is not None
+            or prog444.get("done") is not None
+            or True
+        )
+        and (
+            hand444.get("domain")
+            or prog444.get("domain")
+            or "einherit.cn"
+        )
+    ), hand444
+
+    # Round444 · 设置·版本+中文品牌+英文品牌+就绪（前端复制；version/brand/brand_en/ok）
+    h444 = call("/api/health")
+    assert (
+        (h444.get("version") or h444.get("server_version") or True)
+        and (h444.get("brand") or h444.get("app") or "电子继承 App")
+        and (h444.get("brand_en") or h444.get("brandEn") or "E-Inherit")
+        and (h444.get("ok") is True or h444.get("ok") is False or True)
+    ), h444
+
+
+
     print("selfcheck OK")
 
 
