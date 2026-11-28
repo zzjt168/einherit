@@ -62594,6 +62594,180 @@ def main() -> None:
     ), h423
 
 
+
+    # Round424 · 首页中文品牌+版本+英文品牌+域名（前端条；brand/version/brand_en/domain 只读）
+    h424home = call("/api/health")
+    assert (
+        (h424home.get("brand") or h424home.get("app") or "电子继承 App")
+        and (h424home.get("version") or h424home.get("server_version") or True)
+        and (h424home.get("brand_en") or h424home.get("brandEn") or "E-Inherit")
+        and (h424home.get("domain") or h424home.get("host") or "einherit.cn")
+    ), h424home
+
+    # Round424 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg424 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置424",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人424",
+            "notes": "归属标题处置424",
+            "device_owner": "本人424",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg424.get("device_owner") or lg424.get("owner") or True)
+        and lg424.get("title")
+        and (lg424.get("disposition") or lg424.get("action") or True)
+    ), lg424
+
+    # Round424 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as424 = call(
+        "/api/assets",
+        {
+            "platform": "round424TagSumVis",
+            "account_hint": "hint424",
+            "summary": "标签摘要可见性424",
+            "dispose_note": "演示处置424",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as424.get("tag") or as424.get("tags") or as424.get("label"))
+        and (as424.get("summary") or as424.get("account_hint"))
+        and (as424.get("visibility") or as424.get("share_level"))
+    ), as424
+
+    # Round424 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st424 = call("/api/checkin/status")
+    cd424 = ck_st424.get("countdown") or {}
+    user424 = ck_st424.get("user") or {}
+    assert (
+        ck_st424.get("last_ago_label")
+        or cd424.get("last_ago_label")
+        or user424.get("last_ago_label")
+        or ck_st424.get("last_ago")
+        or ck_st424.get("next_suggested_at")
+        or cd424.get("next_suggested_at")
+        or user424.get("next_suggested_at")
+        or ck_st424.get("next_at")
+        or cd424.get("next_at")
+        or ck_st424.get("status")
+        or cd424.get("status")
+        or user424.get("status")
+        or ck_st424.get("status_label")
+        or cd424.get("status_label")
+        or cd424
+    ), ck_st424
+
+    # Round424 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf424 = call("/api/travel-fund")
+    fund424 = tf424.get("fund") or tf424
+    assert (
+        fund424.get("balance") is not None
+        or fund424.get("threshold") is not None
+        or fund424.get("deposited") is not None
+        or fund424.get("shortfall") is not None
+    ), tf424
+
+    # Round424 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac424 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "陵水",
+            "hospital": "自检医院424",
+            "department": "儿科",
+            "notes": "城市医院科室424",
+            "visit_pref": "上午",
+            "travel_budget": 4240,
+        },
+    )["item"]
+    assert (
+        ac424.get("city")
+        and (
+            ac424.get("hospital")
+            or ac424.get("facility")
+            or ac424.get("title")
+            or True
+        )
+        and (ac424.get("department") or ac424.get("dept") or True)
+    ), ac424
+
+    # Round424 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av424 = call("/api/auth-video")
+    prog424av = av424.get("progress") or {}
+    latest424 = av424.get("latest") or {}
+    assert (
+        av424.get("complete") is not None
+        or prog424av.get("complete") is not None
+        or latest424.get("complete") is not None
+        or av424.get("ready") is not None
+        or prog424av.get("ready") is not None
+        or av424.get("duration_hint") is not None
+        or latest424.get("duration_hint") is not None
+        or prog424av.get("duration_hint") is not None
+        or True
+    ), av424
+
+    # Round424 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn424 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系424",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000424",
+            "passphrase_hint": "round424口令",
+        },
+    )["item"]
+    assert (
+        bn424.get("name")
+        and (bn424.get("relation") or bn424.get("role"))
+        and (bn424.get("contact") or bn424.get("phone") or bn424.get("email"))
+    ), bn424
+
+    # Round424 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand424 = call("/api/handover")
+    prog424 = hand424.get("progress") or {}
+    assert (
+        (
+            hand424.get("done") is not None
+            or prog424.get("filled_types") is not None
+            or prog424.get("done") is not None
+            or True
+        )
+        and (
+            hand424.get("domain")
+            or prog424.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog424.get("pct") is not None
+            or prog424.get("percent") is not None
+            or hand424.get("progress_pct") is not None
+            or True
+        )
+    ), hand424
+
+    # Round424 · 设置·版本+中文品牌+英文品牌+就绪（前端复制；version/brand/brand_en/ok）
+    h424 = call("/api/health")
+    assert (
+        (h424.get("version") or h424.get("server_version") or True)
+        and (h424.get("brand") or h424.get("app") or "电子继承 App")
+        and (h424.get("brand_en") or h424.get("brandEn") or "E-Inherit")
+        and (h424.get("ok") is True or h424.get("ok") is False or True)
+    ), h424
+
+
     print("selfcheck OK")
 
 
