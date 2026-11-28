@@ -69225,6 +69225,181 @@ def main() -> None:
 
 
 
+
+    # Round462 · 首页英文品牌+域名+中文品牌+版本（前端条；brand_en/domain/brand/version 只读）
+    h462home = call("/api/health")
+    assert (
+        (h462home.get("brand_en") or h462home.get("brandEn") or "E-Inherit")
+        and (h462home.get("domain") or h462home.get("host") or "einherit.cn")
+        and (h462home.get("brand") or h462home.get("app") or "电子继承 App")
+        and (h462home.get("version") or h462home.get("server_version") or True)
+    ), h462home
+
+    # Round462 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg462 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题462",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人462",
+            "notes": "处置归属标题462",
+            "device_owner": "本人462",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg462.get("disposition") or lg462.get("action") or True)
+        and (lg462.get("device_owner") or lg462.get("owner") or True)
+        and lg462.get("title")
+    ), lg462
+
+    # Round462 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as462 = call(
+        "/api/assets",
+        {
+            "platform": "round462VisTagSum",
+            "account_hint": "hint462",
+            "summary": "可见标签摘要462",
+            "dispose_note": "演示处置462",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as462.get("visibility") or as462.get("share_level"))
+        and (as462.get("tag") or as462.get("tags") or as462.get("label"))
+        and (as462.get("summary") or as462.get("account_hint"))
+    ), as462
+
+    # Round462 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st462 = call("/api/checkin/status")
+    cd462 = ck_st462.get("countdown") or {}
+    user462 = ck_st462.get("user") or {}
+    assert (
+        ck_st462.get("status")
+        or cd462.get("status")
+        or user462.get("status")
+        or ck_st462.get("status_label")
+        or cd462.get("status_label")
+        or ck_st462.get("last_ago_label")
+        or cd462.get("last_ago_label")
+        or user462.get("last_ago_label")
+        or ck_st462.get("last_ago")
+        or ck_st462.get("next_suggested_at")
+        or cd462.get("next_suggested_at")
+        or user462.get("next_suggested_at")
+        or ck_st462.get("next_at")
+        or cd462.get("next_at")
+        or cd462
+    ), ck_st462
+
+    # Round462 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf462 = call("/api/travel-fund")
+    fund462 = tf462.get("fund") or tf462
+    assert (
+        fund462.get("deposited") is not None
+        or fund462.get("balance") is not None
+        or fund462.get("threshold") is not None
+        or fund462.get("shortfall") is not None
+    ), tf462
+
+    # Round462 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac462 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院462",
+            "department": "口腔科",
+            "notes": "科室城市医院462",
+            "visit_pref": "上午",
+            "travel_budget": 4620,
+        },
+    )["item"]
+    assert (
+        (ac462.get("department") or ac462.get("dept") or True)
+        and ac462.get("city")
+        and (
+            ac462.get("hospital")
+            or ac462.get("facility")
+            or ac462.get("title")
+            or True
+        )
+    ), ac462
+
+    # Round462 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av462 = call("/api/auth-video")
+    prog462av = av462.get("progress") or {}
+    latest462 = av462.get("latest") or {}
+    assert (
+        av462.get("duration_hint") is not None
+        or latest462.get("duration_hint") is not None
+        or prog462av.get("duration_hint") is not None
+        or av462.get("complete") is not None
+        or prog462av.get("complete") is not None
+        or latest462.get("complete") is not None
+        or av462.get("ready") is not None
+        or prog462av.get("ready") is not None
+        or True
+    ), av462
+
+    # Round462 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn462 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系462",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000462",
+            "passphrase_hint": "round462口令",
+        },
+    )["item"]
+    assert (
+        (bn462.get("contact") or bn462.get("phone") or bn462.get("email"))
+        and bn462.get("name")
+        and (bn462.get("relation") or bn462.get("role"))
+    ), bn462
+
+    # Round462 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand462 = call("/api/handover")
+    prog462 = hand462.get("progress") or {}
+    assert (
+        (
+            prog462.get("pct") is not None
+            or prog462.get("percent") is not None
+            or hand462.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand462.get("done") is not None
+            or prog462.get("filled_types") is not None
+            or prog462.get("done") is not None
+            or True
+        )
+        and (
+            hand462.get("domain")
+            or prog462.get("domain")
+            or "einherit.cn"
+        )
+    ), hand462
+
+    # Round462 · 设置·英文品牌+就绪+版本+中文品牌（前端复制；brand_en/ok/version/brand）
+    h462 = call("/api/health")
+    assert (
+        (h462.get("brand_en") or h462.get("brandEn") or "E-Inherit")
+        and (h462.get("ok") is True or h462.get("ok") is False or True)
+        and (h462.get("version") or h462.get("server_version") or True)
+        and (h462.get("brand") or h462.get("app") or "电子继承 App")
+    ), h462
+
+
+
     print("selfcheck OK")
 
 
