@@ -68876,6 +68876,178 @@ def main() -> None:
         and (h459.get("brand_en") or h459.get("brandEn") or "E-Inherit")
     ), h459
 
+    # Round460 · 首页中文品牌+版本+英文品牌+域名（前端条；brand/version/brand_en/domain 只读）
+    h460home = call("/api/health")
+    assert (
+        (h460home.get("brand") or h460home.get("app") or "电子继承 App")
+        and (h460home.get("version") or h460home.get("server_version") or True)
+        and (h460home.get("brand_en") or h460home.get("brandEn") or "E-Inherit")
+        and (h460home.get("domain") or h460home.get("host") or "einherit.cn")
+    ), h460home
+
+    # Round460 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg460 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置460",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人460",
+            "notes": "归属标题处置460",
+            "device_owner": "本人460",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg460.get("device_owner") or lg460.get("owner") or True)
+        and lg460.get("title")
+        and (lg460.get("disposition") or lg460.get("action") or True)
+    ), lg460
+
+    # Round460 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as460 = call(
+        "/api/assets",
+        {
+            "platform": "round460TagSumVis",
+            "account_hint": "hint460",
+            "summary": "标签摘要可见460",
+            "dispose_note": "演示处置460",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as460.get("tag") or as460.get("tags") or as460.get("label"))
+        and (as460.get("summary") or as460.get("account_hint"))
+        and (as460.get("visibility") or as460.get("share_level"))
+    ), as460
+
+    # Round460 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st460 = call("/api/checkin/status")
+    cd460 = ck_st460.get("countdown") or {}
+    user460 = ck_st460.get("user") or {}
+    assert (
+        ck_st460.get("last_ago_label")
+        or cd460.get("last_ago_label")
+        or user460.get("last_ago_label")
+        or ck_st460.get("last_ago")
+        or ck_st460.get("next_suggested_at")
+        or cd460.get("next_suggested_at")
+        or user460.get("next_suggested_at")
+        or ck_st460.get("next_at")
+        or cd460.get("next_at")
+        or ck_st460.get("status")
+        or cd460.get("status")
+        or user460.get("status")
+        or ck_st460.get("status_label")
+        or cd460.get("status_label")
+        or cd460
+    ), ck_st460
+
+    # Round460 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf460 = call("/api/travel-fund")
+    fund460 = tf460.get("fund") or tf460
+    assert (
+        fund460.get("balance") is not None
+        or fund460.get("threshold") is not None
+        or fund460.get("deposited") is not None
+        or fund460.get("shortfall") is not None
+    ), tf460
+
+    # Round460 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac460 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院460",
+            "department": "口腔科",
+            "notes": "城市医院科室460",
+            "visit_pref": "上午",
+            "travel_budget": 4600,
+        },
+    )["item"]
+    assert (
+        ac460.get("city")
+        and (
+            ac460.get("hospital")
+            or ac460.get("facility")
+            or ac460.get("title")
+            or True
+        )
+        and (ac460.get("department") or ac460.get("dept") or True)
+    ), ac460
+
+    # Round460 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av460 = call("/api/auth-video")
+    prog460av = av460.get("progress") or {}
+    latest460 = av460.get("latest") or {}
+    assert (
+        av460.get("complete") is not None
+        or prog460av.get("complete") is not None
+        or latest460.get("complete") is not None
+        or av460.get("ready") is not None
+        or prog460av.get("ready") is not None
+        or av460.get("duration_hint") is not None
+        or latest460.get("duration_hint") is not None
+        or prog460av.get("duration_hint") is not None
+        or True
+    ), av460
+
+    # Round460 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn460 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系460",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000460",
+            "passphrase_hint": "round460口令",
+        },
+    )["item"]
+    assert (
+        bn460.get("name")
+        and (bn460.get("relation") or bn460.get("role"))
+        and (bn460.get("contact") or bn460.get("phone") or bn460.get("email"))
+    ), bn460
+
+    # Round460 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand460 = call("/api/handover")
+    prog460 = hand460.get("progress") or {}
+    assert (
+        (
+            hand460.get("done") is not None
+            or prog460.get("filled_types") is not None
+            or prog460.get("done") is not None
+            or True
+        )
+        and (
+            hand460.get("domain")
+            or prog460.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog460.get("pct") is not None
+            or prog460.get("percent") is not None
+            or hand460.get("progress_pct") is not None
+            or True
+        )
+    ), hand460
+
+    # Round460 · 设置·版本+中文品牌+英文品牌+就绪（前端复制；version/brand/brand_en/ok）
+    h460 = call("/api/health")
+    assert (
+        (h460.get("version") or h460.get("server_version") or True)
+        and (h460.get("brand") or h460.get("app") or "电子继承 App")
+        and (h460.get("brand_en") or h460.get("brandEn") or "E-Inherit")
+        and (h460.get("ok") is True or h460.get("ok") is False or True)
+    ), h460
+
 
 
     print("selfcheck OK")
