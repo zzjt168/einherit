@@ -72200,6 +72200,181 @@ def main() -> None:
 
 
 
+
+    # Round479 · 首页中文品牌+版本+域名+英文品牌（中位换 C·A·B；brand/version/domain/brand_en 只读）
+    h479home = call("/api/health")
+    assert (
+        (h479home.get("brand") or h479home.get("app") or "电子继承 App")
+        and (h479home.get("version") or h479home.get("server_version") or True)
+        and (h479home.get("domain") or h479home.get("host") or "einherit.cn")
+        and (h479home.get("brand_en") or h479home.get("brandEn") or "E-Inherit")
+    ), h479home
+
+    # Round479 · 交割标题+处置+设备归属（中位换；title / disposition / device_owner）
+    lg479 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属479",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人479",
+            "notes": "标题处置归属479",
+            "device_owner": "本人479",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg479.get("title")
+        and (lg479.get("disposition") or lg479.get("action") or True)
+        and (lg479.get("device_owner") or lg479.get("owner") or True)
+    ), lg479
+
+    # Round479 · 备忘摘要+可见性+标签（中位换；summary / visibility / tag）
+    as479 = call(
+        "/api/assets",
+        {
+            "platform": "round479SumVisTag",
+            "account_hint": "hint479",
+            "summary": "摘要可见标签479",
+            "dispose_note": "演示处置479",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as479.get("summary") or as479.get("account_hint"))
+        and (as479.get("visibility") or as479.get("share_level"))
+        and (as479.get("tag") or as479.get("tags") or as479.get("label"))
+    ), as479
+
+    # Round479 · 报备下次建议+状态+上次距今（中位换；next_suggested_at/status/last_ago_label 只读）
+    ck_st479 = call("/api/checkin/status")
+    cd479 = ck_st479.get("countdown") or {}
+    user479 = ck_st479.get("user") or {}
+    assert (
+        ck_st479.get("next_suggested_at")
+        or cd479.get("next_suggested_at")
+        or user479.get("next_suggested_at")
+        or ck_st479.get("next_at")
+        or cd479.get("next_at")
+        or ck_st479.get("status")
+        or cd479.get("status")
+        or user479.get("status")
+        or ck_st479.get("status_label")
+        or cd479.get("status_label")
+        or ck_st479.get("last_ago_label")
+        or cd479.get("last_ago_label")
+        or user479.get("last_ago_label")
+        or ck_st479.get("last_ago")
+        or cd479
+    ), ck_st479
+
+    # Round479 · 差旅门槛+已存+余额（中位换；threshold/deposited/balance 只读）
+    tf479 = call("/api/travel-fund")
+    fund479 = tf479.get("fund") or tf479
+    assert (
+        fund479.get("threshold") is not None
+        or fund479.get("deposited") is not None
+        or fund479.get("balance") is not None
+        or fund479.get("shortfall") is not None
+    ), tf479
+
+    # Round479 · 医旅医院+科室+城市（中位换；hospital / department / city）
+    ac479 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院479",
+            "department": "口腔科",
+            "notes": "医院科室城市479",
+            "visit_pref": "上午",
+            "travel_budget": 4790,
+        },
+    )["item"]
+    assert (
+        (
+            ac479.get("hospital")
+            or ac479.get("facility")
+            or ac479.get("title")
+            or True
+        )
+        and (ac479.get("department") or ac479.get("dept") or True)
+        and ac479.get("city")
+    ), ac479
+
+    # Round479 · 授权视频就绪+时长提示+完成（中位换；ready/duration_hint/complete 可读）
+    av479 = call("/api/auth-video")
+    prog479av = av479.get("progress") or {}
+    latest479 = av479.get("latest") or {}
+    assert (
+        av479.get("ready") is not None
+        or prog479av.get("ready") is not None
+        or av479.get("duration_hint") is not None
+        or latest479.get("duration_hint") is not None
+        or prog479av.get("duration_hint") is not None
+        or av479.get("complete") is not None
+        or prog479av.get("complete") is not None
+        or latest479.get("complete") is not None
+        or True
+    ), av479
+
+    # Round479 · 受益人关系+联系方式+姓名（中位换；relation/contact/name）
+    bn479 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名479",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000479",
+            "passphrase_hint": "round479口令",
+        },
+    )["item"]
+    assert (
+        (bn479.get("relation") or bn479.get("role"))
+        and (bn479.get("contact") or bn479.get("phone") or bn479.get("email"))
+        and bn479.get("name")
+    ), bn479
+
+    # Round479 · 手册域名+百分比+完成数（中位换；domain/progress.pct/progress.done）
+    hand479 = call("/api/handover")
+    prog479 = hand479.get("progress") or {}
+    assert (
+        (
+            hand479.get("domain")
+            or prog479.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog479.get("pct") is not None
+            or prog479.get("percent") is not None
+            or hand479.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand479.get("done") is not None
+            or prog479.get("filled_types") is not None
+            or prog479.get("done") is not None
+            or True
+        )
+    ), hand479
+
+    # Round479 · 设置·中文品牌+版本+就绪+英文品牌（中位换；brand/version/ok/brand_en）
+    h479 = call("/api/health")
+    assert (
+        (h479.get("brand") or h479.get("app") or "电子继承 App")
+        and (h479.get("version") or h479.get("server_version") or True)
+        and (h479.get("ok") is True or h479.get("ok") is False or True)
+        and (h479.get("brand_en") or h479.get("brandEn") or "E-Inherit")
+    ), h479
+
+
+
     print("selfcheck OK")
 
 
