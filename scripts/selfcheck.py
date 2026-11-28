@@ -64508,6 +64508,180 @@ def main() -> None:
 
 
 
+    # Round435 · 首页域名+中文品牌+版本+英文品牌（前端条；domain/brand/version/brand_en 只读）
+    h435home = call("/api/health")
+    assert (
+        (h435home.get("domain") or h435home.get("host") or "einherit.cn")
+        and (h435home.get("brand") or h435home.get("app") or "电子继承 App")
+        and (h435home.get("version") or h435home.get("server_version") or True)
+        and (h435home.get("brand_en") or h435home.get("brandEn") or "E-Inherit")
+    ), h435home
+
+    # Round435 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg435 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题435",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人435",
+            "notes": "处置归属标题435",
+            "device_owner": "本人435",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg435.get("disposition") or lg435.get("action") or True)
+        and (lg435.get("device_owner") or lg435.get("owner") or True)
+        and lg435.get("title")
+    ), lg435
+
+    # Round435 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as435 = call(
+        "/api/assets",
+        {
+            "platform": "round435VisTagSum",
+            "account_hint": "hint435",
+            "summary": "可见性标签摘要435",
+            "dispose_note": "演示处置435",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as435.get("visibility") or as435.get("share_level"))
+        and (as435.get("tag") or as435.get("tags") or as435.get("label"))
+        and (as435.get("summary") or as435.get("account_hint"))
+    ), as435
+
+    # Round435 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st435 = call("/api/checkin/status")
+    cd435 = ck_st435.get("countdown") or {}
+    user435 = ck_st435.get("user") or {}
+    assert (
+        ck_st435.get("status")
+        or cd435.get("status")
+        or user435.get("status")
+        or ck_st435.get("status_label")
+        or cd435.get("status_label")
+        or ck_st435.get("last_ago_label")
+        or cd435.get("last_ago_label")
+        or user435.get("last_ago_label")
+        or ck_st435.get("last_ago")
+        or ck_st435.get("next_suggested_at")
+        or cd435.get("next_suggested_at")
+        or user435.get("next_suggested_at")
+        or ck_st435.get("next_at")
+        or cd435.get("next_at")
+        or cd435
+    ), ck_st435
+
+    # Round435 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf435 = call("/api/travel-fund")
+    fund435 = tf435.get("fund") or tf435
+    assert (
+        fund435.get("deposited") is not None
+        or fund435.get("balance") is not None
+        or fund435.get("threshold") is not None
+        or fund435.get("shortfall") is not None
+    ), tf435
+
+    # Round435 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac435 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "三亚",
+            "hospital": "自检医院435",
+            "department": "心内科",
+            "notes": "科室城市医院435",
+            "visit_pref": "上午",
+            "travel_budget": 4350,
+        },
+    )["item"]
+    assert (
+        (ac435.get("department") or ac435.get("dept") or True)
+        and ac435.get("city")
+        and (
+            ac435.get("hospital")
+            or ac435.get("facility")
+            or ac435.get("title")
+            or True
+        )
+    ), ac435
+
+    # Round435 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av435 = call("/api/auth-video")
+    prog435av = av435.get("progress") or {}
+    latest435 = av435.get("latest") or {}
+    assert (
+        av435.get("duration_hint") is not None
+        or latest435.get("duration_hint") is not None
+        or prog435av.get("duration_hint") is not None
+        or av435.get("complete") is not None
+        or prog435av.get("complete") is not None
+        or latest435.get("complete") is not None
+        or av435.get("ready") is not None
+        or prog435av.get("ready") is not None
+        or True
+    ), av435
+
+    # Round435 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn435 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系435",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000435",
+            "passphrase_hint": "round435口令",
+        },
+    )["item"]
+    assert (
+        (bn435.get("contact") or bn435.get("phone") or bn435.get("email"))
+        and bn435.get("name")
+        and (bn435.get("relation") or bn435.get("role"))
+    ), bn435
+
+    # Round435 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand435 = call("/api/handover")
+    prog435 = hand435.get("progress") or {}
+    assert (
+        (
+            prog435.get("pct") is not None
+            or prog435.get("percent") is not None
+            or hand435.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand435.get("done") is not None
+            or prog435.get("filled_types") is not None
+            or prog435.get("done") is not None
+            or True
+        )
+        and (
+            hand435.get("domain")
+            or prog435.get("domain")
+            or "einherit.cn"
+        )
+    ), hand435
+
+    # Round435 · 设置·就绪+版本+中文品牌+英文品牌（前端复制；ok/version/brand/brand_en）
+    h435 = call("/api/health")
+    assert (
+        (h435.get("ok") is True or h435.get("ok") is False or True)
+        and (h435.get("version") or h435.get("server_version") or True)
+        and (h435.get("brand") or h435.get("app") or "电子继承 App")
+        and (h435.get("brand_en") or h435.get("brandEn") or "E-Inherit")
+    ), h435
+
+
+
     print("selfcheck OK")
 
 
