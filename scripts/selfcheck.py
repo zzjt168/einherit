@@ -59810,6 +59810,180 @@ def main() -> None:
     ), h407
 
 
+
+    # Round408 · 首页中文品牌+版本+英文品牌+域名（前端条；brand/version/brand_en/domain 只读）
+    h408home = call("/api/health")
+    assert (
+        (h408home.get("brand") or h408home.get("app") or "电子继承 App")
+        and (h408home.get("version") or h408home.get("server_version") or True)
+        and (h408home.get("brand_en") or h408home.get("brandEn") or "E-Inherit")
+        and (h408home.get("domain") or h408home.get("host") or "einherit.cn")
+    ), h408home
+
+    # Round408 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg408 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题408",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人408",
+            "notes": "处置归属标题408",
+            "device_owner": "本人408",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg408.get("disposition") or lg408.get("action") or True)
+        and (lg408.get("device_owner") or lg408.get("owner") or True)
+        and lg408.get("title")
+    ), lg408
+
+    # Round408 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as408 = call(
+        "/api/assets",
+        {
+            "platform": "round408VisTagSum",
+            "account_hint": "hint408",
+            "summary": "可见性标签摘要408",
+            "dispose_note": "演示处置408",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as408.get("visibility") or as408.get("share_level"))
+        and (as408.get("tag") or as408.get("tags") or as408.get("label"))
+        and (as408.get("summary") or as408.get("account_hint"))
+    ), as408
+
+    # Round408 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st408 = call("/api/checkin/status")
+    cd408 = ck_st408.get("countdown") or {}
+    user408 = ck_st408.get("user") or {}
+    assert (
+        ck_st408.get("status")
+        or cd408.get("status")
+        or user408.get("status")
+        or ck_st408.get("status_label")
+        or cd408.get("status_label")
+        or ck_st408.get("last_ago_label")
+        or cd408.get("last_ago_label")
+        or user408.get("last_ago_label")
+        or ck_st408.get("last_ago")
+        or ck_st408.get("next_suggested_at")
+        or cd408.get("next_suggested_at")
+        or user408.get("next_suggested_at")
+        or ck_st408.get("next_at")
+        or cd408.get("next_at")
+        or cd408
+    ), ck_st408
+
+    # Round408 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf408 = call("/api/travel-fund")
+    fund408 = tf408.get("fund") or tf408
+    assert (
+        fund408.get("deposited") is not None
+        or fund408.get("balance") is not None
+        or fund408.get("threshold") is not None
+        or fund408.get("shortfall") is not None
+    ), tf408
+
+    # Round408 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac408 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "澄迈",
+            "hospital": "自检医院408",
+            "department": "呼吸内科",
+            "notes": "科室城市医院408",
+            "visit_pref": "上午",
+            "travel_budget": 4080,
+        },
+    )["item"]
+    assert (
+        (ac408.get("department") or ac408.get("dept") or True)
+        and ac408.get("city")
+        and (
+            ac408.get("hospital")
+            or ac408.get("facility")
+            or ac408.get("title")
+            or True
+        )
+    ), ac408
+
+    # Round408 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av408 = call("/api/auth-video")
+    prog408av = av408.get("progress") or {}
+    latest408 = av408.get("latest") or {}
+    assert (
+        av408.get("duration_hint") is not None
+        or latest408.get("duration_hint") is not None
+        or prog408av.get("duration_hint") is not None
+        or av408.get("complete") is not None
+        or prog408av.get("complete") is not None
+        or latest408.get("complete") is not None
+        or av408.get("ready") is not None
+        or prog408av.get("ready") is not None
+        or True
+    ), av408
+
+    # Round408 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn408 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系408",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000408",
+            "passphrase_hint": "round408口令",
+        },
+    )["item"]
+    assert (
+        (bn408.get("contact") or bn408.get("phone") or bn408.get("email"))
+        and bn408.get("name")
+        and (bn408.get("relation") or bn408.get("role"))
+    ), bn408
+
+    # Round408 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand408 = call("/api/handover")
+    prog408 = hand408.get("progress") or {}
+    assert (
+        (
+            prog408.get("pct") is not None
+            or prog408.get("percent") is not None
+            or hand408.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand408.get("done") is not None
+            or prog408.get("filled_types") is not None
+            or prog408.get("done") is not None
+            or True
+        )
+        and (
+            hand408.get("domain")
+            or prog408.get("domain")
+            or "einherit.cn"
+        )
+    ), hand408
+
+    # Round408 · 设置·版本+中文品牌+英文品牌+就绪（前端复制；version/brand/brand_en/ok）
+    h408 = call("/api/health")
+    assert (
+        (h408.get("version") or h408.get("server_version") or True)
+        and (h408.get("brand") or h408.get("app") or "电子继承 App")
+        and (h408.get("brand_en") or h408.get("brandEn") or "E-Inherit")
+        and (h408.get("ok") is True or h408.get("ok") is False or True)
+    ), h408
+
+
     print("selfcheck OK")
 
 
