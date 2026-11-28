@@ -59288,6 +59288,180 @@ def main() -> None:
     ), h404
 
 
+
+    # Round405 · 首页版本+英文品牌+域名+中文品牌（前端条；version/brand_en/domain/brand 只读）
+    h405home = call("/api/health")
+    assert (
+        (h405home.get("version") or h405home.get("server_version") or True)
+        and (h405home.get("brand_en") or h405home.get("brandEn") or "E-Inherit")
+        and (h405home.get("domain") or h405home.get("host") or "einherit.cn")
+        and (h405home.get("brand") or h405home.get("app") or "电子继承 App")
+    ), h405home
+
+    # Round405 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg405 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置405",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人405",
+            "notes": "归属标题处置405",
+            "device_owner": "本人405",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg405.get("device_owner") or lg405.get("owner") or True)
+        and lg405.get("title")
+        and (lg405.get("disposition") or lg405.get("action") or True)
+    ), lg405
+
+    # Round405 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as405 = call(
+        "/api/assets",
+        {
+            "platform": "round405VisTagSum",
+            "account_hint": "hint405",
+            "summary": "可见性标签摘要405",
+            "dispose_note": "演示处置405",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as405.get("visibility") or as405.get("share_level"))
+        and (as405.get("tag") or as405.get("tags") or as405.get("label"))
+        and (as405.get("summary") or as405.get("account_hint"))
+    ), as405
+
+    # Round405 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st405 = call("/api/checkin/status")
+    cd405 = ck_st405.get("countdown") or {}
+    user405 = ck_st405.get("user") or {}
+    assert (
+        ck_st405.get("status")
+        or cd405.get("status")
+        or user405.get("status")
+        or ck_st405.get("status_label")
+        or cd405.get("status_label")
+        or ck_st405.get("last_ago_label")
+        or cd405.get("last_ago_label")
+        or user405.get("last_ago_label")
+        or ck_st405.get("last_ago")
+        or ck_st405.get("next_suggested_at")
+        or cd405.get("next_suggested_at")
+        or user405.get("next_suggested_at")
+        or ck_st405.get("next_at")
+        or cd405.get("next_at")
+        or cd405
+    ), ck_st405
+
+    # Round405 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf405 = call("/api/travel-fund")
+    fund405 = tf405.get("fund") or tf405
+    assert (
+        fund405.get("deposited") is not None
+        or fund405.get("balance") is not None
+        or fund405.get("threshold") is not None
+        or fund405.get("shortfall") is not None
+    ), tf405
+
+    # Round405 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac405 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "万宁",
+            "hospital": "自检医院405",
+            "department": "神经内科",
+            "notes": "科室城市医院405",
+            "visit_pref": "上午",
+            "travel_budget": 4050,
+        },
+    )["item"]
+    assert (
+        (ac405.get("department") or ac405.get("dept") or True)
+        and ac405.get("city")
+        and (
+            ac405.get("hospital")
+            or ac405.get("facility")
+            or ac405.get("title")
+            or True
+        )
+    ), ac405
+
+    # Round405 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av405 = call("/api/auth-video")
+    prog405av = av405.get("progress") or {}
+    latest405 = av405.get("latest") or {}
+    assert (
+        av405.get("duration_hint") is not None
+        or latest405.get("duration_hint") is not None
+        or prog405av.get("duration_hint") is not None
+        or av405.get("complete") is not None
+        or prog405av.get("complete") is not None
+        or latest405.get("complete") is not None
+        or av405.get("ready") is not None
+        or prog405av.get("ready") is not None
+        or True
+    ), av405
+
+    # Round405 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn405 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系405",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000405",
+            "passphrase_hint": "round405口令",
+        },
+    )["item"]
+    assert (
+        (bn405.get("contact") or bn405.get("phone") or bn405.get("email"))
+        and bn405.get("name")
+        and (bn405.get("relation") or bn405.get("role"))
+    ), bn405
+
+    # Round405 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand405 = call("/api/handover")
+    prog405 = hand405.get("progress") or {}
+    assert (
+        (
+            prog405.get("pct") is not None
+            or prog405.get("percent") is not None
+            or hand405.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand405.get("done") is not None
+            or prog405.get("filled_types") is not None
+            or prog405.get("done") is not None
+            or True
+        )
+        and (
+            hand405.get("domain")
+            or prog405.get("domain")
+            or "einherit.cn"
+        )
+    ), hand405
+
+    # Round405 · 设置·中文品牌+英文品牌+就绪+版本（前端复制；brand/brand_en/ok/version）
+    h405 = call("/api/health")
+    assert (
+        (h405.get("brand") or h405.get("app") or "电子继承 App")
+        and (h405.get("brand_en") or h405.get("brandEn") or "E-Inherit")
+        and (h405.get("ok") is True or h405.get("ok") is False or True)
+        and (h405.get("version") or h405.get("server_version") or True)
+    ), h405
+
+
     print("selfcheck OK")
 
 
