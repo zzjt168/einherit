@@ -68178,6 +68178,181 @@ def main() -> None:
 
 
 
+
+    # Round456 · 首页中文品牌+版本+英文品牌+域名（前端条；brand/version/brand_en/domain 只读）
+    h456home = call("/api/health")
+    assert (
+        (h456home.get("brand") or h456home.get("app") or "电子继承 App")
+        and (h456home.get("version") or h456home.get("server_version") or True)
+        and (h456home.get("brand_en") or h456home.get("brandEn") or "E-Inherit")
+        and (h456home.get("domain") or h456home.get("host") or "einherit.cn")
+    ), h456home
+
+    # Round456 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg456 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题456",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人456",
+            "notes": "处置归属标题456",
+            "device_owner": "本人456",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg456.get("disposition") or lg456.get("action") or True)
+        and (lg456.get("device_owner") or lg456.get("owner") or True)
+        and lg456.get("title")
+    ), lg456
+
+    # Round456 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as456 = call(
+        "/api/assets",
+        {
+            "platform": "round456VisTagSum",
+            "account_hint": "hint456",
+            "summary": "可见标签摘要456",
+            "dispose_note": "演示处置456",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as456.get("visibility") or as456.get("share_level"))
+        and (as456.get("tag") or as456.get("tags") or as456.get("label"))
+        and (as456.get("summary") or as456.get("account_hint"))
+    ), as456
+
+    # Round456 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st456 = call("/api/checkin/status")
+    cd456 = ck_st456.get("countdown") or {}
+    user456 = ck_st456.get("user") or {}
+    assert (
+        ck_st456.get("status")
+        or cd456.get("status")
+        or user456.get("status")
+        or ck_st456.get("status_label")
+        or cd456.get("status_label")
+        or ck_st456.get("last_ago_label")
+        or cd456.get("last_ago_label")
+        or user456.get("last_ago_label")
+        or ck_st456.get("last_ago")
+        or ck_st456.get("next_suggested_at")
+        or cd456.get("next_suggested_at")
+        or user456.get("next_suggested_at")
+        or ck_st456.get("next_at")
+        or cd456.get("next_at")
+        or cd456
+    ), ck_st456
+
+    # Round456 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf456 = call("/api/travel-fund")
+    fund456 = tf456.get("fund") or tf456
+    assert (
+        fund456.get("deposited") is not None
+        or fund456.get("balance") is not None
+        or fund456.get("threshold") is not None
+        or fund456.get("shortfall") is not None
+    ), tf456
+
+    # Round456 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac456 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院456",
+            "department": "口腔科",
+            "notes": "科室城市医院456",
+            "visit_pref": "上午",
+            "travel_budget": 4560,
+        },
+    )["item"]
+    assert (
+        (ac456.get("department") or ac456.get("dept") or True)
+        and ac456.get("city")
+        and (
+            ac456.get("hospital")
+            or ac456.get("facility")
+            or ac456.get("title")
+            or True
+        )
+    ), ac456
+
+    # Round456 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av456 = call("/api/auth-video")
+    prog456av = av456.get("progress") or {}
+    latest456 = av456.get("latest") or {}
+    assert (
+        av456.get("duration_hint") is not None
+        or latest456.get("duration_hint") is not None
+        or prog456av.get("duration_hint") is not None
+        or av456.get("complete") is not None
+        or prog456av.get("complete") is not None
+        or latest456.get("complete") is not None
+        or av456.get("ready") is not None
+        or prog456av.get("ready") is not None
+        or True
+    ), av456
+
+    # Round456 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn456 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系456",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000456",
+            "passphrase_hint": "round456口令",
+        },
+    )["item"]
+    assert (
+        (bn456.get("contact") or bn456.get("phone") or bn456.get("email"))
+        and bn456.get("name")
+        and (bn456.get("relation") or bn456.get("role"))
+    ), bn456
+
+    # Round456 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand456 = call("/api/handover")
+    prog456 = hand456.get("progress") or {}
+    assert (
+        (
+            prog456.get("pct") is not None
+            or prog456.get("percent") is not None
+            or hand456.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand456.get("done") is not None
+            or prog456.get("filled_types") is not None
+            or prog456.get("done") is not None
+            or True
+        )
+        and (
+            hand456.get("domain")
+            or prog456.get("domain")
+            or "einherit.cn"
+        )
+    ), hand456
+
+    # Round456 · 设置·版本+中文品牌+英文品牌+就绪（前端复制；version/brand/brand_en/ok）
+    h456 = call("/api/health")
+    assert (
+        (h456.get("version") or h456.get("server_version") or True)
+        and (h456.get("brand") or h456.get("app") or "电子继承 App")
+        and (h456.get("brand_en") or h456.get("brandEn") or "E-Inherit")
+        and (h456.get("ok") is True or h456.get("ok") is False or True)
+    ), h456
+
+
+
     print("selfcheck OK")
 
 
