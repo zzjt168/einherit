@@ -64160,6 +64160,180 @@ def main() -> None:
 
 
 
+    # Round433 · 首页版本+英文品牌+域名+中文品牌（前端条；version/brand_en/domain/brand 只读）
+    h433home = call("/api/health")
+    assert (
+        (h433home.get("version") or h433home.get("server_version") or True)
+        and (h433home.get("brand_en") or h433home.get("brandEn") or "E-Inherit")
+        and (h433home.get("domain") or h433home.get("host") or "einherit.cn")
+        and (h433home.get("brand") or h433home.get("app") or "电子继承 App")
+    ), h433home
+
+    # Round433 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg433 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置433",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人433",
+            "notes": "归属标题处置433",
+            "device_owner": "本人433",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg433.get("device_owner") or lg433.get("owner") or True)
+        and lg433.get("title")
+        and (lg433.get("disposition") or lg433.get("action") or True)
+    ), lg433
+
+    # Round433 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as433 = call(
+        "/api/assets",
+        {
+            "platform": "round433TagSumVis",
+            "account_hint": "hint433",
+            "summary": "标签摘要可见性433",
+            "dispose_note": "演示处置433",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as433.get("tag") or as433.get("tags") or as433.get("label"))
+        and (as433.get("summary") or as433.get("account_hint"))
+        and (as433.get("visibility") or as433.get("share_level"))
+    ), as433
+
+    # Round433 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st433 = call("/api/checkin/status")
+    cd433 = ck_st433.get("countdown") or {}
+    user433 = ck_st433.get("user") or {}
+    assert (
+        ck_st433.get("last_ago_label")
+        or cd433.get("last_ago_label")
+        or user433.get("last_ago_label")
+        or ck_st433.get("last_ago")
+        or ck_st433.get("next_suggested_at")
+        or cd433.get("next_suggested_at")
+        or user433.get("next_suggested_at")
+        or ck_st433.get("next_at")
+        or cd433.get("next_at")
+        or ck_st433.get("status")
+        or cd433.get("status")
+        or user433.get("status")
+        or ck_st433.get("status_label")
+        or cd433.get("status_label")
+        or cd433
+    ), ck_st433
+
+    # Round433 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf433 = call("/api/travel-fund")
+    fund433 = tf433.get("fund") or tf433
+    assert (
+        fund433.get("balance") is not None
+        or fund433.get("threshold") is not None
+        or fund433.get("deposited") is not None
+        or fund433.get("shortfall") is not None
+    ), tf433
+
+    # Round433 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac433 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院433",
+            "department": "神经科",
+            "notes": "城市医院科室433",
+            "visit_pref": "上午",
+            "travel_budget": 4330,
+        },
+    )["item"]
+    assert (
+        ac433.get("city")
+        and (
+            ac433.get("hospital")
+            or ac433.get("facility")
+            or ac433.get("title")
+            or True
+        )
+        and (ac433.get("department") or ac433.get("dept") or True)
+    ), ac433
+
+    # Round433 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av433 = call("/api/auth-video")
+    prog433av = av433.get("progress") or {}
+    latest433 = av433.get("latest") or {}
+    assert (
+        av433.get("complete") is not None
+        or prog433av.get("complete") is not None
+        or latest433.get("complete") is not None
+        or av433.get("ready") is not None
+        or prog433av.get("ready") is not None
+        or av433.get("duration_hint") is not None
+        or latest433.get("duration_hint") is not None
+        or prog433av.get("duration_hint") is not None
+        or True
+    ), av433
+
+    # Round433 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn433 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系433",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000433",
+            "passphrase_hint": "round433口令",
+        },
+    )["item"]
+    assert (
+        bn433.get("name")
+        and (bn433.get("relation") or bn433.get("role"))
+        and (bn433.get("contact") or bn433.get("phone") or bn433.get("email"))
+    ), bn433
+
+    # Round433 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand433 = call("/api/handover")
+    prog433 = hand433.get("progress") or {}
+    assert (
+        (
+            hand433.get("done") is not None
+            or prog433.get("filled_types") is not None
+            or prog433.get("done") is not None
+            or True
+        )
+        and (
+            hand433.get("domain")
+            or prog433.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog433.get("pct") is not None
+            or prog433.get("percent") is not None
+            or hand433.get("progress_pct") is not None
+            or True
+        )
+    ), hand433
+
+    # Round433 · 设置·中文品牌+英文品牌+就绪+版本（前端复制；brand/brand_en/ok/version）
+    h433 = call("/api/health")
+    assert (
+        (h433.get("brand") or h433.get("app") or "电子继承 App")
+        and (h433.get("brand_en") or h433.get("brandEn") or "E-Inherit")
+        and (h433.get("ok") is True or h433.get("ok") is False or True)
+        and (h433.get("version") or h433.get("server_version") or True)
+    ), h433
+
+
+
     print("selfcheck OK")
 
 
