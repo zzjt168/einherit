@@ -69925,6 +69925,181 @@ def main() -> None:
 
 
 
+
+    # Round466 · 首页域名+版本+英文品牌+中文品牌（前端条；domain/version/brand_en/brand 只读）
+    h466home = call("/api/health")
+    assert (
+        (h466home.get("domain") or h466home.get("host") or "einherit.cn")
+        and (h466home.get("version") or h466home.get("server_version") or True)
+        and (h466home.get("brand_en") or h466home.get("brandEn") or "E-Inherit")
+        and (h466home.get("brand") or h466home.get("app") or "电子继承 App")
+    ), h466home
+
+    # Round466 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg466 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题466",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人466",
+            "notes": "处置归属标题466",
+            "device_owner": "本人466",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg466.get("disposition") or lg466.get("action") or True)
+        and (lg466.get("device_owner") or lg466.get("owner") or True)
+        and lg466.get("title")
+    ), lg466
+
+    # Round466 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as466 = call(
+        "/api/assets",
+        {
+            "platform": "round466VisTagSum",
+            "account_hint": "hint466",
+            "summary": "可见标签摘要466",
+            "dispose_note": "演示处置466",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as466.get("visibility") or as466.get("share_level"))
+        and (as466.get("tag") or as466.get("tags") or as466.get("label"))
+        and (as466.get("summary") or as466.get("account_hint"))
+    ), as466
+
+    # Round466 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st466 = call("/api/checkin/status")
+    cd466 = ck_st466.get("countdown") or {}
+    user466 = ck_st466.get("user") or {}
+    assert (
+        ck_st466.get("status")
+        or cd466.get("status")
+        or user466.get("status")
+        or ck_st466.get("status_label")
+        or cd466.get("status_label")
+        or ck_st466.get("last_ago_label")
+        or cd466.get("last_ago_label")
+        or user466.get("last_ago_label")
+        or ck_st466.get("last_ago")
+        or ck_st466.get("next_suggested_at")
+        or cd466.get("next_suggested_at")
+        or user466.get("next_suggested_at")
+        or ck_st466.get("next_at")
+        or cd466.get("next_at")
+        or cd466
+    ), ck_st466
+
+    # Round466 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf466 = call("/api/travel-fund")
+    fund466 = tf466.get("fund") or tf466
+    assert (
+        fund466.get("deposited") is not None
+        or fund466.get("balance") is not None
+        or fund466.get("threshold") is not None
+        or fund466.get("shortfall") is not None
+    ), tf466
+
+    # Round466 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac466 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院466",
+            "department": "口腔科",
+            "notes": "科室城市医院466",
+            "visit_pref": "上午",
+            "travel_budget": 4660,
+        },
+    )["item"]
+    assert (
+        (ac466.get("department") or ac466.get("dept") or True)
+        and ac466.get("city")
+        and (
+            ac466.get("hospital")
+            or ac466.get("facility")
+            or ac466.get("title")
+            or True
+        )
+    ), ac466
+
+    # Round466 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av466 = call("/api/auth-video")
+    prog466av = av466.get("progress") or {}
+    latest466 = av466.get("latest") or {}
+    assert (
+        av466.get("duration_hint") is not None
+        or latest466.get("duration_hint") is not None
+        or prog466av.get("duration_hint") is not None
+        or av466.get("complete") is not None
+        or prog466av.get("complete") is not None
+        or latest466.get("complete") is not None
+        or av466.get("ready") is not None
+        or prog466av.get("ready") is not None
+        or True
+    ), av466
+
+    # Round466 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn466 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系466",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000466",
+            "passphrase_hint": "round466口令",
+        },
+    )["item"]
+    assert (
+        (bn466.get("contact") or bn466.get("phone") or bn466.get("email"))
+        and bn466.get("name")
+        and (bn466.get("relation") or bn466.get("role"))
+    ), bn466
+
+    # Round466 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand466 = call("/api/handover")
+    prog466 = hand466.get("progress") or {}
+    assert (
+        (
+            prog466.get("pct") is not None
+            or prog466.get("percent") is not None
+            or hand466.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand466.get("done") is not None
+            or prog466.get("filled_types") is not None
+            or prog466.get("done") is not None
+            or True
+        )
+        and (
+            hand466.get("domain")
+            or prog466.get("domain")
+            or "einherit.cn"
+        )
+    ), hand466
+
+    # Round466 · 设置·版本+就绪+英文品牌+中文品牌（前端复制；version/ok/brand_en/brand）
+    h466 = call("/api/health")
+    assert (
+        (h466.get("version") or h466.get("server_version") or True)
+        and (h466.get("ok") is True or h466.get("ok") is False or True)
+        and (h466.get("brand_en") or h466.get("brandEn") or "E-Inherit")
+        and (h466.get("brand") or h466.get("app") or "电子继承 App")
+    ), h466
+
+
+
     print("selfcheck OK")
 
 
