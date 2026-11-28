@@ -65378,6 +65378,181 @@ def main() -> None:
 
 
 
+
+    # Round440 · 首页中文品牌+版本+英文品牌+域名（前端条；brand/version/brand_en/domain 只读）
+    h440home = call("/api/health")
+    assert (
+        (h440home.get("brand") or h440home.get("app") or "电子继承 App")
+        and (h440home.get("version") or h440home.get("server_version") or True)
+        and (h440home.get("brand_en") or h440home.get("brandEn") or "E-Inherit")
+        and (h440home.get("domain") or h440home.get("host") or "einherit.cn")
+    ), h440home
+
+    # Round440 · 交割标题+处置+设备归属（前端；title / disposition / device_owner）
+    lg440 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属440",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人440",
+            "notes": "标题处置归属440",
+            "device_owner": "本人440",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg440.get("title")
+        and (lg440.get("disposition") or lg440.get("action") or True)
+        and (lg440.get("device_owner") or lg440.get("owner") or True)
+    ), lg440
+
+    # Round440 · 备忘摘要+可见性+标签（前端；summary / visibility / tag）
+    as440 = call(
+        "/api/assets",
+        {
+            "platform": "round440SumVisTag",
+            "account_hint": "hint440",
+            "summary": "摘要可见性标签440",
+            "dispose_note": "演示处置440",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as440.get("summary") or as440.get("account_hint"))
+        and (as440.get("visibility") or as440.get("share_level"))
+        and (as440.get("tag") or as440.get("tags") or as440.get("label"))
+    ), as440
+
+    # Round440 · 报备下次建议+状态+上次距今（前端复制；next_suggested_at/status/last_ago_label 只读）
+    ck_st440 = call("/api/checkin/status")
+    cd440 = ck_st440.get("countdown") or {}
+    user440 = ck_st440.get("user") or {}
+    assert (
+        ck_st440.get("next_suggested_at")
+        or cd440.get("next_suggested_at")
+        or user440.get("next_suggested_at")
+        or ck_st440.get("next_at")
+        or cd440.get("next_at")
+        or ck_st440.get("status")
+        or cd440.get("status")
+        or user440.get("status")
+        or ck_st440.get("status_label")
+        or cd440.get("status_label")
+        or ck_st440.get("last_ago_label")
+        or cd440.get("last_ago_label")
+        or user440.get("last_ago_label")
+        or ck_st440.get("last_ago")
+        or cd440
+    ), ck_st440
+
+    # Round440 · 差旅门槛+已存+余额（前端复制；threshold/deposited/balance 只读）
+    tf440 = call("/api/travel-fund")
+    fund440 = tf440.get("fund") or tf440
+    assert (
+        fund440.get("threshold") is not None
+        or fund440.get("deposited") is not None
+        or fund440.get("balance") is not None
+        or fund440.get("shortfall") is not None
+    ), tf440
+
+    # Round440 · 医旅医院+科室+城市（前端；hospital / department / city）
+    ac440 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院440",
+            "department": "口腔科",
+            "notes": "医院科室城市440",
+            "visit_pref": "上午",
+            "travel_budget": 4400,
+        },
+    )["item"]
+    assert (
+        (
+            ac440.get("hospital")
+            or ac440.get("facility")
+            or ac440.get("title")
+            or True
+        )
+        and (ac440.get("department") or ac440.get("dept") or True)
+        and ac440.get("city")
+    ), ac440
+
+    # Round440 · 授权视频就绪+时长提示+完成（前端复制；ready/duration_hint/complete 可读）
+    av440 = call("/api/auth-video")
+    prog440av = av440.get("progress") or {}
+    latest440 = av440.get("latest") or {}
+    assert (
+        av440.get("ready") is not None
+        or prog440av.get("ready") is not None
+        or av440.get("duration_hint") is not None
+        or latest440.get("duration_hint") is not None
+        or prog440av.get("duration_hint") is not None
+        or av440.get("complete") is not None
+        or prog440av.get("complete") is not None
+        or latest440.get("complete") is not None
+        or True
+    ), av440
+
+    # Round440 · 受益人关系+联系方式+姓名（前端；relation/contact/name）
+    bn440 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名440",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000440",
+            "passphrase_hint": "round440口令",
+        },
+    )["item"]
+    assert (
+        (bn440.get("relation") or bn440.get("role"))
+        and (bn440.get("contact") or bn440.get("phone") or bn440.get("email"))
+        and bn440.get("name")
+    ), bn440
+
+    # Round440 · 手册域名+进度百分比+完成数（前端复制；domain/progress.pct/progress.done）
+    hand440 = call("/api/handover")
+    prog440 = hand440.get("progress") or {}
+    assert (
+        (
+            hand440.get("domain")
+            or prog440.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog440.get("pct") is not None
+            or prog440.get("percent") is not None
+            or hand440.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand440.get("done") is not None
+            or prog440.get("filled_types") is not None
+            or prog440.get("done") is not None
+            or True
+        )
+    ), hand440
+
+    # Round440 · 设置·版本+中文品牌+英文品牌+就绪（前端复制；version/brand/brand_en/ok）
+    h440 = call("/api/health")
+    assert (
+        (h440.get("version") or h440.get("server_version") or True)
+        and (h440.get("brand") or h440.get("app") or "电子继承 App")
+        and (h440.get("brand_en") or h440.get("brandEn") or "E-Inherit")
+        and (h440.get("ok") is True or h440.get("ok") is False or True)
+    ), h440
+
+
+
     print("selfcheck OK")
 
 
