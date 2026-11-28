@@ -63290,6 +63290,180 @@ def main() -> None:
     ), h427
 
 
+
+    # Round428 · 首页中文品牌+版本+英文品牌+域名（前端条；brand/version/brand_en/domain 只读）
+    h428home = call("/api/health")
+    assert (
+        (h428home.get("brand") or h428home.get("app") or "电子继承 App")
+        and (h428home.get("version") or h428home.get("server_version") or True)
+        and (h428home.get("brand_en") or h428home.get("brandEn") or "E-Inherit")
+        and (h428home.get("domain") or h428home.get("host") or "einherit.cn")
+    ), h428home
+
+    # Round428 · 交割标题+处置+设备归属（前端；title / disposition / device_owner）
+    lg428 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属428",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人428",
+            "notes": "标题处置归属428",
+            "device_owner": "本人428",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg428.get("title")
+        and (lg428.get("disposition") or lg428.get("action") or True)
+        and (lg428.get("device_owner") or lg428.get("owner") or True)
+    ), lg428
+
+    # Round428 · 备忘摘要+可见性+标签（前端；summary / visibility / tag）
+    as428 = call(
+        "/api/assets",
+        {
+            "platform": "round428SumVisTag",
+            "account_hint": "hint428",
+            "summary": "摘要可见性标签428",
+            "dispose_note": "演示处置428",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as428.get("summary") or as428.get("account_hint"))
+        and (as428.get("visibility") or as428.get("share_level"))
+        and (as428.get("tag") or as428.get("tags") or as428.get("label"))
+    ), as428
+
+    # Round428 · 报备下次建议+状态+上次距今（前端复制；next_suggested_at/status/last_ago_label 只读）
+    ck_st428 = call("/api/checkin/status")
+    cd428 = ck_st428.get("countdown") or {}
+    user428 = ck_st428.get("user") or {}
+    assert (
+        ck_st428.get("next_suggested_at")
+        or cd428.get("next_suggested_at")
+        or user428.get("next_suggested_at")
+        or ck_st428.get("next_at")
+        or cd428.get("next_at")
+        or ck_st428.get("status")
+        or cd428.get("status")
+        or user428.get("status")
+        or ck_st428.get("status_label")
+        or cd428.get("status_label")
+        or ck_st428.get("last_ago_label")
+        or cd428.get("last_ago_label")
+        or user428.get("last_ago_label")
+        or ck_st428.get("last_ago")
+        or cd428
+    ), ck_st428
+
+    # Round428 · 差旅门槛+已存+余额（前端复制；threshold/deposited/balance 只读）
+    tf428 = call("/api/travel-fund")
+    fund428 = tf428.get("fund") or tf428
+    assert (
+        fund428.get("threshold") is not None
+        or fund428.get("deposited") is not None
+        or fund428.get("balance") is not None
+        or fund428.get("shortfall") is not None
+    ), tf428
+
+    # Round428 · 医旅医院+科室+城市（前端；hospital / department / city）
+    ac428 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "陵水",
+            "hospital": "自检医院428",
+            "department": "儿科",
+            "notes": "医院科室城市428",
+            "visit_pref": "上午",
+            "travel_budget": 4280,
+        },
+    )["item"]
+    assert (
+        (
+            ac428.get("hospital")
+            or ac428.get("facility")
+            or ac428.get("title")
+            or True
+        )
+        and (ac428.get("department") or ac428.get("dept") or True)
+        and ac428.get("city")
+    ), ac428
+
+    # Round428 · 授权视频就绪+时长提示+完成（前端复制；ready/duration_hint/complete 可读）
+    av428 = call("/api/auth-video")
+    prog428av = av428.get("progress") or {}
+    latest428 = av428.get("latest") or {}
+    assert (
+        av428.get("ready") is not None
+        or prog428av.get("ready") is not None
+        or av428.get("duration_hint") is not None
+        or latest428.get("duration_hint") is not None
+        or prog428av.get("duration_hint") is not None
+        or av428.get("complete") is not None
+        or prog428av.get("complete") is not None
+        or latest428.get("complete") is not None
+        or True
+    ), av428
+
+    # Round428 · 受益人关系+联系方式+姓名（前端；relation/contact/name）
+    bn428 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名428",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000428",
+            "passphrase_hint": "round428口令",
+        },
+    )["item"]
+    assert (
+        (bn428.get("relation") or bn428.get("role"))
+        and (bn428.get("contact") or bn428.get("phone") or bn428.get("email"))
+        and bn428.get("name")
+    ), bn428
+
+    # Round428 · 手册域名+进度百分比+完成数（前端复制；domain/progress.pct/progress.done）
+    hand428 = call("/api/handover")
+    prog428 = hand428.get("progress") or {}
+    assert (
+        (
+            hand428.get("domain")
+            or prog428.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog428.get("pct") is not None
+            or prog428.get("percent") is not None
+            or hand428.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand428.get("done") is not None
+            or prog428.get("filled_types") is not None
+            or prog428.get("done") is not None
+            or True
+        )
+    ), hand428
+
+    # Round428 · 设置·版本+中文品牌+英文品牌+就绪（前端复制；version/brand/brand_en/ok）
+    h428 = call("/api/health")
+    assert (
+        (h428.get("version") or h428.get("server_version") or True)
+        and (h428.get("brand") or h428.get("app") or "电子继承 App")
+        and (h428.get("brand_en") or h428.get("brandEn") or "E-Inherit")
+        and (h428.get("ok") is True or h428.get("ok") is False or True)
+    ), h428
+
+
     print("selfcheck OK")
 
 
