@@ -19658,3 +19658,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandBrandEnOkVersionR469CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round470：域名·英文·版本·品牌 / 处置标题归属 / 可见摘要标签 / 状态下次距今 / 已存门槛余额 —— */
+#homeDomainBrandEnVersionBrandCalmBarR470,
+#checkinStatusNextSuggestedLastAgoPlainR470CopyCard,
+#travelDepositedThresholdBalancePlainR470CopyCard,
+#avDurationHintReadyCompleteCopyR470Card,
+#handProgressPctDomainDoneCopyR470Card,
+#settingsBrandEnOkBrandVersionR470CopyCard {
+  letter-spacing: 0.01em;
+}
