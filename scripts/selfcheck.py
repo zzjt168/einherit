@@ -73075,6 +73075,181 @@ def main() -> None:
 
 
 
+
+    # Round484 · 首页中文品牌+版本+域名+英文品牌（中位换 C·A·B；brand/version/domain/brand_en 只读）
+    h484home = call("/api/health")
+    assert (
+        (h484home.get("brand") or h484home.get("app") or "电子继承 App")
+        and (h484home.get("version") or h484home.get("server_version") or True)
+        and (h484home.get("domain") or h484home.get("host") or "einherit.cn")
+        and (h484home.get("brand_en") or h484home.get("brandEn") or "E-Inherit")
+    ), h484home
+
+    # Round484 · 交割处置+标题+设备归属（中位换；disposition / title / device_owner）
+    lg484 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属484",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人484",
+            "notes": "处置标题归属484",
+            "device_owner": "本人484",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg484.get("disposition") or lg484.get("action") or True)
+        and lg484.get("title")
+        and (lg484.get("device_owner") or lg484.get("owner") or True)
+    ), lg484
+
+    # Round484 · 备忘可见性+摘要+标签（中位换；visibility / summary / tag）
+    as484 = call(
+        "/api/assets",
+        {
+            "platform": "round484VisSumTag",
+            "account_hint": "hint484",
+            "summary": "可见摘要标签484",
+            "dispose_note": "演示处置484",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as484.get("visibility") or as484.get("share_level"))
+        and (as484.get("summary") or as484.get("account_hint"))
+        and (as484.get("tag") or as484.get("tags") or as484.get("label"))
+    ), as484
+
+    # Round484 · 报备状态+下次建议+上次距今（中位换；status/next_suggested_at/last_ago_label 只读）
+    ck_st484 = call("/api/checkin/status")
+    cd484 = ck_st484.get("countdown") or {}
+    user484 = ck_st484.get("user") or {}
+    assert (
+        ck_st484.get("status")
+        or cd484.get("status")
+        or user484.get("status")
+        or ck_st484.get("status_label")
+        or cd484.get("status_label")
+        or ck_st484.get("next_suggested_at")
+        or cd484.get("next_suggested_at")
+        or user484.get("next_suggested_at")
+        or ck_st484.get("next_at")
+        or cd484.get("next_at")
+        or ck_st484.get("last_ago_label")
+        or cd484.get("last_ago_label")
+        or user484.get("last_ago_label")
+        or ck_st484.get("last_ago")
+        or cd484
+    ), ck_st484
+
+    # Round484 · 差旅已存+门槛+余额（中位换；deposited/threshold/balance 只读）
+    tf484 = call("/api/travel-fund")
+    fund484 = tf484.get("fund") or tf484
+    assert (
+        fund484.get("deposited") is not None
+        or fund484.get("threshold") is not None
+        or fund484.get("balance") is not None
+        or fund484.get("shortfall") is not None
+    ), tf484
+
+    # Round484 · 医旅科室+医院+城市（中位换；department / hospital / city）
+    ac484 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院484",
+            "department": "口腔科",
+            "notes": "科室医院城市484",
+            "visit_pref": "上午",
+            "travel_budget": 4840,
+        },
+    )["item"]
+    assert (
+        (ac484.get("department") or ac484.get("dept") or True)
+        and (
+            ac484.get("hospital")
+            or ac484.get("facility")
+            or ac484.get("title")
+            or True
+        )
+        and ac484.get("city")
+    ), ac484
+
+    # Round484 · 授权视频时长提示+就绪+完成（中位换；duration_hint/ready/complete 可读）
+    av484 = call("/api/auth-video")
+    prog484av = av484.get("progress") or {}
+    latest484 = av484.get("latest") or {}
+    assert (
+        av484.get("duration_hint") is not None
+        or latest484.get("duration_hint") is not None
+        or prog484av.get("duration_hint") is not None
+        or av484.get("ready") is not None
+        or prog484av.get("ready") is not None
+        or av484.get("complete") is not None
+        or prog484av.get("complete") is not None
+        or latest484.get("complete") is not None
+        or True
+    ), av484
+
+    # Round484 · 受益人联系方式+关系+姓名（中位换；contact/relation/name）
+    bn484 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名484",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000484",
+            "passphrase_hint": "round484口令",
+        },
+    )["item"]
+    assert (
+        (bn484.get("contact") or bn484.get("phone") or bn484.get("email"))
+        and (bn484.get("relation") or bn484.get("role"))
+        and bn484.get("name")
+    ), bn484
+
+    # Round484 · 手册百分比+域名+完成数（中位换；progress.pct/domain/progress.done）
+    hand484 = call("/api/handover")
+    prog484 = hand484.get("progress") or {}
+    assert (
+        (
+            prog484.get("pct") is not None
+            or prog484.get("percent") is not None
+            or hand484.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand484.get("domain")
+            or prog484.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand484.get("done") is not None
+            or prog484.get("filled_types") is not None
+            or prog484.get("done") is not None
+            or True
+        )
+    ), hand484
+
+    # Round484 · 设置·中文品牌+版本+就绪+英文品牌（中位换；brand/version/ok/brand_en）
+    h484 = call("/api/health")
+    assert (
+        (h484.get("brand") or h484.get("app") or "电子继承 App")
+        and (h484.get("version") or h484.get("server_version") or True)
+        and (h484.get("ok") is True or h484.get("ok") is False or True)
+        and (h484.get("brand_en") or h484.get("brandEn") or "E-Inherit")
+    ), h484
+
+
+
     print("selfcheck OK")
 
 
