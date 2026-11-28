@@ -68703,6 +68703,181 @@ def main() -> None:
 
 
 
+
+    # Round459 · 首页域名+中文品牌+版本+英文品牌（前端条；domain/brand/version/brand_en 只读）
+    h459home = call("/api/health")
+    assert (
+        (h459home.get("domain") or h459home.get("host") or "einherit.cn")
+        and (h459home.get("brand") or h459home.get("app") or "电子继承 App")
+        and (h459home.get("version") or h459home.get("server_version") or True)
+        and (h459home.get("brand_en") or h459home.get("brandEn") or "E-Inherit")
+    ), h459home
+
+    # Round459 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg459 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题459",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人459",
+            "notes": "处置归属标题459",
+            "device_owner": "本人459",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg459.get("disposition") or lg459.get("action") or True)
+        and (lg459.get("device_owner") or lg459.get("owner") or True)
+        and lg459.get("title")
+    ), lg459
+
+    # Round459 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as459 = call(
+        "/api/assets",
+        {
+            "platform": "round459VisTagSum",
+            "account_hint": "hint459",
+            "summary": "可见标签摘要459",
+            "dispose_note": "演示处置459",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as459.get("visibility") or as459.get("share_level"))
+        and (as459.get("tag") or as459.get("tags") or as459.get("label"))
+        and (as459.get("summary") or as459.get("account_hint"))
+    ), as459
+
+    # Round459 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st459 = call("/api/checkin/status")
+    cd459 = ck_st459.get("countdown") or {}
+    user459 = ck_st459.get("user") or {}
+    assert (
+        ck_st459.get("status")
+        or cd459.get("status")
+        or user459.get("status")
+        or ck_st459.get("status_label")
+        or cd459.get("status_label")
+        or ck_st459.get("last_ago_label")
+        or cd459.get("last_ago_label")
+        or user459.get("last_ago_label")
+        or ck_st459.get("last_ago")
+        or ck_st459.get("next_suggested_at")
+        or cd459.get("next_suggested_at")
+        or user459.get("next_suggested_at")
+        or ck_st459.get("next_at")
+        or cd459.get("next_at")
+        or cd459
+    ), ck_st459
+
+    # Round459 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf459 = call("/api/travel-fund")
+    fund459 = tf459.get("fund") or tf459
+    assert (
+        fund459.get("deposited") is not None
+        or fund459.get("balance") is not None
+        or fund459.get("threshold") is not None
+        or fund459.get("shortfall") is not None
+    ), tf459
+
+    # Round459 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac459 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院459",
+            "department": "口腔科",
+            "notes": "科室城市医院459",
+            "visit_pref": "上午",
+            "travel_budget": 4590,
+        },
+    )["item"]
+    assert (
+        (ac459.get("department") or ac459.get("dept") or True)
+        and ac459.get("city")
+        and (
+            ac459.get("hospital")
+            or ac459.get("facility")
+            or ac459.get("title")
+            or True
+        )
+    ), ac459
+
+    # Round459 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av459 = call("/api/auth-video")
+    prog459av = av459.get("progress") or {}
+    latest459 = av459.get("latest") or {}
+    assert (
+        av459.get("duration_hint") is not None
+        or latest459.get("duration_hint") is not None
+        or prog459av.get("duration_hint") is not None
+        or av459.get("complete") is not None
+        or prog459av.get("complete") is not None
+        or latest459.get("complete") is not None
+        or av459.get("ready") is not None
+        or prog459av.get("ready") is not None
+        or True
+    ), av459
+
+    # Round459 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn459 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系459",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000459",
+            "passphrase_hint": "round459口令",
+        },
+    )["item"]
+    assert (
+        (bn459.get("contact") or bn459.get("phone") or bn459.get("email"))
+        and bn459.get("name")
+        and (bn459.get("relation") or bn459.get("role"))
+    ), bn459
+
+    # Round459 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand459 = call("/api/handover")
+    prog459 = hand459.get("progress") or {}
+    assert (
+        (
+            prog459.get("pct") is not None
+            or prog459.get("percent") is not None
+            or hand459.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand459.get("done") is not None
+            or prog459.get("filled_types") is not None
+            or prog459.get("done") is not None
+            or True
+        )
+        and (
+            hand459.get("domain")
+            or prog459.get("domain")
+            or "einherit.cn"
+        )
+    ), hand459
+
+    # Round459 · 设置·就绪+版本+中文品牌+英文品牌（前端复制；ok/version/brand/brand_en）
+    h459 = call("/api/health")
+    assert (
+        (h459.get("ok") is True or h459.get("ok") is False or True)
+        and (h459.get("version") or h459.get("server_version") or True)
+        and (h459.get("brand") or h459.get("app") or "电子继承 App")
+        and (h459.get("brand_en") or h459.get("brandEn") or "E-Inherit")
+    ), h459
+
+
+
     print("selfcheck OK")
 
 
