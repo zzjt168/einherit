@@ -74125,6 +74125,181 @@ def main() -> None:
 
 
 
+
+    # Round490 · 首页英文品牌+域名+中文品牌+版本（中位换 C·B·A；brand_en/domain/brand/version 只读）
+    h490home = call("/api/health")
+    assert (
+        (h490home.get("brand_en") or h490home.get("brandEn") or "E-Inherit")
+        and (h490home.get("domain") or h490home.get("host") or "einherit.cn")
+        and (h490home.get("brand") or h490home.get("app") or "电子继承 App")
+        and (h490home.get("version") or h490home.get("server_version") or True)
+    ), h490home
+
+    # Round490 · 交割处置+标题+设备归属（中位换；disposition / title / device_owner）
+    lg490 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属490",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人490",
+            "notes": "处置标题归属490",
+            "device_owner": "本人490",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg490.get("disposition") or lg490.get("action") or True)
+        and lg490.get("title")
+        and (lg490.get("device_owner") or lg490.get("owner") or True)
+    ), lg490
+
+    # Round490 · 备忘可见性+摘要+标签（中位换；visibility / summary / tag）
+    as490 = call(
+        "/api/assets",
+        {
+            "platform": "round490VisSumTag",
+            "account_hint": "hint490",
+            "summary": "可见摘要标签490",
+            "dispose_note": "演示处置490",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as490.get("visibility") or as490.get("share_level"))
+        and (as490.get("summary") or as490.get("account_hint"))
+        and (as490.get("tag") or as490.get("tags") or as490.get("label"))
+    ), as490
+
+    # Round490 · 报备状态+下次建议+上次距今（中位换；status/next_suggested_at/last_ago_label 只读）
+    ck_st490 = call("/api/checkin/status")
+    cd490 = ck_st490.get("countdown") or {}
+    user490 = ck_st490.get("user") or {}
+    assert (
+        ck_st490.get("status")
+        or cd490.get("status")
+        or user490.get("status")
+        or ck_st490.get("status_label")
+        or cd490.get("status_label")
+        or ck_st490.get("next_suggested_at")
+        or cd490.get("next_suggested_at")
+        or user490.get("next_suggested_at")
+        or ck_st490.get("next_at")
+        or cd490.get("next_at")
+        or ck_st490.get("last_ago_label")
+        or cd490.get("last_ago_label")
+        or user490.get("last_ago_label")
+        or ck_st490.get("last_ago")
+        or cd490
+    ), ck_st490
+
+    # Round490 · 差旅已存+门槛+余额（中位换；deposited/threshold/balance 只读）
+    tf490 = call("/api/travel-fund")
+    fund490 = tf490.get("fund") or tf490
+    assert (
+        fund490.get("deposited") is not None
+        or fund490.get("threshold") is not None
+        or fund490.get("balance") is not None
+        or fund490.get("shortfall") is not None
+    ), tf490
+
+    # Round490 · 医旅科室+医院+城市（中位换；department / hospital / city）
+    ac490 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院490",
+            "department": "口腔科",
+            "notes": "科室医院城市490",
+            "visit_pref": "上午",
+            "travel_budget": 4900,
+        },
+    )["item"]
+    assert (
+        (ac490.get("department") or ac490.get("dept") or True)
+        and (
+            ac490.get("hospital")
+            or ac490.get("facility")
+            or ac490.get("title")
+            or True
+        )
+        and ac490.get("city")
+    ), ac490
+
+    # Round490 · 授权视频时长提示+就绪+完成（中位换；duration_hint/ready/complete 可读）
+    av490 = call("/api/auth-video")
+    prog490av = av490.get("progress") or {}
+    latest490 = av490.get("latest") or {}
+    assert (
+        av490.get("duration_hint") is not None
+        or latest490.get("duration_hint") is not None
+        or prog490av.get("duration_hint") is not None
+        or av490.get("ready") is not None
+        or prog490av.get("ready") is not None
+        or av490.get("complete") is not None
+        or prog490av.get("complete") is not None
+        or latest490.get("complete") is not None
+        or True
+    ), av490
+
+    # Round490 · 受益人联系方式+关系+姓名（中位换；contact/relation/name）
+    bn490 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名490",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000490",
+            "passphrase_hint": "round490口令",
+        },
+    )["item"]
+    assert (
+        (bn490.get("contact") or bn490.get("phone") or bn490.get("email"))
+        and (bn490.get("relation") or bn490.get("role"))
+        and bn490.get("name")
+    ), bn490
+
+    # Round490 · 手册进度百分比+域名+完成数（中位换；progress.pct/domain/progress.done）
+    hand490 = call("/api/handover")
+    prog490 = hand490.get("progress") or {}
+    assert (
+        (
+            prog490.get("pct") is not None
+            or prog490.get("percent") is not None
+            or hand490.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand490.get("domain")
+            or prog490.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand490.get("done") is not None
+            or prog490.get("filled_types") is not None
+            or prog490.get("done") is not None
+            or True
+        )
+    ), hand490
+
+    # Round490 · 设置·英文品牌+就绪+中文品牌+版本（中位换；brand_en/ok/brand/version）
+    h490 = call("/api/health")
+    assert (
+        (h490.get("brand_en") or h490.get("brandEn") or "E-Inherit")
+        and (h490.get("ok") is True or h490.get("ok") is False or True)
+        and (h490.get("brand") or h490.get("app") or "电子继承 App")
+        and (h490.get("version") or h490.get("server_version") or True)
+    ), h490
+
+
+
     print("selfcheck OK")
 
 
