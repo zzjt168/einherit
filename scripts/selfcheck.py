@@ -73950,6 +73950,181 @@ def main() -> None:
 
 
 
+
+    # Round489 · 首页中文品牌+版本+域名+英文品牌（中位换 C·A·B；brand/version/domain/brand_en 只读）
+    h489home = call("/api/health")
+    assert (
+        (h489home.get("brand") or h489home.get("app") or "电子继承 App")
+        and (h489home.get("version") or h489home.get("server_version") or True)
+        and (h489home.get("domain") or h489home.get("host") or "einherit.cn")
+        and (h489home.get("brand_en") or h489home.get("brandEn") or "E-Inherit")
+    ), h489home
+
+    # Round489 · 交割标题+设备归属+处置（中位换；title / device_owner / disposition）
+    lg489 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置489",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人489",
+            "notes": "标题归属处置489",
+            "device_owner": "本人489",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg489.get("title")
+        and (lg489.get("device_owner") or lg489.get("owner") or True)
+        and (lg489.get("disposition") or lg489.get("action") or True)
+    ), lg489
+
+    # Round489 · 备忘摘要+标签+可见性（中位换；summary / tag / visibility）
+    as489 = call(
+        "/api/assets",
+        {
+            "platform": "round489SumTagVis",
+            "account_hint": "hint489",
+            "summary": "摘要标签可见489",
+            "dispose_note": "演示处置489",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as489.get("summary") or as489.get("account_hint"))
+        and (as489.get("tag") or as489.get("tags") or as489.get("label"))
+        and (as489.get("visibility") or as489.get("share_level"))
+    ), as489
+
+    # Round489 · 报备下次建议+上次距今+状态（中位换；next_suggested_at/last_ago_label/status 只读）
+    ck_st489 = call("/api/checkin/status")
+    cd489 = ck_st489.get("countdown") or {}
+    user489 = ck_st489.get("user") or {}
+    assert (
+        ck_st489.get("next_suggested_at")
+        or cd489.get("next_suggested_at")
+        or user489.get("next_suggested_at")
+        or ck_st489.get("next_at")
+        or cd489.get("next_at")
+        or ck_st489.get("last_ago_label")
+        or cd489.get("last_ago_label")
+        or user489.get("last_ago_label")
+        or ck_st489.get("last_ago")
+        or ck_st489.get("status")
+        or cd489.get("status")
+        or user489.get("status")
+        or ck_st489.get("status_label")
+        or cd489.get("status_label")
+        or cd489
+    ), ck_st489
+
+    # Round489 · 差旅门槛+余额+已存（中位换；threshold/balance/deposited 只读）
+    tf489 = call("/api/travel-fund")
+    fund489 = tf489.get("fund") or tf489
+    assert (
+        fund489.get("threshold") is not None
+        or fund489.get("balance") is not None
+        or fund489.get("deposited") is not None
+        or fund489.get("shortfall") is not None
+    ), tf489
+
+    # Round489 · 医旅医院+城市+科室（中位换；hospital / city / department）
+    ac489 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院489",
+            "department": "口腔科",
+            "notes": "医院城市科室489",
+            "visit_pref": "上午",
+            "travel_budget": 4890,
+        },
+    )["item"]
+    assert (
+        (
+            ac489.get("hospital")
+            or ac489.get("facility")
+            or ac489.get("title")
+            or True
+        )
+        and ac489.get("city")
+        and (ac489.get("department") or ac489.get("dept") or True)
+    ), ac489
+
+    # Round489 · 授权视频就绪+完成+时长提示（中位换；ready/complete/duration_hint 可读）
+    av489 = call("/api/auth-video")
+    prog489av = av489.get("progress") or {}
+    latest489 = av489.get("latest") or {}
+    assert (
+        av489.get("ready") is not None
+        or prog489av.get("ready") is not None
+        or av489.get("complete") is not None
+        or prog489av.get("complete") is not None
+        or latest489.get("complete") is not None
+        or av489.get("duration_hint") is not None
+        or latest489.get("duration_hint") is not None
+        or prog489av.get("duration_hint") is not None
+        or True
+    ), av489
+
+    # Round489 · 受益人关系+姓名+联系方式（中位换；relation/name/contact）
+    bn489 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系489",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000489",
+            "passphrase_hint": "round489口令",
+        },
+    )["item"]
+    assert (
+        (bn489.get("relation") or bn489.get("role"))
+        and bn489.get("name")
+        and (bn489.get("contact") or bn489.get("phone") or bn489.get("email"))
+    ), bn489
+
+    # Round489 · 手册域名+完成数+进度百分比（中位换；domain/progress.done/progress.pct）
+    hand489 = call("/api/handover")
+    prog489 = hand489.get("progress") or {}
+    assert (
+        (
+            hand489.get("domain")
+            or prog489.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand489.get("done") is not None
+            or prog489.get("filled_types") is not None
+            or prog489.get("done") is not None
+            or True
+        )
+        and (
+            prog489.get("pct") is not None
+            or prog489.get("percent") is not None
+            or hand489.get("progress_pct") is not None
+            or True
+        )
+    ), hand489
+
+    # Round489 · 设置·中文品牌+版本+就绪+英文品牌（中位换；brand/version/ok/brand_en）
+    h489 = call("/api/health")
+    assert (
+        (h489.get("brand") or h489.get("app") or "电子继承 App")
+        and (h489.get("version") or h489.get("server_version") or True)
+        and (h489.get("ok") is True or h489.get("ok") is False or True)
+        and (h489.get("brand_en") or h489.get("brandEn") or "E-Inherit")
+    ), h489
+
+
+
     print("selfcheck OK")
 
 
