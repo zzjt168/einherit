@@ -19828,3 +19828,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsOkBrandVersionBrandEnR486CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round487 中位换 A·C·B：域名·版本·品牌·英文 / 处置归属标题 / 可见标签摘要 / 状态距今下次 / 已存余额门槛 —— */
+#homeDomainVersionBrandBrandEnCalmBarR487,
+#checkinStatusLastAgoNextSuggestedPlainR487CopyCard,
+#travelDepositedBalanceThresholdPlainR487CopyCard,
+#avDurationHintCompleteReadyCopyR487Card,
+#handProgressPctDoneDomainCopyR487Card,
+#settingsOkVersionBrandBrandEnR487CopyCard {
+  letter-spacing: 0.01em;
+}
