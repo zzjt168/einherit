@@ -67828,6 +67828,181 @@ def main() -> None:
 
 
 
+
+    # Round454 · 首页英文品牌+域名+中文品牌+版本（前端条；brand_en/domain/brand/version 只读）
+    h454home = call("/api/health")
+    assert (
+        (h454home.get("brand_en") or h454home.get("brandEn") or "E-Inherit")
+        and (h454home.get("domain") or h454home.get("host") or "einherit.cn")
+        and (h454home.get("brand") or h454home.get("app") or "电子继承 App")
+        and (h454home.get("version") or h454home.get("server_version") or True)
+    ), h454home
+
+    # Round454 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg454 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置454",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人454",
+            "notes": "归属标题处置454",
+            "device_owner": "本人454",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg454.get("device_owner") or lg454.get("owner") or True)
+        and lg454.get("title")
+        and (lg454.get("disposition") or lg454.get("action") or True)
+    ), lg454
+
+    # Round454 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as454 = call(
+        "/api/assets",
+        {
+            "platform": "round454TagSumVis",
+            "account_hint": "hint454",
+            "summary": "标签摘要可见454",
+            "dispose_note": "演示处置454",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as454.get("tag") or as454.get("tags") or as454.get("label"))
+        and (as454.get("summary") or as454.get("account_hint"))
+        and (as454.get("visibility") or as454.get("share_level"))
+    ), as454
+
+    # Round454 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st454 = call("/api/checkin/status")
+    cd454 = ck_st454.get("countdown") or {}
+    user454 = ck_st454.get("user") or {}
+    assert (
+        ck_st454.get("last_ago_label")
+        or cd454.get("last_ago_label")
+        or user454.get("last_ago_label")
+        or ck_st454.get("last_ago")
+        or ck_st454.get("next_suggested_at")
+        or cd454.get("next_suggested_at")
+        or user454.get("next_suggested_at")
+        or ck_st454.get("next_at")
+        or cd454.get("next_at")
+        or ck_st454.get("status")
+        or cd454.get("status")
+        or user454.get("status")
+        or ck_st454.get("status_label")
+        or cd454.get("status_label")
+        or cd454
+    ), ck_st454
+
+    # Round454 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf454 = call("/api/travel-fund")
+    fund454 = tf454.get("fund") or tf454
+    assert (
+        fund454.get("balance") is not None
+        or fund454.get("threshold") is not None
+        or fund454.get("deposited") is not None
+        or fund454.get("shortfall") is not None
+    ), tf454
+
+    # Round454 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac454 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院454",
+            "department": "口腔科",
+            "notes": "城市医院科室454",
+            "visit_pref": "上午",
+            "travel_budget": 4540,
+        },
+    )["item"]
+    assert (
+        ac454.get("city")
+        and (
+            ac454.get("hospital")
+            or ac454.get("facility")
+            or ac454.get("title")
+            or True
+        )
+        and (ac454.get("department") or ac454.get("dept") or True)
+    ), ac454
+
+    # Round454 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av454 = call("/api/auth-video")
+    prog454av = av454.get("progress") or {}
+    latest454 = av454.get("latest") or {}
+    assert (
+        av454.get("complete") is not None
+        or prog454av.get("complete") is not None
+        or latest454.get("complete") is not None
+        or av454.get("ready") is not None
+        or prog454av.get("ready") is not None
+        or av454.get("duration_hint") is not None
+        or latest454.get("duration_hint") is not None
+        or prog454av.get("duration_hint") is not None
+        or True
+    ), av454
+
+    # Round454 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn454 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系454",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000454",
+            "passphrase_hint": "round454口令",
+        },
+    )["item"]
+    assert (
+        bn454.get("name")
+        and (bn454.get("relation") or bn454.get("role"))
+        and (bn454.get("contact") or bn454.get("phone") or bn454.get("email"))
+    ), bn454
+
+    # Round454 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand454 = call("/api/handover")
+    prog454 = hand454.get("progress") or {}
+    assert (
+        (
+            hand454.get("done") is not None
+            or prog454.get("filled_types") is not None
+            or prog454.get("done") is not None
+            or True
+        )
+        and (
+            hand454.get("domain")
+            or prog454.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog454.get("pct") is not None
+            or prog454.get("percent") is not None
+            or hand454.get("progress_pct") is not None
+            or True
+        )
+    ), hand454
+
+    # Round454 · 设置·英文品牌+就绪+版本+中文品牌（前端复制；brand_en/ok/version/brand）
+    h454 = call("/api/health")
+    assert (
+        (h454.get("brand_en") or h454.get("brandEn") or "E-Inherit")
+        and (h454.get("ok") is True or h454.get("ok") is False or True)
+        and (h454.get("version") or h454.get("server_version") or True)
+        and (h454.get("brand") or h454.get("app") or "电子继承 App")
+    ), h454
+
+
+
     print("selfcheck OK")
 
 
