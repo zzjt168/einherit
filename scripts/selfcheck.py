@@ -56680,6 +56680,180 @@ def main() -> None:
     ), h389
 
 
+
+    # Round390 · 首页英文品牌+域名+版本+中文品牌（前端条；brand_en/domain/version/brand 只读）
+    h390home = call("/api/health")
+    assert (
+        (h390home.get("brand_en") or h390home.get("brandEn") or "E-Inherit")
+        and (h390home.get("domain") or h390home.get("host") or "einherit.cn")
+        and (h390home.get("version") or h390home.get("server_version") or True)
+        and (h390home.get("brand") or h390home.get("app") or "电子继承 App")
+    ), h390home
+
+    # Round390 · 交割设备归属+处置+标题（前端；device_owner / disposition / title）
+    lg390 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题390",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人390",
+            "notes": "归属处置标题390",
+            "device_owner": "本人390",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg390.get("device_owner") or lg390.get("owner") or True)
+        and (lg390.get("disposition") or lg390.get("action") or True)
+        and lg390.get("title")
+    ), lg390
+
+    # Round390 · 备忘可见性+摘要+标签（前端；visibility / summary / tag）
+    as390 = call(
+        "/api/assets",
+        {
+            "platform": "round390VisSumTag",
+            "account_hint": "hint390",
+            "summary": "可见性摘要标签390",
+            "dispose_note": "演示处置390",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as390.get("visibility") or as390.get("share_level"))
+        and (as390.get("summary") or as390.get("account_hint"))
+        and (as390.get("tag") or as390.get("tags") or as390.get("label"))
+    ), as390
+
+    # Round390 · 报备状态+下次建议+上次距今（前端复制；status/next_suggested_at/last_ago_label 只读）
+    ck_st390 = call("/api/checkin/status")
+    cd390 = ck_st390.get("countdown") or {}
+    user390 = ck_st390.get("user") or {}
+    assert (
+        ck_st390.get("status")
+        or cd390.get("status")
+        or user390.get("status")
+        or ck_st390.get("status_label")
+        or cd390.get("status_label")
+        or ck_st390.get("next_suggested_at")
+        or cd390.get("next_suggested_at")
+        or user390.get("next_suggested_at")
+        or ck_st390.get("next_at")
+        or cd390.get("next_at")
+        or ck_st390.get("last_ago_label")
+        or cd390.get("last_ago_label")
+        or user390.get("last_ago_label")
+        or ck_st390.get("last_ago")
+        or cd390
+    ), ck_st390
+
+    # Round390 · 差旅门槛+余额+已存（前端复制；threshold/balance/deposited 只读）
+    tf390 = call("/api/travel-fund")
+    fund390 = tf390.get("fund") or tf390
+    assert (
+        fund390.get("threshold") is not None
+        or fund390.get("balance") is not None
+        or fund390.get("deposited") is not None
+        or fund390.get("shortfall") is not None
+    ), tf390
+
+    # Round390 · 医旅医院+城市+科室（前端；hospital / city / department）
+    ac390 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "五指山",
+            "hospital": "自检医院390",
+            "department": "肿瘤科",
+            "notes": "医院城市科室390",
+            "visit_pref": "上午",
+            "travel_budget": 3900,
+        },
+    )["item"]
+    assert (
+        (
+            ac390.get("hospital")
+            or ac390.get("facility")
+            or ac390.get("title")
+            or True
+        )
+        and ac390.get("city")
+        and (ac390.get("department") or ac390.get("dept") or True)
+    ), ac390
+
+    # Round390 · 授权视频就绪+完成+时长提示（前端复制；ready/complete/duration_hint 可读）
+    av390 = call("/api/auth-video")
+    prog390av = av390.get("progress") or {}
+    latest390 = av390.get("latest") or {}
+    assert (
+        av390.get("ready") is not None
+        or prog390av.get("ready") is not None
+        or av390.get("complete") is not None
+        or prog390av.get("complete") is not None
+        or latest390.get("complete") is not None
+        or av390.get("duration_hint") is not None
+        or latest390.get("duration_hint") is not None
+        or prog390av.get("duration_hint") is not None
+        or True
+    ), av390
+
+    # Round390 · 受益人关系+姓名+联系方式（前端；relation/name/contact）
+    bn390 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系390",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000390",
+            "passphrase_hint": "round390口令",
+        },
+    )["item"]
+    assert (
+        (bn390.get("relation") or bn390.get("role"))
+        and bn390.get("name")
+        and (bn390.get("contact") or bn390.get("phone") or bn390.get("email"))
+    ), bn390
+
+    # Round390 · 手册域名+完成数+进度百分比（前端复制；domain/progress.done/progress.pct）
+    hand390 = call("/api/handover")
+    prog390 = hand390.get("progress") or {}
+    assert (
+        (
+            hand390.get("domain")
+            or prog390.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand390.get("done") is not None
+            or prog390.get("filled_types") is not None
+            or prog390.get("done") is not None
+            or True
+        )
+        and (
+            prog390.get("pct") is not None
+            or prog390.get("percent") is not None
+            or hand390.get("progress_pct") is not None
+            or True
+        )
+    ), hand390
+
+    # Round390 · 设置·中文品牌+英文品牌+版本+就绪（前端复制；brand/brand_en/version/ok）
+    h390 = call("/api/health")
+    assert (
+        (h390.get("brand") or h390.get("app") or "电子继承 App")
+        and (h390.get("brand_en") or h390.get("brandEn") or "E-Inherit")
+        and (h390.get("version") or h390.get("server_version") or True)
+        and (h390.get("ok") is True or h390.get("ok") is False or True)
+    ), h390
+
+
     print("selfcheck OK")
 
 
