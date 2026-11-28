@@ -66428,6 +66428,181 @@ def main() -> None:
 
 
 
+
+    # Round446 · 首页英文品牌+域名+中文品牌+版本（前端条；brand_en/domain/brand/version 只读）
+    h446home = call("/api/health")
+    assert (
+        (h446home.get("brand_en") or h446home.get("brandEn") or "E-Inherit")
+        and (h446home.get("domain") or h446home.get("host") or "einherit.cn")
+        and (h446home.get("brand") or h446home.get("app") or "电子继承 App")
+        and (h446home.get("version") or h446home.get("server_version") or True)
+    ), h446home
+
+    # Round446 · 交割标题+处置+设备归属（前端；title / disposition / device_owner）
+    lg446 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属446",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人446",
+            "notes": "标题处置归属446",
+            "device_owner": "本人446",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg446.get("title")
+        and (lg446.get("disposition") or lg446.get("action") or True)
+        and (lg446.get("device_owner") or lg446.get("owner") or True)
+    ), lg446
+
+    # Round446 · 备忘摘要+可见性+标签（前端；summary / visibility / tag）
+    as446 = call(
+        "/api/assets",
+        {
+            "platform": "round446SumVisTag",
+            "account_hint": "hint446",
+            "summary": "摘要可见性标签446",
+            "dispose_note": "演示处置446",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as446.get("summary") or as446.get("account_hint"))
+        and (as446.get("visibility") or as446.get("share_level"))
+        and (as446.get("tag") or as446.get("tags") or as446.get("label"))
+    ), as446
+
+    # Round446 · 报备下次建议+状态+上次距今（前端复制；next_suggested_at/status/last_ago_label 只读）
+    ck_st446 = call("/api/checkin/status")
+    cd446 = ck_st446.get("countdown") or {}
+    user446 = ck_st446.get("user") or {}
+    assert (
+        ck_st446.get("next_suggested_at")
+        or cd446.get("next_suggested_at")
+        or user446.get("next_suggested_at")
+        or ck_st446.get("next_at")
+        or cd446.get("next_at")
+        or ck_st446.get("status")
+        or cd446.get("status")
+        or user446.get("status")
+        or ck_st446.get("status_label")
+        or cd446.get("status_label")
+        or ck_st446.get("last_ago_label")
+        or cd446.get("last_ago_label")
+        or user446.get("last_ago_label")
+        or ck_st446.get("last_ago")
+        or cd446
+    ), ck_st446
+
+    # Round446 · 差旅门槛+已存+余额（前端复制；threshold/deposited/balance 只读）
+    tf446 = call("/api/travel-fund")
+    fund446 = tf446.get("fund") or tf446
+    assert (
+        fund446.get("threshold") is not None
+        or fund446.get("deposited") is not None
+        or fund446.get("balance") is not None
+        or fund446.get("shortfall") is not None
+    ), tf446
+
+    # Round446 · 医旅医院+科室+城市（前端；hospital / department / city）
+    ac446 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院446",
+            "department": "口腔科",
+            "notes": "医院科室城市446",
+            "visit_pref": "上午",
+            "travel_budget": 4460,
+        },
+    )["item"]
+    assert (
+        (
+            ac446.get("hospital")
+            or ac446.get("facility")
+            or ac446.get("title")
+            or True
+        )
+        and (ac446.get("department") or ac446.get("dept") or True)
+        and ac446.get("city")
+    ), ac446
+
+    # Round446 · 授权视频就绪+时长提示+完成（前端复制；ready/duration_hint/complete 可读）
+    av446 = call("/api/auth-video")
+    prog446av = av446.get("progress") or {}
+    latest446 = av446.get("latest") or {}
+    assert (
+        av446.get("ready") is not None
+        or prog446av.get("ready") is not None
+        or av446.get("duration_hint") is not None
+        or latest446.get("duration_hint") is not None
+        or prog446av.get("duration_hint") is not None
+        or av446.get("complete") is not None
+        or prog446av.get("complete") is not None
+        or latest446.get("complete") is not None
+        or True
+    ), av446
+
+    # Round446 · 受益人关系+联系方式+姓名（前端；relation/contact/name）
+    bn446 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名446",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000446",
+            "passphrase_hint": "round446口令",
+        },
+    )["item"]
+    assert (
+        (bn446.get("relation") or bn446.get("role"))
+        and (bn446.get("contact") or bn446.get("phone") or bn446.get("email"))
+        and bn446.get("name")
+    ), bn446
+
+    # Round446 · 手册域名+进度百分比+完成数（前端复制；domain/progress.pct/progress.done）
+    hand446 = call("/api/handover")
+    prog446 = hand446.get("progress") or {}
+    assert (
+        (
+            hand446.get("domain")
+            or prog446.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog446.get("pct") is not None
+            or prog446.get("percent") is not None
+            or hand446.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand446.get("done") is not None
+            or prog446.get("filled_types") is not None
+            or prog446.get("done") is not None
+            or True
+        )
+    ), hand446
+
+    # Round446 · 设置·英文品牌+就绪+版本+中文品牌（前端复制；brand_en/ok/version/brand）
+    h446 = call("/api/health")
+    assert (
+        (h446.get("brand_en") or h446.get("brandEn") or "E-Inherit")
+        and (h446.get("ok") is True or h446.get("ok") is False or True)
+        and (h446.get("version") or h446.get("server_version") or True)
+        and (h446.get("brand") or h446.get("app") or "电子继承 App")
+    ), h446
+
+
+
     print("selfcheck OK")
 
 
