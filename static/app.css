@@ -19808,3 +19808,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandVersionOkBrandEnR484CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round485 中位换 C·B·A：英文·域名·品牌·版本 / 归属处置标题 / 标签可见摘要 / 距今状态下次 / 余额已存门槛 —— */
+#homeBrandEnDomainBrandVersionCalmBarR485,
+#checkinLastAgoStatusNextSuggestedPlainR485CopyCard,
+#travelBalanceDepositedThresholdPlainR485CopyCard,
+#avCompleteDurationHintReadyCopyR485Card,
+#handDoneProgressPctDomainCopyR485Card,
+#settingsBrandEnOkBrandVersionR485CopyCard {
+  letter-spacing: 0.01em;
+}
