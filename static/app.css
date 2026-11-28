@@ -19698,3 +19698,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsVersionBrandEnOkBrandR473CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round474：域名·英文·版本·品牌 / 标题归属处置 / 摘要标签可见 / 下次距今状态 / 门槛余额已存 —— */
+#homeDomainBrandEnVersionBrandCalmBarR474,
+#checkinNextSuggestedLastAgoStatusPlainR474CopyCard,
+#travelThresholdBalanceDepositedPlainR474CopyCard,
+#avReadyCompleteDurationHintCopyR474Card,
+#handDomainDoneProgressPctCopyR474Card,
+#settingsBrandEnOkBrandVersionR474CopyCard {
+  letter-spacing: 0.01em;
+}
