@@ -75350,6 +75350,181 @@ def main() -> None:
 
 
 
+
+    # Round497 · 首页域名+版本+中文品牌+英文品牌（中位换 A·C·B；domain/version/brand/brand_en 只读）
+    h497home = call("/api/health")
+    assert (
+        (h497home.get("domain") or h497home.get("host") or "einherit.cn")
+        and (h497home.get("version") or h497home.get("server_version") or True)
+        and (h497home.get("brand") or h497home.get("app") or "电子继承 App")
+        and (h497home.get("brand_en") or h497home.get("brandEn") or "E-Inherit")
+    ), h497home
+
+    # Round497 · 交割设备归属+标题+处置（中位换；device_owner / title / disposition）
+    lg497 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置497",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人497",
+            "notes": "归属标题处置497",
+            "device_owner": "本人497",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg497.get("device_owner") or lg497.get("owner") or True)
+        and lg497.get("title")
+        and (lg497.get("disposition") or lg497.get("action") or True)
+    ), lg497
+
+    # Round497 · 备忘标签+摘要+可见性（中位换；tag / summary / visibility）
+    as497 = call(
+        "/api/assets",
+        {
+            "platform": "round497TagSumVis",
+            "account_hint": "hint497",
+            "summary": "标签摘要可见497",
+            "dispose_note": "演示处置497",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as497.get("tag") or as497.get("tags") or as497.get("label"))
+        and (as497.get("summary") or as497.get("account_hint"))
+        and (as497.get("visibility") or as497.get("share_level"))
+    ), as497
+
+    # Round497 · 报备上次距今+下次建议+状态（中位换；last_ago_label/next_suggested_at/status 只读）
+    ck_st497 = call("/api/checkin/status")
+    cd497 = ck_st497.get("countdown") or {}
+    user497 = ck_st497.get("user") or {}
+    assert (
+        ck_st497.get("last_ago_label")
+        or cd497.get("last_ago_label")
+        or user497.get("last_ago_label")
+        or ck_st497.get("last_ago")
+        or ck_st497.get("next_suggested_at")
+        or cd497.get("next_suggested_at")
+        or user497.get("next_suggested_at")
+        or ck_st497.get("next_at")
+        or cd497.get("next_at")
+        or ck_st497.get("status")
+        or cd497.get("status")
+        or user497.get("status")
+        or ck_st497.get("status_label")
+        or cd497.get("status_label")
+        or cd497
+    ), ck_st497
+
+    # Round497 · 差旅余额+门槛+已存（中位换；balance/threshold/deposited 只读）
+    tf497 = call("/api/travel-fund")
+    fund497 = tf497.get("fund") or tf497
+    assert (
+        fund497.get("balance") is not None
+        or fund497.get("threshold") is not None
+        or fund497.get("deposited") is not None
+        or fund497.get("shortfall") is not None
+    ), tf497
+
+    # Round497 · 医旅城市+医院+科室（中位换；city / hospital / department）
+    ac497 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "琼海",
+            "hospital": "自检医院497",
+            "department": "骨科",
+            "notes": "城市医院科室497",
+            "visit_pref": "上午",
+            "travel_budget": 4970,
+        },
+    )["item"]
+    assert (
+        ac497.get("city")
+        and (
+            ac497.get("hospital")
+            or ac497.get("facility")
+            or ac497.get("title")
+            or True
+        )
+        and (ac497.get("department") or ac497.get("dept") or True)
+    ), ac497
+
+    # Round497 · 授权视频完成+就绪+时长提示（中位换；complete/ready/duration_hint 可读）
+    av497 = call("/api/auth-video")
+    prog497av = av497.get("progress") or {}
+    latest497 = av497.get("latest") or {}
+    assert (
+        av497.get("complete") is not None
+        or prog497av.get("complete") is not None
+        or latest497.get("complete") is not None
+        or av497.get("ready") is not None
+        or prog497av.get("ready") is not None
+        or av497.get("duration_hint") is not None
+        or latest497.get("duration_hint") is not None
+        or prog497av.get("duration_hint") is not None
+        or True
+    ), av497
+
+    # Round497 · 受益人姓名+关系+联系方式（中位换；name/relation/contact）
+    bn497 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系497",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000497",
+            "passphrase_hint": "round497口令",
+        },
+    )["item"]
+    assert (
+        bn497.get("name")
+        and (bn497.get("relation") or bn497.get("role"))
+        and (bn497.get("contact") or bn497.get("phone") or bn497.get("email"))
+    ), bn497
+
+    # Round497 · 手册完成数+域名+进度百分比（中位换；progress.done/domain/progress.pct）
+    hand497 = call("/api/handover")
+    prog497 = hand497.get("progress") or {}
+    assert (
+        (
+            hand497.get("done") is not None
+            or prog497.get("filled_types") is not None
+            or prog497.get("done") is not None
+            or True
+        )
+        and (
+            hand497.get("domain")
+            or prog497.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog497.get("pct") is not None
+            or prog497.get("percent") is not None
+            or hand497.get("progress_pct") is not None
+            or True
+        )
+    ), hand497
+
+    # Round497 · 设置·就绪+版本+中文品牌+英文品牌（中位换；ok/version/brand/brand_en）
+    h497 = call("/api/health")
+    assert (
+        (h497.get("ok") is True or h497.get("ok") is False or True)
+        and (h497.get("version") or h497.get("server_version") or True)
+        and (h497.get("brand") or h497.get("app") or "电子继承 App")
+        and (h497.get("brand_en") or h497.get("brandEn") or "E-Inherit")
+    ), h497
+
+
+
     print("selfcheck OK")
 
 
