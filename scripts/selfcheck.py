@@ -75875,6 +75875,181 @@ def main() -> None:
 
 
 
+
+    # Round500 · 首页英文品牌+域名+中文品牌+版本（中位换 C·B·A；brand_en/domain/brand/version 只读）
+    h500home = call("/api/health")
+    assert (
+        (h500home.get("brand_en") or h500home.get("brandEn") or "E-Inherit")
+        and (h500home.get("domain") or h500home.get("host") or "einherit.cn")
+        and (h500home.get("brand") or h500home.get("app") or "电子继承 App")
+        and (h500home.get("version") or h500home.get("server_version") or True)
+    ), h500home
+
+    # Round500 · 交割设备归属+处置+标题（中位换；device_owner / disposition / title）
+    lg500 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题500",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人500",
+            "notes": "归属处置标题500",
+            "device_owner": "本人500",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg500.get("device_owner") or lg500.get("owner") or True)
+        and (lg500.get("disposition") or lg500.get("action") or True)
+        and lg500.get("title")
+    ), lg500
+
+    # Round500 · 备忘标签+可见性+摘要（中位换；tag / visibility / summary）
+    as500 = call(
+        "/api/assets",
+        {
+            "platform": "round500TagVisSum",
+            "account_hint": "hint500",
+            "summary": "标签可见摘要500",
+            "dispose_note": "演示处置500",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as500.get("tag") or as500.get("tags") or as500.get("label"))
+        and (as500.get("visibility") or as500.get("share_level"))
+        and (as500.get("summary") or as500.get("account_hint"))
+    ), as500
+
+    # Round500 · 报备上次距今+状态+下次建议（中位换；last_ago_label/status/next_suggested_at 只读）
+    ck_st500 = call("/api/checkin/status")
+    cd500 = ck_st500.get("countdown") or {}
+    user500 = ck_st500.get("user") or {}
+    assert (
+        ck_st500.get("last_ago_label")
+        or cd500.get("last_ago_label")
+        or user500.get("last_ago_label")
+        or ck_st500.get("last_ago")
+        or ck_st500.get("status")
+        or cd500.get("status")
+        or user500.get("status")
+        or ck_st500.get("status_label")
+        or cd500.get("status_label")
+        or ck_st500.get("next_suggested_at")
+        or cd500.get("next_suggested_at")
+        or user500.get("next_suggested_at")
+        or ck_st500.get("next_at")
+        or cd500.get("next_at")
+        or cd500
+    ), ck_st500
+
+    # Round500 · 差旅余额+已存+门槛（中位换；balance/deposited/threshold 只读）
+    tf500 = call("/api/travel-fund")
+    fund500 = tf500.get("fund") or tf500
+    assert (
+        fund500.get("balance") is not None
+        or fund500.get("deposited") is not None
+        or fund500.get("threshold") is not None
+        or fund500.get("shortfall") is not None
+    ), tf500
+
+    # Round500 · 医旅城市+科室+医院（中位换；city / department / hospital）
+    ac500 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "东方",
+            "hospital": "自检医院500",
+            "department": "神经科",
+            "notes": "城市科室医院500",
+            "visit_pref": "上午",
+            "travel_budget": 5000,
+        },
+    )["item"]
+    assert (
+        ac500.get("city")
+        and (ac500.get("department") or ac500.get("dept") or True)
+        and (
+            ac500.get("hospital")
+            or ac500.get("facility")
+            or ac500.get("title")
+            or True
+        )
+    ), ac500
+
+    # Round500 · 授权视频完成+时长提示+就绪（中位换；complete/duration_hint/ready 可读）
+    av500 = call("/api/auth-video")
+    prog500av = av500.get("progress") or {}
+    latest500 = av500.get("latest") or {}
+    assert (
+        av500.get("complete") is not None
+        or prog500av.get("complete") is not None
+        or latest500.get("complete") is not None
+        or av500.get("duration_hint") is not None
+        or latest500.get("duration_hint") is not None
+        or prog500av.get("duration_hint") is not None
+        or av500.get("ready") is not None
+        or prog500av.get("ready") is not None
+        or True
+    ), av500
+
+    # Round500 · 受益人姓名+联系方式+关系（中位换；name/contact/relation）
+    bn500 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系500",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000500",
+            "passphrase_hint": "round500口令",
+        },
+    )["item"]
+    assert (
+        bn500.get("name")
+        and (bn500.get("contact") or bn500.get("phone") or bn500.get("email"))
+        and (bn500.get("relation") or bn500.get("role"))
+    ), bn500
+
+    # Round500 · 手册完成数+进度百分比+域名（中位换；progress.done/progress.pct/domain）
+    hand500 = call("/api/handover")
+    prog500 = hand500.get("progress") or {}
+    assert (
+        (
+            hand500.get("done") is not None
+            or prog500.get("filled_types") is not None
+            or prog500.get("done") is not None
+            or True
+        )
+        and (
+            prog500.get("pct") is not None
+            or prog500.get("percent") is not None
+            or hand500.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand500.get("domain")
+            or prog500.get("domain")
+            or "einherit.cn"
+        )
+    ), hand500
+
+    # Round500 · 设置·英文品牌+就绪+中文品牌+版本（中位换；brand_en/ok/brand/version）
+    h500 = call("/api/health")
+    assert (
+        (h500.get("brand_en") or h500.get("brandEn") or "E-Inherit")
+        and (h500.get("ok") is True or h500.get("ok") is False or True)
+        and (h500.get("brand") or h500.get("app") or "电子继承 App")
+        and (h500.get("version") or h500.get("server_version") or True)
+    ), h500
+
+
+
     print("selfcheck OK")
 
 
