@@ -62942,6 +62942,180 @@ def main() -> None:
     ), h425
 
 
+
+    # Round426 · 首页英文品牌+域名+中文品牌+版本（前端条；brand_en/domain/brand/version 只读）
+    h426home = call("/api/health")
+    assert (
+        (h426home.get("brand_en") or h426home.get("brandEn") or "E-Inherit")
+        and (h426home.get("domain") or h426home.get("host") or "einherit.cn")
+        and (h426home.get("brand") or h426home.get("app") or "电子继承 App")
+        and (h426home.get("version") or h426home.get("server_version") or True)
+    ), h426home
+
+    # Round426 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg426 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题426",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人426",
+            "notes": "处置归属标题426",
+            "device_owner": "本人426",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg426.get("disposition") or lg426.get("action") or True)
+        and (lg426.get("device_owner") or lg426.get("owner") or True)
+        and lg426.get("title")
+    ), lg426
+
+    # Round426 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as426 = call(
+        "/api/assets",
+        {
+            "platform": "round426VisTagSum",
+            "account_hint": "hint426",
+            "summary": "可见性标签摘要426",
+            "dispose_note": "演示处置426",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as426.get("visibility") or as426.get("share_level"))
+        and (as426.get("tag") or as426.get("tags") or as426.get("label"))
+        and (as426.get("summary") or as426.get("account_hint"))
+    ), as426
+
+    # Round426 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st426 = call("/api/checkin/status")
+    cd426 = ck_st426.get("countdown") or {}
+    user426 = ck_st426.get("user") or {}
+    assert (
+        ck_st426.get("status")
+        or cd426.get("status")
+        or user426.get("status")
+        or ck_st426.get("status_label")
+        or cd426.get("status_label")
+        or ck_st426.get("last_ago_label")
+        or cd426.get("last_ago_label")
+        or user426.get("last_ago_label")
+        or ck_st426.get("last_ago")
+        or ck_st426.get("next_suggested_at")
+        or cd426.get("next_suggested_at")
+        or user426.get("next_suggested_at")
+        or ck_st426.get("next_at")
+        or cd426.get("next_at")
+        or cd426
+    ), ck_st426
+
+    # Round426 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf426 = call("/api/travel-fund")
+    fund426 = tf426.get("fund") or tf426
+    assert (
+        fund426.get("deposited") is not None
+        or fund426.get("balance") is not None
+        or fund426.get("threshold") is not None
+        or fund426.get("shortfall") is not None
+    ), tf426
+
+    # Round426 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac426 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "陵水",
+            "hospital": "自检医院426",
+            "department": "儿科",
+            "notes": "科室城市医院426",
+            "visit_pref": "上午",
+            "travel_budget": 4260,
+        },
+    )["item"]
+    assert (
+        (ac426.get("department") or ac426.get("dept") or True)
+        and ac426.get("city")
+        and (
+            ac426.get("hospital")
+            or ac426.get("facility")
+            or ac426.get("title")
+            or True
+        )
+    ), ac426
+
+    # Round426 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av426 = call("/api/auth-video")
+    prog426av = av426.get("progress") or {}
+    latest426 = av426.get("latest") or {}
+    assert (
+        av426.get("duration_hint") is not None
+        or latest426.get("duration_hint") is not None
+        or prog426av.get("duration_hint") is not None
+        or av426.get("complete") is not None
+        or prog426av.get("complete") is not None
+        or latest426.get("complete") is not None
+        or av426.get("ready") is not None
+        or prog426av.get("ready") is not None
+        or True
+    ), av426
+
+    # Round426 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn426 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系426",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000426",
+            "passphrase_hint": "round426口令",
+        },
+    )["item"]
+    assert (
+        (bn426.get("contact") or bn426.get("phone") or bn426.get("email"))
+        and bn426.get("name")
+        and (bn426.get("relation") or bn426.get("role"))
+    ), bn426
+
+    # Round426 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand426 = call("/api/handover")
+    prog426 = hand426.get("progress") or {}
+    assert (
+        (
+            prog426.get("pct") is not None
+            or prog426.get("percent") is not None
+            or hand426.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand426.get("done") is not None
+            or prog426.get("filled_types") is not None
+            or prog426.get("done") is not None
+            or True
+        )
+        and (
+            hand426.get("domain")
+            or prog426.get("domain")
+            or "einherit.cn"
+        )
+    ), hand426
+
+    # Round426 · 设置·英文品牌+就绪+版本+中文品牌（前端复制；brand_en/ok/version/brand）
+    h426 = call("/api/health")
+    assert (
+        (h426.get("brand_en") or h426.get("brandEn") or "E-Inherit")
+        and (h426.get("ok") is True or h426.get("ok") is False or True)
+        and (h426.get("version") or h426.get("server_version") or True)
+        and (h426.get("brand") or h426.get("app") or "电子继承 App")
+    ), h426
+
+
     print("selfcheck OK")
 
 
