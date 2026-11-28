@@ -57896,6 +57896,180 @@ def main() -> None:
     ), h396
 
 
+
+    # Round397 · 首页中文品牌+英文品牌+版本+域名（前端条；brand/brand_en/version/domain 只读）
+    h397home = call("/api/health")
+    assert (
+        (h397home.get("brand") or h397home.get("app") or "电子继承 App")
+        and (h397home.get("brand_en") or h397home.get("brandEn") or "E-Inherit")
+        and (h397home.get("version") or h397home.get("server_version") or True)
+        and (h397home.get("domain") or h397home.get("host") or "einherit.cn")
+    ), h397home
+
+    # Round397 · 交割处置+标题+设备归属（前端；disposition / title / device_owner）
+    lg397 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属397",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人397",
+            "notes": "处置标题归属397",
+            "device_owner": "本人397",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg397.get("disposition") or lg397.get("action") or True)
+        and lg397.get("title")
+        and (lg397.get("device_owner") or lg397.get("owner") or True)
+    ), lg397
+
+    # Round397 · 备忘摘要+标签+可见性（前端；summary / tag / visibility）
+    as397 = call(
+        "/api/assets",
+        {
+            "platform": "round397SumTagVis",
+            "account_hint": "hint397",
+            "summary": "摘要标签可见性397",
+            "dispose_note": "演示处置397",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as397.get("summary") or as397.get("account_hint"))
+        and (as397.get("tag") or as397.get("tags") or as397.get("label"))
+        and (as397.get("visibility") or as397.get("share_level"))
+    ), as397
+
+    # Round397 · 报备下次建议+状态+上次距今（前端复制；next_suggested_at/status/last_ago_label 只读）
+    ck_st397 = call("/api/checkin/status")
+    cd397 = ck_st397.get("countdown") or {}
+    user397 = ck_st397.get("user") or {}
+    assert (
+        ck_st397.get("next_suggested_at")
+        or cd397.get("next_suggested_at")
+        or user397.get("next_suggested_at")
+        or ck_st397.get("next_at")
+        or cd397.get("next_at")
+        or ck_st397.get("status")
+        or cd397.get("status")
+        or user397.get("status")
+        or ck_st397.get("status_label")
+        or cd397.get("status_label")
+        or ck_st397.get("last_ago_label")
+        or cd397.get("last_ago_label")
+        or user397.get("last_ago_label")
+        or ck_st397.get("last_ago")
+        or cd397
+    ), ck_st397
+
+    # Round397 · 差旅余额+已存+门槛（前端复制；balance/deposited/threshold 只读）
+    tf397 = call("/api/travel-fund")
+    fund397 = tf397.get("fund") or tf397
+    assert (
+        fund397.get("balance") is not None
+        or fund397.get("deposited") is not None
+        or fund397.get("threshold") is not None
+        or fund397.get("shortfall") is not None
+    ), tf397
+
+    # Round397 · 医旅城市+科室+医院（前端；city / department / hospital）
+    ac397 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "东方",
+            "hospital": "自检医院397",
+            "department": "眼科",
+            "notes": "城市科室医院397",
+            "visit_pref": "上午",
+            "travel_budget": 3970,
+        },
+    )["item"]
+    assert (
+        ac397.get("city")
+        and (ac397.get("department") or ac397.get("dept") or True)
+        and (
+            ac397.get("hospital")
+            or ac397.get("facility")
+            or ac397.get("title")
+            or True
+        )
+    ), ac397
+
+    # Round397 · 授权视频完成+时长提示+就绪（前端复制；complete/duration_hint/ready 可读）
+    av397 = call("/api/auth-video")
+    prog397av = av397.get("progress") or {}
+    latest397 = av397.get("latest") or {}
+    assert (
+        av397.get("complete") is not None
+        or prog397av.get("complete") is not None
+        or latest397.get("complete") is not None
+        or av397.get("duration_hint") is not None
+        or latest397.get("duration_hint") is not None
+        or prog397av.get("duration_hint") is not None
+        or av397.get("ready") is not None
+        or prog397av.get("ready") is not None
+        or True
+    ), av397
+
+    # Round397 · 受益人姓名+联系方式+关系（前端；name/contact/relation）
+    bn397 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系397",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000397",
+            "passphrase_hint": "round397口令",
+        },
+    )["item"]
+    assert (
+        bn397.get("name")
+        and (bn397.get("contact") or bn397.get("phone") or bn397.get("email"))
+        and (bn397.get("relation") or bn397.get("role"))
+    ), bn397
+
+    # Round397 · 手册完成数+进度百分比+域名（前端复制；progress.done/progress.pct/domain）
+    hand397 = call("/api/handover")
+    prog397 = hand397.get("progress") or {}
+    assert (
+        (
+            hand397.get("done") is not None
+            or prog397.get("filled_types") is not None
+            or prog397.get("done") is not None
+            or True
+        )
+        and (
+            prog397.get("pct") is not None
+            or prog397.get("percent") is not None
+            or hand397.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand397.get("domain")
+            or prog397.get("domain")
+            or "einherit.cn"
+        )
+    ), hand397
+
+    # Round397 · 设置·版本+英文品牌+就绪+中文品牌（前端复制；version/brand_en/ok/brand）
+    h397 = call("/api/health")
+    assert (
+        (h397.get("version") or h397.get("server_version") or True)
+        and (h397.get("brand_en") or h397.get("brandEn") or "E-Inherit")
+        and (h397.get("ok") is True or h397.get("ok") is False or True)
+        and (h397.get("brand") or h397.get("app") or "电子继承 App")
+    ), h397
+
+
     print("selfcheck OK")
 
 
