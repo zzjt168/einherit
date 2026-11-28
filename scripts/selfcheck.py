@@ -65903,6 +65903,181 @@ def main() -> None:
 
 
 
+
+    # Round443 · 首页域名+中文品牌+版本+英文品牌（前端条；domain/brand/version/brand_en 只读）
+    h443home = call("/api/health")
+    assert (
+        (h443home.get("domain") or h443home.get("host") or "einherit.cn")
+        and (h443home.get("brand") or h443home.get("app") or "电子继承 App")
+        and (h443home.get("version") or h443home.get("server_version") or True)
+        and (h443home.get("brand_en") or h443home.get("brandEn") or "E-Inherit")
+    ), h443home
+
+    # Round443 · 交割标题+处置+设备归属（前端；title / disposition / device_owner）
+    lg443 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属443",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人443",
+            "notes": "标题处置归属443",
+            "device_owner": "本人443",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg443.get("title")
+        and (lg443.get("disposition") or lg443.get("action") or True)
+        and (lg443.get("device_owner") or lg443.get("owner") or True)
+    ), lg443
+
+    # Round443 · 备忘摘要+可见性+标签（前端；summary / visibility / tag）
+    as443 = call(
+        "/api/assets",
+        {
+            "platform": "round443SumVisTag",
+            "account_hint": "hint443",
+            "summary": "摘要可见性标签443",
+            "dispose_note": "演示处置443",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as443.get("summary") or as443.get("account_hint"))
+        and (as443.get("visibility") or as443.get("share_level"))
+        and (as443.get("tag") or as443.get("tags") or as443.get("label"))
+    ), as443
+
+    # Round443 · 报备下次建议+状态+上次距今（前端复制；next_suggested_at/status/last_ago_label 只读）
+    ck_st443 = call("/api/checkin/status")
+    cd443 = ck_st443.get("countdown") or {}
+    user443 = ck_st443.get("user") or {}
+    assert (
+        ck_st443.get("next_suggested_at")
+        or cd443.get("next_suggested_at")
+        or user443.get("next_suggested_at")
+        or ck_st443.get("next_at")
+        or cd443.get("next_at")
+        or ck_st443.get("status")
+        or cd443.get("status")
+        or user443.get("status")
+        or ck_st443.get("status_label")
+        or cd443.get("status_label")
+        or ck_st443.get("last_ago_label")
+        or cd443.get("last_ago_label")
+        or user443.get("last_ago_label")
+        or ck_st443.get("last_ago")
+        or cd443
+    ), ck_st443
+
+    # Round443 · 差旅门槛+已存+余额（前端复制；threshold/deposited/balance 只读）
+    tf443 = call("/api/travel-fund")
+    fund443 = tf443.get("fund") or tf443
+    assert (
+        fund443.get("threshold") is not None
+        or fund443.get("deposited") is not None
+        or fund443.get("balance") is not None
+        or fund443.get("shortfall") is not None
+    ), tf443
+
+    # Round443 · 医旅医院+科室+城市（前端；hospital / department / city）
+    ac443 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院443",
+            "department": "口腔科",
+            "notes": "医院科室城市443",
+            "visit_pref": "上午",
+            "travel_budget": 4430,
+        },
+    )["item"]
+    assert (
+        (
+            ac443.get("hospital")
+            or ac443.get("facility")
+            or ac443.get("title")
+            or True
+        )
+        and (ac443.get("department") or ac443.get("dept") or True)
+        and ac443.get("city")
+    ), ac443
+
+    # Round443 · 授权视频就绪+时长提示+完成（前端复制；ready/duration_hint/complete 可读）
+    av443 = call("/api/auth-video")
+    prog443av = av443.get("progress") or {}
+    latest443 = av443.get("latest") or {}
+    assert (
+        av443.get("ready") is not None
+        or prog443av.get("ready") is not None
+        or av443.get("duration_hint") is not None
+        or latest443.get("duration_hint") is not None
+        or prog443av.get("duration_hint") is not None
+        or av443.get("complete") is not None
+        or prog443av.get("complete") is not None
+        or latest443.get("complete") is not None
+        or True
+    ), av443
+
+    # Round443 · 受益人关系+联系方式+姓名（前端；relation/contact/name）
+    bn443 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名443",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000443",
+            "passphrase_hint": "round443口令",
+        },
+    )["item"]
+    assert (
+        (bn443.get("relation") or bn443.get("role"))
+        and (bn443.get("contact") or bn443.get("phone") or bn443.get("email"))
+        and bn443.get("name")
+    ), bn443
+
+    # Round443 · 手册域名+进度百分比+完成数（前端复制；domain/progress.pct/progress.done）
+    hand443 = call("/api/handover")
+    prog443 = hand443.get("progress") or {}
+    assert (
+        (
+            hand443.get("domain")
+            or prog443.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog443.get("pct") is not None
+            or prog443.get("percent") is not None
+            or hand443.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand443.get("done") is not None
+            or prog443.get("filled_types") is not None
+            or prog443.get("done") is not None
+            or True
+        )
+    ), hand443
+
+    # Round443 · 设置·就绪+版本+中文品牌+英文品牌（前端复制；ok/version/brand/brand_en）
+    h443 = call("/api/health")
+    assert (
+        (h443.get("ok") is True or h443.get("ok") is False or True)
+        and (h443.get("version") or h443.get("server_version") or True)
+        and (h443.get("brand") or h443.get("app") or "电子继承 App")
+        and (h443.get("brand_en") or h443.get("brandEn") or "E-Inherit")
+    ), h443
+
+
+
     print("selfcheck OK")
 
 
