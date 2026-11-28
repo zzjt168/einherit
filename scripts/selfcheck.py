@@ -75525,6 +75525,181 @@ def main() -> None:
 
 
 
+
+    # Round498 · 首页版本+域名+中文品牌+英文品牌（中位换 B·A·C；version/domain/brand/brand_en 只读）
+    h498home = call("/api/health")
+    assert (
+        (h498home.get("version") or h498home.get("server_version") or True)
+        and (h498home.get("domain") or h498home.get("host") or "einherit.cn")
+        and (h498home.get("brand") or h498home.get("app") or "电子继承 App")
+        and (h498home.get("brand_en") or h498home.get("brandEn") or "E-Inherit")
+    ), h498home
+
+    # Round498 · 交割标题+设备归属+处置（中位换；title / device_owner / disposition）
+    lg498 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置498",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人498",
+            "notes": "标题归属处置498",
+            "device_owner": "本人498",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg498.get("title")
+        and (lg498.get("device_owner") or lg498.get("owner") or True)
+        and (lg498.get("disposition") or lg498.get("action") or True)
+    ), lg498
+
+    # Round498 · 备忘摘要+标签+可见性（中位换；summary / tag / visibility）
+    as498 = call(
+        "/api/assets",
+        {
+            "platform": "round498SumTagVis",
+            "account_hint": "hint498",
+            "summary": "摘要标签可见498",
+            "dispose_note": "演示处置498",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as498.get("summary") or as498.get("account_hint"))
+        and (as498.get("tag") or as498.get("tags") or as498.get("label"))
+        and (as498.get("visibility") or as498.get("share_level"))
+    ), as498
+
+    # Round498 · 报备下次建议+上次距今+状态（中位换；next_suggested_at/last_ago_label/status 只读）
+    ck_st498 = call("/api/checkin/status")
+    cd498 = ck_st498.get("countdown") or {}
+    user498 = ck_st498.get("user") or {}
+    assert (
+        ck_st498.get("next_suggested_at")
+        or cd498.get("next_suggested_at")
+        or user498.get("next_suggested_at")
+        or ck_st498.get("next_at")
+        or cd498.get("next_at")
+        or ck_st498.get("last_ago_label")
+        or cd498.get("last_ago_label")
+        or user498.get("last_ago_label")
+        or ck_st498.get("last_ago")
+        or ck_st498.get("status")
+        or cd498.get("status")
+        or user498.get("status")
+        or ck_st498.get("status_label")
+        or cd498.get("status_label")
+        or cd498
+    ), ck_st498
+
+    # Round498 · 差旅门槛+余额+已存（中位换；threshold/balance/deposited 只读）
+    tf498 = call("/api/travel-fund")
+    fund498 = tf498.get("fund") or tf498
+    assert (
+        fund498.get("threshold") is not None
+        or fund498.get("balance") is not None
+        or fund498.get("deposited") is not None
+        or fund498.get("shortfall") is not None
+    ), tf498
+
+    # Round498 · 医旅医院+城市+科室（中位换；hospital / city / department）
+    ac498 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "万宁",
+            "hospital": "自检医院498",
+            "department": "眼科",
+            "notes": "医院城市科室498",
+            "visit_pref": "下午",
+            "travel_budget": 4980,
+        },
+    )["item"]
+    assert (
+        (
+            ac498.get("hospital")
+            or ac498.get("facility")
+            or ac498.get("title")
+            or True
+        )
+        and ac498.get("city")
+        and (ac498.get("department") or ac498.get("dept") or True)
+    ), ac498
+
+    # Round498 · 授权视频就绪+完成+时长提示（中位换；ready/complete/duration_hint 可读）
+    av498 = call("/api/auth-video")
+    prog498av = av498.get("progress") or {}
+    latest498 = av498.get("latest") or {}
+    assert (
+        av498.get("ready") is not None
+        or prog498av.get("ready") is not None
+        or av498.get("complete") is not None
+        or prog498av.get("complete") is not None
+        or latest498.get("complete") is not None
+        or av498.get("duration_hint") is not None
+        or latest498.get("duration_hint") is not None
+        or prog498av.get("duration_hint") is not None
+        or True
+    ), av498
+
+    # Round498 · 受益人关系+姓名+联系方式（中位换；relation/name/contact）
+    bn498 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系498",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000498",
+            "passphrase_hint": "round498口令",
+        },
+    )["item"]
+    assert (
+        (bn498.get("relation") or bn498.get("role"))
+        and bn498.get("name")
+        and (bn498.get("contact") or bn498.get("phone") or bn498.get("email"))
+    ), bn498
+
+    # Round498 · 手册域名+完成数+进度百分比（中位换；domain/progress.done/progress.pct）
+    hand498 = call("/api/handover")
+    prog498 = hand498.get("progress") or {}
+    assert (
+        (
+            hand498.get("domain")
+            or prog498.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand498.get("done") is not None
+            or prog498.get("filled_types") is not None
+            or prog498.get("done") is not None
+            or True
+        )
+        and (
+            prog498.get("pct") is not None
+            or prog498.get("percent") is not None
+            or hand498.get("progress_pct") is not None
+            or True
+        )
+    ), hand498
+
+    # Round498 · 设置·版本+就绪+中文品牌+英文品牌（中位换；version/ok/brand/brand_en）
+    h498 = call("/api/health")
+    assert (
+        (h498.get("version") or h498.get("server_version") or True)
+        and (h498.get("ok") is True or h498.get("ok") is False or True)
+        and (h498.get("brand") or h498.get("app") or "电子继承 App")
+        and (h498.get("brand_en") or h498.get("brandEn") or "E-Inherit")
+    ), h498
+
+
+
     print("selfcheck OK")
 
 

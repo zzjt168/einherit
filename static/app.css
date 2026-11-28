@@ -19938,3 +19938,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsOkVersionBrandBrandEnR497CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round498 中位换 B·A·C：版本·域名·中文·英文 / 标题归属处置 / 摘要标签可见 / 下次距今状态 / 门槛余额已存 —— */
+#homeVersionDomainBrandBrandEnCalmBarR498,
+#checkinNextSuggestedLastAgoStatusPlainR498CopyCard,
+#travelThresholdBalanceDepositedPlainR498CopyCard,
+#avReadyCompleteDurationHintCopyR498Card,
+#handDomainDoneProgressPctCopyR498Card,
+#settingsVersionOkBrandBrandEnR498CopyCard {
+  letter-spacing: 0.01em;
+}
