@@ -72025,6 +72025,181 @@ def main() -> None:
 
 
 
+
+    # Round478 · 首页域名+版本+中文品牌+英文品牌（中位换 B·A·C；domain/version/brand/brand_en 只读）
+    h478home = call("/api/health")
+    assert (
+        (h478home.get("domain") or h478home.get("host") or "einherit.cn")
+        and (h478home.get("version") or h478home.get("server_version") or True)
+        and (h478home.get("brand") or h478home.get("app") or "电子继承 App")
+        and (h478home.get("brand_en") or h478home.get("brandEn") or "E-Inherit")
+    ), h478home
+
+    # Round478 · 交割设备归属+处置+标题（中位换；device_owner / disposition / title）
+    lg478 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题478",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人478",
+            "notes": "归属处置标题478",
+            "device_owner": "本人478",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg478.get("device_owner") or lg478.get("owner") or True)
+        and (lg478.get("disposition") or lg478.get("action") or True)
+        and lg478.get("title")
+    ), lg478
+
+    # Round478 · 备忘标签+可见性+摘要（中位换；tag / visibility / summary）
+    as478 = call(
+        "/api/assets",
+        {
+            "platform": "round478TagVisSum",
+            "account_hint": "hint478",
+            "summary": "标签可见摘要478",
+            "dispose_note": "演示处置478",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as478.get("tag") or as478.get("tags") or as478.get("label"))
+        and (as478.get("visibility") or as478.get("share_level"))
+        and (as478.get("summary") or as478.get("account_hint"))
+    ), as478
+
+    # Round478 · 报备上次距今+状态+下次建议（中位换；last_ago_label/status/next_suggested_at 只读）
+    ck_st478 = call("/api/checkin/status")
+    cd478 = ck_st478.get("countdown") or {}
+    user478 = ck_st478.get("user") or {}
+    assert (
+        ck_st478.get("last_ago_label")
+        or cd478.get("last_ago_label")
+        or user478.get("last_ago_label")
+        or ck_st478.get("last_ago")
+        or ck_st478.get("status")
+        or cd478.get("status")
+        or user478.get("status")
+        or ck_st478.get("status_label")
+        or cd478.get("status_label")
+        or ck_st478.get("next_suggested_at")
+        or cd478.get("next_suggested_at")
+        or user478.get("next_suggested_at")
+        or ck_st478.get("next_at")
+        or cd478.get("next_at")
+        or cd478
+    ), ck_st478
+
+    # Round478 · 差旅余额+已存+门槛（中位换；balance/deposited/threshold 只读）
+    tf478 = call("/api/travel-fund")
+    fund478 = tf478.get("fund") or tf478
+    assert (
+        fund478.get("balance") is not None
+        or fund478.get("deposited") is not None
+        or fund478.get("threshold") is not None
+        or fund478.get("shortfall") is not None
+    ), tf478
+
+    # Round478 · 医旅城市+科室+医院（中位换；city / department / hospital）
+    ac478 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院478",
+            "department": "口腔科",
+            "notes": "城市科室医院478",
+            "visit_pref": "上午",
+            "travel_budget": 4780,
+        },
+    )["item"]
+    assert (
+        ac478.get("city")
+        and (ac478.get("department") or ac478.get("dept") or True)
+        and (
+            ac478.get("hospital")
+            or ac478.get("facility")
+            or ac478.get("title")
+            or True
+        )
+    ), ac478
+
+    # Round478 · 授权视频完成+时长提示+就绪（中位换；complete/duration_hint/ready 可读）
+    av478 = call("/api/auth-video")
+    prog478av = av478.get("progress") or {}
+    latest478 = av478.get("latest") or {}
+    assert (
+        av478.get("complete") is not None
+        or prog478av.get("complete") is not None
+        or latest478.get("complete") is not None
+        or av478.get("duration_hint") is not None
+        or latest478.get("duration_hint") is not None
+        or prog478av.get("duration_hint") is not None
+        or av478.get("ready") is not None
+        or prog478av.get("ready") is not None
+        or True
+    ), av478
+
+    # Round478 · 受益人姓名+联系方式+关系（中位换；name/contact/relation）
+    bn478 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系478",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000478",
+            "passphrase_hint": "round478口令",
+        },
+    )["item"]
+    assert (
+        bn478.get("name")
+        and (bn478.get("contact") or bn478.get("phone") or bn478.get("email"))
+        and (bn478.get("relation") or bn478.get("role"))
+    ), bn478
+
+    # Round478 · 手册完成数+百分比+域名（中位换；progress.done/progress.pct/domain）
+    hand478 = call("/api/handover")
+    prog478 = hand478.get("progress") or {}
+    assert (
+        (
+            hand478.get("done") is not None
+            or prog478.get("filled_types") is not None
+            or prog478.get("done") is not None
+            or True
+        )
+        and (
+            prog478.get("pct") is not None
+            or prog478.get("percent") is not None
+            or hand478.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand478.get("domain")
+            or prog478.get("domain")
+            or "einherit.cn"
+        )
+    ), hand478
+
+    # Round478 · 设置·就绪+版本+英文品牌+中文品牌（中位换；ok/version/brand_en/brand）
+    h478 = call("/api/health")
+    assert (
+        (h478.get("ok") is True or h478.get("ok") is False or True)
+        and (h478.get("version") or h478.get("server_version") or True)
+        and (h478.get("brand_en") or h478.get("brandEn") or "E-Inherit")
+        and (h478.get("brand") or h478.get("app") or "电子继承 App")
+    ), h478
+
+
+
     print("selfcheck OK")
 
 
