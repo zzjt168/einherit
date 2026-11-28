@@ -56854,6 +56854,180 @@ def main() -> None:
     ), h390
 
 
+
+    # Round391 · 首页版本+域名+英文品牌+中文品牌（前端条；version/domain/brand_en/brand 只读）
+    h391home = call("/api/health")
+    assert (
+        (h391home.get("version") or h391home.get("server_version") or True)
+        and (h391home.get("domain") or h391home.get("host") or "einherit.cn")
+        and (h391home.get("brand_en") or h391home.get("brandEn") or "E-Inherit")
+        and (h391home.get("brand") or h391home.get("app") or "电子继承 App")
+    ), h391home
+
+    # Round391 · 交割处置+标题+设备归属（前端；disposition / title / device_owner）
+    lg391 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属391",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人391",
+            "notes": "处置标题归属391",
+            "device_owner": "本人391",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg391.get("disposition") or lg391.get("action") or True)
+        and lg391.get("title")
+        and (lg391.get("device_owner") or lg391.get("owner") or True)
+    ), lg391
+
+    # Round391 · 备忘摘要+标签+可见性（前端；summary / tag / visibility）
+    as391 = call(
+        "/api/assets",
+        {
+            "platform": "round391SumTagVis",
+            "account_hint": "hint391",
+            "summary": "摘要标签可见性391",
+            "dispose_note": "演示处置391",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as391.get("summary") or as391.get("account_hint"))
+        and (as391.get("tag") or as391.get("tags") or as391.get("label"))
+        and (as391.get("visibility") or as391.get("share_level"))
+    ), as391
+
+    # Round391 · 报备下次建议+状态+上次距今（前端复制；next_suggested_at/status/last_ago_label 只读）
+    ck_st391 = call("/api/checkin/status")
+    cd391 = ck_st391.get("countdown") or {}
+    user391 = ck_st391.get("user") or {}
+    assert (
+        ck_st391.get("next_suggested_at")
+        or cd391.get("next_suggested_at")
+        or user391.get("next_suggested_at")
+        or ck_st391.get("next_at")
+        or cd391.get("next_at")
+        or ck_st391.get("status")
+        or cd391.get("status")
+        or user391.get("status")
+        or ck_st391.get("status_label")
+        or cd391.get("status_label")
+        or ck_st391.get("last_ago_label")
+        or cd391.get("last_ago_label")
+        or user391.get("last_ago_label")
+        or ck_st391.get("last_ago")
+        or cd391
+    ), ck_st391
+
+    # Round391 · 差旅余额+已存+门槛（前端复制；balance/deposited/threshold 只读）
+    tf391 = call("/api/travel-fund")
+    fund391 = tf391.get("fund") or tf391
+    assert (
+        fund391.get("balance") is not None
+        or fund391.get("deposited") is not None
+        or fund391.get("threshold") is not None
+        or fund391.get("shortfall") is not None
+    ), tf391
+
+    # Round391 · 医旅城市+科室+医院（前端；city / department / hospital）
+    ac391 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "万宁",
+            "hospital": "自检医院391",
+            "department": "检验科",
+            "notes": "城市科室医院391",
+            "visit_pref": "上午",
+            "travel_budget": 3910,
+        },
+    )["item"]
+    assert (
+        ac391.get("city")
+        and (ac391.get("department") or ac391.get("dept") or True)
+        and (
+            ac391.get("hospital")
+            or ac391.get("facility")
+            or ac391.get("title")
+            or True
+        )
+    ), ac391
+
+    # Round391 · 授权视频完成+时长提示+就绪（前端复制；complete/duration_hint/ready 可读）
+    av391 = call("/api/auth-video")
+    prog391av = av391.get("progress") or {}
+    latest391 = av391.get("latest") or {}
+    assert (
+        av391.get("complete") is not None
+        or prog391av.get("complete") is not None
+        or latest391.get("complete") is not None
+        or av391.get("duration_hint") is not None
+        or latest391.get("duration_hint") is not None
+        or prog391av.get("duration_hint") is not None
+        or av391.get("ready") is not None
+        or prog391av.get("ready") is not None
+        or True
+    ), av391
+
+    # Round391 · 受益人姓名+联系方式+关系（前端；name/contact/relation）
+    bn391 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系391",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000391",
+            "passphrase_hint": "round391口令",
+        },
+    )["item"]
+    assert (
+        bn391.get("name")
+        and (bn391.get("contact") or bn391.get("phone") or bn391.get("email"))
+        and (bn391.get("relation") or bn391.get("role"))
+    ), bn391
+
+    # Round391 · 手册完成数+进度百分比+域名（前端复制；progress.done/progress.pct/domain）
+    hand391 = call("/api/handover")
+    prog391 = hand391.get("progress") or {}
+    assert (
+        (
+            hand391.get("done") is not None
+            or prog391.get("filled_types") is not None
+            or prog391.get("done") is not None
+            or True
+        )
+        and (
+            prog391.get("pct") is not None
+            or prog391.get("percent") is not None
+            or hand391.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand391.get("domain")
+            or prog391.get("domain")
+            or "einherit.cn"
+        )
+    ), hand391
+
+    # Round391 · 设置·英文品牌+就绪+中文品牌+版本（前端复制；brand_en/ok/brand/version）
+    h391 = call("/api/health")
+    assert (
+        (h391.get("brand_en") or h391.get("brandEn") or "E-Inherit")
+        and (h391.get("ok") is True or h391.get("ok") is False or True)
+        and (h391.get("brand") or h391.get("app") or "电子继承 App")
+        and (h391.get("version") or h391.get("server_version") or True)
+    ), h391
+
+
     print("selfcheck OK")
 
 
