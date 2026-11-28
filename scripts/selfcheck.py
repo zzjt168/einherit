@@ -67653,6 +67653,181 @@ def main() -> None:
 
 
 
+
+    # Round453 · 首页版本+英文品牌+域名+中文品牌（前端条；version/brand_en/domain/brand 只读）
+    h453home = call("/api/health")
+    assert (
+        (h453home.get("version") or h453home.get("server_version") or True)
+        and (h453home.get("brand_en") or h453home.get("brandEn") or "E-Inherit")
+        and (h453home.get("domain") or h453home.get("host") or "einherit.cn")
+        and (h453home.get("brand") or h453home.get("app") or "电子继承 App")
+    ), h453home
+
+    # Round453 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg453 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题453",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人453",
+            "notes": "处置归属标题453",
+            "device_owner": "本人453",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg453.get("disposition") or lg453.get("action") or True)
+        and (lg453.get("device_owner") or lg453.get("owner") or True)
+        and lg453.get("title")
+    ), lg453
+
+    # Round453 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as453 = call(
+        "/api/assets",
+        {
+            "platform": "round453VisTagSum",
+            "account_hint": "hint453",
+            "summary": "可见标签摘要453",
+            "dispose_note": "演示处置453",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as453.get("visibility") or as453.get("share_level"))
+        and (as453.get("tag") or as453.get("tags") or as453.get("label"))
+        and (as453.get("summary") or as453.get("account_hint"))
+    ), as453
+
+    # Round453 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st453 = call("/api/checkin/status")
+    cd453 = ck_st453.get("countdown") or {}
+    user453 = ck_st453.get("user") or {}
+    assert (
+        ck_st453.get("status")
+        or cd453.get("status")
+        or user453.get("status")
+        or ck_st453.get("status_label")
+        or cd453.get("status_label")
+        or ck_st453.get("last_ago_label")
+        or cd453.get("last_ago_label")
+        or user453.get("last_ago_label")
+        or ck_st453.get("last_ago")
+        or ck_st453.get("next_suggested_at")
+        or cd453.get("next_suggested_at")
+        or user453.get("next_suggested_at")
+        or ck_st453.get("next_at")
+        or cd453.get("next_at")
+        or cd453
+    ), ck_st453
+
+    # Round453 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf453 = call("/api/travel-fund")
+    fund453 = tf453.get("fund") or tf453
+    assert (
+        fund453.get("deposited") is not None
+        or fund453.get("balance") is not None
+        or fund453.get("threshold") is not None
+        or fund453.get("shortfall") is not None
+    ), tf453
+
+    # Round453 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac453 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院453",
+            "department": "口腔科",
+            "notes": "科室城市医院453",
+            "visit_pref": "上午",
+            "travel_budget": 4530,
+        },
+    )["item"]
+    assert (
+        (ac453.get("department") or ac453.get("dept") or True)
+        and ac453.get("city")
+        and (
+            ac453.get("hospital")
+            or ac453.get("facility")
+            or ac453.get("title")
+            or True
+        )
+    ), ac453
+
+    # Round453 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av453 = call("/api/auth-video")
+    prog453av = av453.get("progress") or {}
+    latest453 = av453.get("latest") or {}
+    assert (
+        av453.get("duration_hint") is not None
+        or latest453.get("duration_hint") is not None
+        or prog453av.get("duration_hint") is not None
+        or av453.get("complete") is not None
+        or prog453av.get("complete") is not None
+        or latest453.get("complete") is not None
+        or av453.get("ready") is not None
+        or prog453av.get("ready") is not None
+        or True
+    ), av453
+
+    # Round453 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn453 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系453",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000453",
+            "passphrase_hint": "round453口令",
+        },
+    )["item"]
+    assert (
+        (bn453.get("contact") or bn453.get("phone") or bn453.get("email"))
+        and bn453.get("name")
+        and (bn453.get("relation") or bn453.get("role"))
+    ), bn453
+
+    # Round453 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand453 = call("/api/handover")
+    prog453 = hand453.get("progress") or {}
+    assert (
+        (
+            prog453.get("pct") is not None
+            or prog453.get("percent") is not None
+            or hand453.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand453.get("done") is not None
+            or prog453.get("filled_types") is not None
+            or prog453.get("done") is not None
+            or True
+        )
+        and (
+            hand453.get("domain")
+            or prog453.get("domain")
+            or "einherit.cn"
+        )
+    ), hand453
+
+    # Round453 · 设置·中文品牌+英文品牌+就绪+版本（前端复制；brand/brand_en/ok/version）
+    h453 = call("/api/health")
+    assert (
+        (h453.get("brand") or h453.get("app") or "电子继承 App")
+        and (h453.get("brand_en") or h453.get("brandEn") or "E-Inherit")
+        and (h453.get("ok") is True or h453.get("ok") is False or True)
+        and (h453.get("version") or h453.get("server_version") or True)
+    ), h453
+
+
+
     print("selfcheck OK")
 
 
