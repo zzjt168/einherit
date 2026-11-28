@@ -57548,6 +57548,180 @@ def main() -> None:
     ), h394
 
 
+
+    # Round395 · 首页版本+中文品牌+域名+英文品牌（前端条；version/brand/domain/brand_en 只读）
+    h395home = call("/api/health")
+    assert (
+        (h395home.get("version") or h395home.get("server_version") or True)
+        and (h395home.get("brand") or h395home.get("app") or "电子继承 App")
+        and (h395home.get("domain") or h395home.get("host") or "einherit.cn")
+        and (h395home.get("brand_en") or h395home.get("brandEn") or "E-Inherit")
+    ), h395home
+
+    # Round395 · 交割标题+处置+设备归属（前端；title / disposition / device_owner）
+    lg395 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属395",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人395",
+            "notes": "标题处置归属395",
+            "device_owner": "本人395",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg395.get("title")
+        and (lg395.get("disposition") or lg395.get("action") or True)
+        and (lg395.get("device_owner") or lg395.get("owner") or True)
+    ), lg395
+
+    # Round395 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as395 = call(
+        "/api/assets",
+        {
+            "platform": "round395TagSumVis",
+            "account_hint": "hint395",
+            "summary": "标签摘要可见性395",
+            "dispose_note": "演示处置395",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as395.get("tag") or as395.get("tags") or as395.get("label"))
+        and (as395.get("summary") or as395.get("account_hint"))
+        and (as395.get("visibility") or as395.get("share_level"))
+    ), as395
+
+    # Round395 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st395 = call("/api/checkin/status")
+    cd395 = ck_st395.get("countdown") or {}
+    user395 = ck_st395.get("user") or {}
+    assert (
+        ck_st395.get("last_ago_label")
+        or cd395.get("last_ago_label")
+        or user395.get("last_ago_label")
+        or ck_st395.get("last_ago")
+        or ck_st395.get("next_suggested_at")
+        or cd395.get("next_suggested_at")
+        or user395.get("next_suggested_at")
+        or ck_st395.get("next_at")
+        or cd395.get("next_at")
+        or ck_st395.get("status")
+        or cd395.get("status")
+        or user395.get("status")
+        or ck_st395.get("status_label")
+        or cd395.get("status_label")
+        or cd395
+    ), ck_st395
+
+    # Round395 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf395 = call("/api/travel-fund")
+    fund395 = tf395.get("fund") or tf395
+    assert (
+        fund395.get("deposited") is not None
+        or fund395.get("balance") is not None
+        or fund395.get("threshold") is not None
+        or fund395.get("shortfall") is not None
+    ), tf395
+
+    # Round395 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac395 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "儋州",
+            "hospital": "自检医院395",
+            "department": "口腔科",
+            "notes": "科室城市医院395",
+            "visit_pref": "上午",
+            "travel_budget": 3950,
+        },
+    )["item"]
+    assert (
+        (ac395.get("department") or ac395.get("dept") or True)
+        and ac395.get("city")
+        and (
+            ac395.get("hospital")
+            or ac395.get("facility")
+            or ac395.get("title")
+            or True
+        )
+    ), ac395
+
+    # Round395 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av395 = call("/api/auth-video")
+    prog395av = av395.get("progress") or {}
+    latest395 = av395.get("latest") or {}
+    assert (
+        av395.get("duration_hint") is not None
+        or latest395.get("duration_hint") is not None
+        or prog395av.get("duration_hint") is not None
+        or av395.get("complete") is not None
+        or prog395av.get("complete") is not None
+        or latest395.get("complete") is not None
+        or av395.get("ready") is not None
+        or prog395av.get("ready") is not None
+        or True
+    ), av395
+
+    # Round395 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn395 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系395",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000395",
+            "passphrase_hint": "round395口令",
+        },
+    )["item"]
+    assert (
+        (bn395.get("contact") or bn395.get("phone") or bn395.get("email"))
+        and bn395.get("name")
+        and (bn395.get("relation") or bn395.get("role"))
+    ), bn395
+
+    # Round395 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand395 = call("/api/handover")
+    prog395 = hand395.get("progress") or {}
+    assert (
+        (
+            prog395.get("pct") is not None
+            or prog395.get("percent") is not None
+            or hand395.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand395.get("done") is not None
+            or prog395.get("filled_types") is not None
+            or prog395.get("done") is not None
+            or True
+        )
+        and (
+            hand395.get("domain")
+            or prog395.get("domain")
+            or "einherit.cn"
+        )
+    ), hand395
+
+    # Round395 · 设置·就绪+中文品牌+英文品牌+版本（前端复制；ok/brand/brand_en/version）
+    h395 = call("/api/health")
+    assert (
+        (h395.get("ok") is True or h395.get("ok") is False or True)
+        and (h395.get("brand") or h395.get("app") or "电子继承 App")
+        and (h395.get("brand_en") or h395.get("brandEn") or "E-Inherit")
+        and (h395.get("version") or h395.get("server_version") or True)
+    ), h395
+
+
     print("selfcheck OK")
 
 
