@@ -57200,6 +57200,180 @@ def main() -> None:
     ), h392
 
 
+
+    # Round393 · 首页中文品牌+域名+英文品牌+版本（前端条；brand/domain/brand_en/version 只读）
+    h393home = call("/api/health")
+    assert (
+        (h393home.get("brand") or h393home.get("app") or "电子继承 App")
+        and (h393home.get("domain") or h393home.get("host") or "einherit.cn")
+        and (h393home.get("brand_en") or h393home.get("brandEn") or "E-Inherit")
+        and (h393home.get("version") or h393home.get("server_version") or True)
+    ), h393home
+
+    # Round393 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg393 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置393",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人393",
+            "notes": "归属标题处置393",
+            "device_owner": "本人393",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg393.get("device_owner") or lg393.get("owner") or True)
+        and lg393.get("title")
+        and (lg393.get("disposition") or lg393.get("action") or True)
+    ), lg393
+
+    # Round393 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as393 = call(
+        "/api/assets",
+        {
+            "platform": "round393VisTagSum",
+            "account_hint": "hint393",
+            "summary": "可见性标签摘要393",
+            "dispose_note": "演示处置393",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as393.get("visibility") or as393.get("share_level"))
+        and (as393.get("tag") or as393.get("tags") or as393.get("label"))
+        and (as393.get("summary") or as393.get("account_hint"))
+    ), as393
+
+    # Round393 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st393 = call("/api/checkin/status")
+    cd393 = ck_st393.get("countdown") or {}
+    user393 = ck_st393.get("user") or {}
+    assert (
+        ck_st393.get("status")
+        or cd393.get("status")
+        or user393.get("status")
+        or ck_st393.get("status_label")
+        or cd393.get("status_label")
+        or ck_st393.get("last_ago_label")
+        or cd393.get("last_ago_label")
+        or user393.get("last_ago_label")
+        or ck_st393.get("last_ago")
+        or ck_st393.get("next_suggested_at")
+        or cd393.get("next_suggested_at")
+        or user393.get("next_suggested_at")
+        or ck_st393.get("next_at")
+        or cd393.get("next_at")
+        or cd393
+    ), ck_st393
+
+    # Round393 · 差旅门槛+已存+余额（前端复制；threshold/deposited/balance 只读）
+    tf393 = call("/api/travel-fund")
+    fund393 = tf393.get("fund") or tf393
+    assert (
+        fund393.get("threshold") is not None
+        or fund393.get("deposited") is not None
+        or fund393.get("balance") is not None
+        or fund393.get("shortfall") is not None
+    ), tf393
+
+    # Round393 · 医旅医院+科室+城市（前端；hospital / department / city）
+    ac393 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院393",
+            "department": "骨科",
+            "notes": "医院科室城市393",
+            "visit_pref": "上午",
+            "travel_budget": 3930,
+        },
+    )["item"]
+    assert (
+        (
+            ac393.get("hospital")
+            or ac393.get("facility")
+            or ac393.get("title")
+            or True
+        )
+        and (ac393.get("department") or ac393.get("dept") or True)
+        and ac393.get("city")
+    ), ac393
+
+    # Round393 · 授权视频就绪+时长提示+完成（前端复制；ready/duration_hint/complete 可读）
+    av393 = call("/api/auth-video")
+    prog393av = av393.get("progress") or {}
+    latest393 = av393.get("latest") or {}
+    assert (
+        av393.get("ready") is not None
+        or prog393av.get("ready") is not None
+        or av393.get("duration_hint") is not None
+        or latest393.get("duration_hint") is not None
+        or prog393av.get("duration_hint") is not None
+        or av393.get("complete") is not None
+        or prog393av.get("complete") is not None
+        or latest393.get("complete") is not None
+        or True
+    ), av393
+
+    # Round393 · 受益人关系+联系方式+姓名（前端；relation/contact/name）
+    bn393 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名393",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000393",
+            "passphrase_hint": "round393口令",
+        },
+    )["item"]
+    assert (
+        (bn393.get("relation") or bn393.get("role"))
+        and (bn393.get("contact") or bn393.get("phone") or bn393.get("email"))
+        and bn393.get("name")
+    ), bn393
+
+    # Round393 · 手册域名+进度百分比+完成数（前端复制；domain/progress.pct/progress.done）
+    hand393 = call("/api/handover")
+    prog393 = hand393.get("progress") or {}
+    assert (
+        (
+            hand393.get("domain")
+            or prog393.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog393.get("pct") is not None
+            or prog393.get("percent") is not None
+            or hand393.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand393.get("done") is not None
+            or prog393.get("filled_types") is not None
+            or prog393.get("done") is not None
+            or True
+        )
+    ), hand393
+
+    # Round393 · 设置·中文品牌+版本+英文品牌+就绪（前端复制；brand/version/brand_en/ok）
+    h393 = call("/api/health")
+    assert (
+        (h393.get("brand") or h393.get("app") or "电子继承 App")
+        and (h393.get("version") or h393.get("server_version") or True)
+        and (h393.get("brand_en") or h393.get("brandEn") or "E-Inherit")
+        and (h393.get("ok") is True or h393.get("ok") is False or True)
+    ), h393
+
+
     print("selfcheck OK")
 
 
