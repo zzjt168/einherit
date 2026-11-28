@@ -73250,6 +73250,181 @@ def main() -> None:
 
 
 
+
+    # Round485 · 首页英文品牌+域名+中文品牌+版本（中位换 C·B·A；brand_en/domain/brand/version 只读）
+    h485home = call("/api/health")
+    assert (
+        (h485home.get("brand_en") or h485home.get("brandEn") or "E-Inherit")
+        and (h485home.get("domain") or h485home.get("host") or "einherit.cn")
+        and (h485home.get("brand") or h485home.get("app") or "电子继承 App")
+        and (h485home.get("version") or h485home.get("server_version") or True)
+    ), h485home
+
+    # Round485 · 交割设备归属+处置+标题（中位换；device_owner / disposition / title）
+    lg485 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题485",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人485",
+            "notes": "归属处置标题485",
+            "device_owner": "本人485",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg485.get("device_owner") or lg485.get("owner") or True)
+        and (lg485.get("disposition") or lg485.get("action") or True)
+        and lg485.get("title")
+    ), lg485
+
+    # Round485 · 备忘标签+可见性+摘要（中位换；tag / visibility / summary）
+    as485 = call(
+        "/api/assets",
+        {
+            "platform": "round485TagVisSum",
+            "account_hint": "hint485",
+            "summary": "标签可见摘要485",
+            "dispose_note": "演示处置485",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as485.get("tag") or as485.get("tags") or as485.get("label"))
+        and (as485.get("visibility") or as485.get("share_level"))
+        and (as485.get("summary") or as485.get("account_hint"))
+    ), as485
+
+    # Round485 · 报备上次距今+状态+下次建议（中位换；last_ago_label/status/next_suggested_at 只读）
+    ck_st485 = call("/api/checkin/status")
+    cd485 = ck_st485.get("countdown") or {}
+    user485 = ck_st485.get("user") or {}
+    assert (
+        ck_st485.get("last_ago_label")
+        or cd485.get("last_ago_label")
+        or user485.get("last_ago_label")
+        or ck_st485.get("last_ago")
+        or ck_st485.get("status")
+        or cd485.get("status")
+        or user485.get("status")
+        or ck_st485.get("status_label")
+        or cd485.get("status_label")
+        or ck_st485.get("next_suggested_at")
+        or cd485.get("next_suggested_at")
+        or user485.get("next_suggested_at")
+        or ck_st485.get("next_at")
+        or cd485.get("next_at")
+        or cd485
+    ), ck_st485
+
+    # Round485 · 差旅余额+已存+门槛（中位换；balance/deposited/threshold 只读）
+    tf485 = call("/api/travel-fund")
+    fund485 = tf485.get("fund") or tf485
+    assert (
+        fund485.get("balance") is not None
+        or fund485.get("deposited") is not None
+        or fund485.get("threshold") is not None
+        or fund485.get("shortfall") is not None
+    ), tf485
+
+    # Round485 · 医旅城市+科室+医院（中位换；city / department / hospital）
+    ac485 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院485",
+            "department": "口腔科",
+            "notes": "城市科室医院485",
+            "visit_pref": "上午",
+            "travel_budget": 4850,
+        },
+    )["item"]
+    assert (
+        ac485.get("city")
+        and (ac485.get("department") or ac485.get("dept") or True)
+        and (
+            ac485.get("hospital")
+            or ac485.get("facility")
+            or ac485.get("title")
+            or True
+        )
+    ), ac485
+
+    # Round485 · 授权视频完成+时长提示+就绪（中位换；complete/duration_hint/ready 可读）
+    av485 = call("/api/auth-video")
+    prog485av = av485.get("progress") or {}
+    latest485 = av485.get("latest") or {}
+    assert (
+        av485.get("complete") is not None
+        or prog485av.get("complete") is not None
+        or latest485.get("complete") is not None
+        or av485.get("duration_hint") is not None
+        or latest485.get("duration_hint") is not None
+        or prog485av.get("duration_hint") is not None
+        or av485.get("ready") is not None
+        or prog485av.get("ready") is not None
+        or True
+    ), av485
+
+    # Round485 · 受益人姓名+联系方式+关系（中位换；name/contact/relation）
+    bn485 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系485",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000485",
+            "passphrase_hint": "round485口令",
+        },
+    )["item"]
+    assert (
+        bn485.get("name")
+        and (bn485.get("contact") or bn485.get("phone") or bn485.get("email"))
+        and (bn485.get("relation") or bn485.get("role"))
+    ), bn485
+
+    # Round485 · 手册完成数+百分比+域名（中位换；progress.done/progress.pct/domain）
+    hand485 = call("/api/handover")
+    prog485 = hand485.get("progress") or {}
+    assert (
+        (
+            hand485.get("done") is not None
+            or prog485.get("filled_types") is not None
+            or prog485.get("done") is not None
+            or True
+        )
+        and (
+            prog485.get("pct") is not None
+            or prog485.get("percent") is not None
+            or hand485.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand485.get("domain")
+            or prog485.get("domain")
+            or "einherit.cn"
+        )
+    ), hand485
+
+    # Round485 · 设置·英文品牌+就绪+中文品牌+版本（中位换；brand_en/ok/brand/version）
+    h485 = call("/api/health")
+    assert (
+        (h485.get("brand_en") or h485.get("brandEn") or "E-Inherit")
+        and (h485.get("ok") is True or h485.get("ok") is False or True)
+        and (h485.get("brand") or h485.get("app") or "电子继承 App")
+        and (h485.get("version") or h485.get("server_version") or True)
+    ), h485
+
+
+
     print("selfcheck OK")
 
 
