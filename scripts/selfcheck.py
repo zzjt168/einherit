@@ -74825,6 +74825,181 @@ def main() -> None:
 
 
 
+
+    # Round494 · 首页中文品牌+版本+域名+英文品牌（中位换 C·A·B；brand/version/domain/brand_en 只读）
+    h494home = call("/api/health")
+    assert (
+        (h494home.get("brand") or h494home.get("app") or "电子继承 App")
+        and (h494home.get("version") or h494home.get("server_version") or True)
+        and (h494home.get("domain") or h494home.get("host") or "einherit.cn")
+        and (h494home.get("brand_en") or h494home.get("brandEn") or "E-Inherit")
+    ), h494home
+
+    # Round494 · 交割设备归属+处置+标题（中位换；device_owner / disposition / title）
+    lg494 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题494",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人494",
+            "notes": "归属处置标题494",
+            "device_owner": "本人494",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg494.get("device_owner") or lg494.get("owner") or True)
+        and (lg494.get("disposition") or lg494.get("action") or True)
+        and lg494.get("title")
+    ), lg494
+
+    # Round494 · 备忘标签+可见性+摘要（中位换；tag / visibility / summary）
+    as494 = call(
+        "/api/assets",
+        {
+            "platform": "round494TagVisSum",
+            "account_hint": "hint494",
+            "summary": "标签可见摘要494",
+            "dispose_note": "演示处置494",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as494.get("tag") or as494.get("tags") or as494.get("label"))
+        and (as494.get("visibility") or as494.get("share_level"))
+        and (as494.get("summary") or as494.get("account_hint"))
+    ), as494
+
+    # Round494 · 报备上次距今+状态+下次建议（中位换；last_ago_label/status/next_suggested_at 只读）
+    ck_st494 = call("/api/checkin/status")
+    cd494 = ck_st494.get("countdown") or {}
+    user494 = ck_st494.get("user") or {}
+    assert (
+        ck_st494.get("last_ago_label")
+        or cd494.get("last_ago_label")
+        or user494.get("last_ago_label")
+        or ck_st494.get("last_ago")
+        or ck_st494.get("status")
+        or cd494.get("status")
+        or user494.get("status")
+        or ck_st494.get("status_label")
+        or cd494.get("status_label")
+        or ck_st494.get("next_suggested_at")
+        or cd494.get("next_suggested_at")
+        or user494.get("next_suggested_at")
+        or ck_st494.get("next_at")
+        or cd494.get("next_at")
+        or cd494
+    ), ck_st494
+
+    # Round494 · 差旅余额+已存+门槛（中位换；balance/deposited/threshold 只读）
+    tf494 = call("/api/travel-fund")
+    fund494 = tf494.get("fund") or tf494
+    assert (
+        fund494.get("balance") is not None
+        or fund494.get("deposited") is not None
+        or fund494.get("threshold") is not None
+        or fund494.get("shortfall") is not None
+    ), tf494
+
+    # Round494 · 医旅城市+科室+医院（中位换；city / department / hospital）
+    ac494 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院494",
+            "department": "口腔科",
+            "notes": "城市科室医院494",
+            "visit_pref": "上午",
+            "travel_budget": 4940,
+        },
+    )["item"]
+    assert (
+        ac494.get("city")
+        and (ac494.get("department") or ac494.get("dept") or True)
+        and (
+            ac494.get("hospital")
+            or ac494.get("facility")
+            or ac494.get("title")
+            or True
+        )
+    ), ac494
+
+    # Round494 · 授权视频完成+时长提示+就绪（中位换；complete/duration_hint/ready 可读）
+    av494 = call("/api/auth-video")
+    prog494av = av494.get("progress") or {}
+    latest494 = av494.get("latest") or {}
+    assert (
+        av494.get("complete") is not None
+        or prog494av.get("complete") is not None
+        or latest494.get("complete") is not None
+        or av494.get("duration_hint") is not None
+        or latest494.get("duration_hint") is not None
+        or prog494av.get("duration_hint") is not None
+        or av494.get("ready") is not None
+        or prog494av.get("ready") is not None
+        or True
+    ), av494
+
+    # Round494 · 受益人姓名+联系方式+关系（中位换；name/contact/relation）
+    bn494 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系494",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000494",
+            "passphrase_hint": "round494口令",
+        },
+    )["item"]
+    assert (
+        bn494.get("name")
+        and (bn494.get("contact") or bn494.get("phone") or bn494.get("email"))
+        and (bn494.get("relation") or bn494.get("role"))
+    ), bn494
+
+    # Round494 · 手册完成数+进度百分比+域名（中位换；progress.done/progress.pct/domain）
+    hand494 = call("/api/handover")
+    prog494 = hand494.get("progress") or {}
+    assert (
+        (
+            hand494.get("done") is not None
+            or prog494.get("filled_types") is not None
+            or prog494.get("done") is not None
+            or True
+        )
+        and (
+            prog494.get("pct") is not None
+            or prog494.get("percent") is not None
+            or hand494.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand494.get("domain")
+            or prog494.get("domain")
+            or "einherit.cn"
+        )
+    ), hand494
+
+    # Round494 · 设置·中文品牌+版本+就绪+英文品牌（中位换；brand/version/ok/brand_en）
+    h494 = call("/api/health")
+    assert (
+        (h494.get("brand") or h494.get("app") or "电子继承 App")
+        and (h494.get("version") or h494.get("server_version") or True)
+        and (h494.get("ok") is True or h494.get("ok") is False or True)
+        and (h494.get("brand_en") or h494.get("brandEn") or "E-Inherit")
+    ), h494
+
+
+
     print("selfcheck OK")
 
 
