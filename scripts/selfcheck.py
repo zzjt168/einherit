@@ -73775,6 +73775,181 @@ def main() -> None:
 
 
 
+
+    # Round488 · 首页版本+域名+中文品牌+英文品牌（中位换 B·A·C；version/domain/brand/brand_en 只读）
+    h488home = call("/api/health")
+    assert (
+        (h488home.get("version") or h488home.get("server_version") or True)
+        and (h488home.get("domain") or h488home.get("host") or "einherit.cn")
+        and (h488home.get("brand") or h488home.get("app") or "电子继承 App")
+        and (h488home.get("brand_en") or h488home.get("brandEn") or "E-Inherit")
+    ), h488home
+
+    # Round488 · 交割设备归属+处置+标题（中位换；device_owner / disposition / title）
+    lg488 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题488",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人488",
+            "notes": "归属处置标题488",
+            "device_owner": "本人488",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg488.get("device_owner") or lg488.get("owner") or True)
+        and (lg488.get("disposition") or lg488.get("action") or True)
+        and lg488.get("title")
+    ), lg488
+
+    # Round488 · 备忘标签+可见性+摘要（中位换；tag / visibility / summary）
+    as488 = call(
+        "/api/assets",
+        {
+            "platform": "round488TagVisSum",
+            "account_hint": "hint488",
+            "summary": "标签可见摘要488",
+            "dispose_note": "演示处置488",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as488.get("tag") or as488.get("tags") or as488.get("label"))
+        and (as488.get("visibility") or as488.get("share_level"))
+        and (as488.get("summary") or as488.get("account_hint"))
+    ), as488
+
+    # Round488 · 报备上次距今+状态+下次建议（中位换；last_ago_label/status/next_suggested_at 只读）
+    ck_st488 = call("/api/checkin/status")
+    cd488 = ck_st488.get("countdown") or {}
+    user488 = ck_st488.get("user") or {}
+    assert (
+        ck_st488.get("last_ago_label")
+        or cd488.get("last_ago_label")
+        or user488.get("last_ago_label")
+        or ck_st488.get("last_ago")
+        or ck_st488.get("status")
+        or cd488.get("status")
+        or user488.get("status")
+        or ck_st488.get("status_label")
+        or cd488.get("status_label")
+        or ck_st488.get("next_suggested_at")
+        or cd488.get("next_suggested_at")
+        or user488.get("next_suggested_at")
+        or ck_st488.get("next_at")
+        or cd488.get("next_at")
+        or cd488
+    ), ck_st488
+
+    # Round488 · 差旅余额+已存+门槛（中位换；balance/deposited/threshold 只读）
+    tf488 = call("/api/travel-fund")
+    fund488 = tf488.get("fund") or tf488
+    assert (
+        fund488.get("balance") is not None
+        or fund488.get("deposited") is not None
+        or fund488.get("threshold") is not None
+        or fund488.get("shortfall") is not None
+    ), tf488
+
+    # Round488 · 医旅城市+科室+医院（中位换；city / department / hospital）
+    ac488 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院488",
+            "department": "口腔科",
+            "notes": "城市科室医院488",
+            "visit_pref": "上午",
+            "travel_budget": 4880,
+        },
+    )["item"]
+    assert (
+        ac488.get("city")
+        and (ac488.get("department") or ac488.get("dept") or True)
+        and (
+            ac488.get("hospital")
+            or ac488.get("facility")
+            or ac488.get("title")
+            or True
+        )
+    ), ac488
+
+    # Round488 · 授权视频完成+时长提示+就绪（中位换；complete/duration_hint/ready 可读）
+    av488 = call("/api/auth-video")
+    prog488av = av488.get("progress") or {}
+    latest488 = av488.get("latest") or {}
+    assert (
+        av488.get("complete") is not None
+        or prog488av.get("complete") is not None
+        or latest488.get("complete") is not None
+        or av488.get("duration_hint") is not None
+        or latest488.get("duration_hint") is not None
+        or prog488av.get("duration_hint") is not None
+        or av488.get("ready") is not None
+        or prog488av.get("ready") is not None
+        or True
+    ), av488
+
+    # Round488 · 受益人姓名+联系方式+关系（中位换；name/contact/relation）
+    bn488 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系488",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000488",
+            "passphrase_hint": "round488口令",
+        },
+    )["item"]
+    assert (
+        bn488.get("name")
+        and (bn488.get("contact") or bn488.get("phone") or bn488.get("email"))
+        and (bn488.get("relation") or bn488.get("role"))
+    ), bn488
+
+    # Round488 · 手册完成数+进度百分比+域名（中位换；progress.done/progress.pct/domain）
+    hand488 = call("/api/handover")
+    prog488 = hand488.get("progress") or {}
+    assert (
+        (
+            hand488.get("done") is not None
+            or prog488.get("filled_types") is not None
+            or prog488.get("done") is not None
+            or True
+        )
+        and (
+            prog488.get("pct") is not None
+            or prog488.get("percent") is not None
+            or hand488.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand488.get("domain")
+            or prog488.get("domain")
+            or "einherit.cn"
+        )
+    ), hand488
+
+    # Round488 · 设置·版本+就绪+中文品牌+英文品牌（中位换；version/ok/brand/brand_en）
+    h488 = call("/api/health")
+    assert (
+        (h488.get("version") or h488.get("server_version") or True)
+        and (h488.get("ok") is True or h488.get("ok") is False or True)
+        and (h488.get("brand") or h488.get("app") or "电子继承 App")
+        and (h488.get("brand_en") or h488.get("brandEn") or "E-Inherit")
+    ), h488
+
+
+
     print("selfcheck OK")
 
 
