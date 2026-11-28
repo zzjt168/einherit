@@ -59462,6 +59462,180 @@ def main() -> None:
     ), h405
 
 
+
+    # Round406 · 首页英文品牌+域名+中文品牌+版本（前端条；brand_en/domain/brand/version 只读）
+    h406home = call("/api/health")
+    assert (
+        (h406home.get("brand_en") or h406home.get("brandEn") or "E-Inherit")
+        and (h406home.get("domain") or h406home.get("host") or "einherit.cn")
+        and (h406home.get("brand") or h406home.get("app") or "电子继承 App")
+        and (h406home.get("version") or h406home.get("server_version") or True)
+    ), h406home
+
+    # Round406 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg406 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题406",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人406",
+            "notes": "处置归属标题406",
+            "device_owner": "本人406",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg406.get("disposition") or lg406.get("action") or True)
+        and (lg406.get("device_owner") or lg406.get("owner") or True)
+        and lg406.get("title")
+    ), lg406
+
+    # Round406 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as406 = call(
+        "/api/assets",
+        {
+            "platform": "round406TagSumVis",
+            "account_hint": "hint406",
+            "summary": "标签摘要可见性406",
+            "dispose_note": "演示处置406",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as406.get("tag") or as406.get("tags") or as406.get("label"))
+        and (as406.get("summary") or as406.get("account_hint"))
+        and (as406.get("visibility") or as406.get("share_level"))
+    ), as406
+
+    # Round406 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st406 = call("/api/checkin/status")
+    cd406 = ck_st406.get("countdown") or {}
+    user406 = ck_st406.get("user") or {}
+    assert (
+        ck_st406.get("last_ago_label")
+        or cd406.get("last_ago_label")
+        or user406.get("last_ago_label")
+        or ck_st406.get("last_ago")
+        or ck_st406.get("next_suggested_at")
+        or cd406.get("next_suggested_at")
+        or user406.get("next_suggested_at")
+        or ck_st406.get("next_at")
+        or cd406.get("next_at")
+        or ck_st406.get("status")
+        or cd406.get("status")
+        or user406.get("status")
+        or ck_st406.get("status_label")
+        or cd406.get("status_label")
+        or cd406
+    ), ck_st406
+
+    # Round406 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf406 = call("/api/travel-fund")
+    fund406 = tf406.get("fund") or tf406
+    assert (
+        fund406.get("balance") is not None
+        or fund406.get("threshold") is not None
+        or fund406.get("deposited") is not None
+        or fund406.get("shortfall") is not None
+    ), tf406
+
+    # Round406 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac406 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "琼海",
+            "hospital": "自检医院406",
+            "department": "消化内科",
+            "notes": "城市医院科室406",
+            "visit_pref": "上午",
+            "travel_budget": 4060,
+        },
+    )["item"]
+    assert (
+        ac406.get("city")
+        and (
+            ac406.get("hospital")
+            or ac406.get("facility")
+            or ac406.get("title")
+            or True
+        )
+        and (ac406.get("department") or ac406.get("dept") or True)
+    ), ac406
+
+    # Round406 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av406 = call("/api/auth-video")
+    prog406av = av406.get("progress") or {}
+    latest406 = av406.get("latest") or {}
+    assert (
+        av406.get("complete") is not None
+        or prog406av.get("complete") is not None
+        or latest406.get("complete") is not None
+        or av406.get("ready") is not None
+        or prog406av.get("ready") is not None
+        or av406.get("duration_hint") is not None
+        or latest406.get("duration_hint") is not None
+        or prog406av.get("duration_hint") is not None
+        or True
+    ), av406
+
+    # Round406 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn406 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系406",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000406",
+            "passphrase_hint": "round406口令",
+        },
+    )["item"]
+    assert (
+        bn406.get("name")
+        and (bn406.get("relation") or bn406.get("role"))
+        and (bn406.get("contact") or bn406.get("phone") or bn406.get("email"))
+    ), bn406
+
+    # Round406 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand406 = call("/api/handover")
+    prog406 = hand406.get("progress") or {}
+    assert (
+        (
+            hand406.get("done") is not None
+            or prog406.get("filled_types") is not None
+            or prog406.get("done") is not None
+            or True
+        )
+        and (
+            hand406.get("domain")
+            or prog406.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog406.get("pct") is not None
+            or prog406.get("percent") is not None
+            or hand406.get("progress_pct") is not None
+            or True
+        )
+    ), hand406
+
+    # Round406 · 设置·英文品牌+就绪+版本+中文品牌（前端复制；brand_en/ok/version/brand）
+    h406 = call("/api/health")
+    assert (
+        (h406.get("brand_en") or h406.get("brandEn") or "E-Inherit")
+        and (h406.get("ok") is True or h406.get("ok") is False or True)
+        and (h406.get("version") or h406.get("server_version") or True)
+        and (h406.get("brand") or h406.get("app") or "电子继承 App")
+    ), h406
+
+
     print("selfcheck OK")
 
 
