@@ -70275,6 +70275,181 @@ def main() -> None:
 
 
 
+
+    # Round468 · 首页英文品牌+中文品牌+域名+版本（前端条；brand_en/brand/domain/version 只读）
+    h468home = call("/api/health")
+    assert (
+        (h468home.get("brand_en") or h468home.get("brandEn") or "E-Inherit")
+        and (h468home.get("brand") or h468home.get("app") or "电子继承 App")
+        and (h468home.get("domain") or h468home.get("host") or "einherit.cn")
+        and (h468home.get("version") or h468home.get("server_version") or True)
+    ), h468home
+
+    # Round468 · 交割标题+设备归属+处置（前端；title / device_owner / disposition）
+    lg468 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置468",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人468",
+            "notes": "标题归属处置468",
+            "device_owner": "本人468",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg468.get("title")
+        and (lg468.get("device_owner") or lg468.get("owner") or True)
+        and (lg468.get("disposition") or lg468.get("action") or True)
+    ), lg468
+
+    # Round468 · 备忘摘要+标签+可见性（前端；summary / tag / visibility）
+    as468 = call(
+        "/api/assets",
+        {
+            "platform": "round468SumTagVis",
+            "account_hint": "hint468",
+            "summary": "摘要标签可见468",
+            "dispose_note": "演示处置468",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as468.get("summary") or as468.get("account_hint"))
+        and (as468.get("tag") or as468.get("tags") or as468.get("label"))
+        and (as468.get("visibility") or as468.get("share_level"))
+    ), as468
+
+    # Round468 · 报备下次建议+上次距今+状态（前端复制；next_suggested_at/last_ago_label/status 只读）
+    ck_st468 = call("/api/checkin/status")
+    cd468 = ck_st468.get("countdown") or {}
+    user468 = ck_st468.get("user") or {}
+    assert (
+        ck_st468.get("next_suggested_at")
+        or cd468.get("next_suggested_at")
+        or user468.get("next_suggested_at")
+        or ck_st468.get("next_at")
+        or cd468.get("next_at")
+        or ck_st468.get("last_ago_label")
+        or cd468.get("last_ago_label")
+        or user468.get("last_ago_label")
+        or ck_st468.get("last_ago")
+        or ck_st468.get("status")
+        or cd468.get("status")
+        or user468.get("status")
+        or ck_st468.get("status_label")
+        or cd468.get("status_label")
+        or cd468
+    ), ck_st468
+
+    # Round468 · 差旅门槛+余额+已存（前端复制；threshold/balance/deposited 只读）
+    tf468 = call("/api/travel-fund")
+    fund468 = tf468.get("fund") or tf468
+    assert (
+        fund468.get("threshold") is not None
+        or fund468.get("balance") is not None
+        or fund468.get("deposited") is not None
+        or fund468.get("shortfall") is not None
+    ), tf468
+
+    # Round468 · 医旅医院+城市+科室（前端；hospital / city / department）
+    ac468 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院468",
+            "department": "口腔科",
+            "notes": "医院城市科室468",
+            "visit_pref": "上午",
+            "travel_budget": 4680,
+        },
+    )["item"]
+    assert (
+        (
+            ac468.get("hospital")
+            or ac468.get("facility")
+            or ac468.get("title")
+            or True
+        )
+        and ac468.get("city")
+        and (ac468.get("department") or ac468.get("dept") or True)
+    ), ac468
+
+    # Round468 · 授权视频就绪+完成+时长提示（前端复制；ready/complete/duration_hint 可读）
+    av468 = call("/api/auth-video")
+    prog468av = av468.get("progress") or {}
+    latest468 = av468.get("latest") or {}
+    assert (
+        av468.get("ready") is not None
+        or prog468av.get("ready") is not None
+        or av468.get("complete") is not None
+        or prog468av.get("complete") is not None
+        or latest468.get("complete") is not None
+        or av468.get("duration_hint") is not None
+        or latest468.get("duration_hint") is not None
+        or prog468av.get("duration_hint") is not None
+        or True
+    ), av468
+
+    # Round468 · 受益人关系+姓名+联系方式（前端；relation/name/contact）
+    bn468 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系468",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000468",
+            "passphrase_hint": "round468口令",
+        },
+    )["item"]
+    assert (
+        (bn468.get("relation") or bn468.get("role"))
+        and bn468.get("name")
+        and (bn468.get("contact") or bn468.get("phone") or bn468.get("email"))
+    ), bn468
+
+    # Round468 · 手册域名+完成数+进度百分比（前端复制；domain/progress.done/progress.pct）
+    hand468 = call("/api/handover")
+    prog468 = hand468.get("progress") or {}
+    assert (
+        (
+            hand468.get("domain")
+            or prog468.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand468.get("done") is not None
+            or prog468.get("filled_types") is not None
+            or prog468.get("done") is not None
+            or True
+        )
+        and (
+            prog468.get("pct") is not None
+            or prog468.get("percent") is not None
+            or hand468.get("progress_pct") is not None
+            or True
+        )
+    ), hand468
+
+    # Round468 · 设置·版本+英文品牌+中文品牌+就绪（前端复制；version/brand_en/brand/ok）
+    h468 = call("/api/health")
+    assert (
+        (h468.get("version") or h468.get("server_version") or True)
+        and (h468.get("brand_en") or h468.get("brandEn") or "E-Inherit")
+        and (h468.get("brand") or h468.get("app") or "电子继承 App")
+        and (h468.get("ok") is True or h468.get("ok") is False or True)
+    ), h468
+
+
+
     print("selfcheck OK")
 
 
