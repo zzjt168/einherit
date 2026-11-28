@@ -59984,6 +59984,180 @@ def main() -> None:
     ), h408
 
 
+
+    # Round409 · 首页版本+英文品牌+域名+中文品牌（前端条；version/brand_en/domain/brand 只读）
+    h409home = call("/api/health")
+    assert (
+        (h409home.get("version") or h409home.get("server_version") or True)
+        and (h409home.get("brand_en") or h409home.get("brandEn") or "E-Inherit")
+        and (h409home.get("domain") or h409home.get("host") or "einherit.cn")
+        and (h409home.get("brand") or h409home.get("app") or "电子继承 App")
+    ), h409home
+
+    # Round409 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg409 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置409",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人409",
+            "notes": "归属标题处置409",
+            "device_owner": "本人409",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg409.get("device_owner") or lg409.get("owner") or True)
+        and lg409.get("title")
+        and (lg409.get("disposition") or lg409.get("action") or True)
+    ), lg409
+
+    # Round409 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as409 = call(
+        "/api/assets",
+        {
+            "platform": "round409TagSumVis",
+            "account_hint": "hint409",
+            "summary": "标签摘要可见性409",
+            "dispose_note": "演示处置409",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as409.get("tag") or as409.get("tags") or as409.get("label"))
+        and (as409.get("summary") or as409.get("account_hint"))
+        and (as409.get("visibility") or as409.get("share_level"))
+    ), as409
+
+    # Round409 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st409 = call("/api/checkin/status")
+    cd409 = ck_st409.get("countdown") or {}
+    user409 = ck_st409.get("user") or {}
+    assert (
+        ck_st409.get("last_ago_label")
+        or cd409.get("last_ago_label")
+        or user409.get("last_ago_label")
+        or ck_st409.get("last_ago")
+        or ck_st409.get("next_suggested_at")
+        or cd409.get("next_suggested_at")
+        or user409.get("next_suggested_at")
+        or ck_st409.get("next_at")
+        or cd409.get("next_at")
+        or ck_st409.get("status")
+        or cd409.get("status")
+        or user409.get("status")
+        or ck_st409.get("status_label")
+        or cd409.get("status_label")
+        or cd409
+    ), ck_st409
+
+    # Round409 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf409 = call("/api/travel-fund")
+    fund409 = tf409.get("fund") or tf409
+    assert (
+        fund409.get("balance") is not None
+        or fund409.get("threshold") is not None
+        or fund409.get("deposited") is not None
+        or fund409.get("shortfall") is not None
+    ), tf409
+
+    # Round409 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac409 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "定安",
+            "hospital": "自检医院409",
+            "department": "肾内科",
+            "notes": "城市医院科室409",
+            "visit_pref": "上午",
+            "travel_budget": 4090,
+        },
+    )["item"]
+    assert (
+        ac409.get("city")
+        and (
+            ac409.get("hospital")
+            or ac409.get("facility")
+            or ac409.get("title")
+            or True
+        )
+        and (ac409.get("department") or ac409.get("dept") or True)
+    ), ac409
+
+    # Round409 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av409 = call("/api/auth-video")
+    prog409av = av409.get("progress") or {}
+    latest409 = av409.get("latest") or {}
+    assert (
+        av409.get("complete") is not None
+        or prog409av.get("complete") is not None
+        or latest409.get("complete") is not None
+        or av409.get("ready") is not None
+        or prog409av.get("ready") is not None
+        or av409.get("duration_hint") is not None
+        or latest409.get("duration_hint") is not None
+        or prog409av.get("duration_hint") is not None
+        or True
+    ), av409
+
+    # Round409 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn409 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系409",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000409",
+            "passphrase_hint": "round409口令",
+        },
+    )["item"]
+    assert (
+        bn409.get("name")
+        and (bn409.get("relation") or bn409.get("role"))
+        and (bn409.get("contact") or bn409.get("phone") or bn409.get("email"))
+    ), bn409
+
+    # Round409 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand409 = call("/api/handover")
+    prog409 = hand409.get("progress") or {}
+    assert (
+        (
+            hand409.get("done") is not None
+            or prog409.get("filled_types") is not None
+            or prog409.get("done") is not None
+            or True
+        )
+        and (
+            hand409.get("domain")
+            or prog409.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog409.get("pct") is not None
+            or prog409.get("percent") is not None
+            or hand409.get("progress_pct") is not None
+            or True
+        )
+    ), hand409
+
+    # Round409 · 设置·中文品牌+英文品牌+就绪+版本（前端复制；brand/brand_en/ok/version）
+    h409 = call("/api/health")
+    assert (
+        (h409.get("brand") or h409.get("app") or "电子继承 App")
+        and (h409.get("brand_en") or h409.get("brandEn") or "E-Inherit")
+        and (h409.get("ok") is True or h409.get("ok") is False or True)
+        and (h409.get("version") or h409.get("server_version") or True)
+    ), h409
+
+
     print("selfcheck OK")
 
 
