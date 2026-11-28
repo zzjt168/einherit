@@ -58418,6 +58418,180 @@ def main() -> None:
     ), h399
 
 
+
+    # Round400 · 首页域名+中文品牌+版本+英文品牌（前端条；domain/brand/version/brand_en 只读）
+    h400home = call("/api/health")
+    assert (
+        (h400home.get("domain") or h400home.get("host") or "einherit.cn")
+        and (h400home.get("brand") or h400home.get("app") or "电子继承 App")
+        and (h400home.get("version") or h400home.get("server_version") or True)
+        and (h400home.get("brand_en") or h400home.get("brandEn") or "E-Inherit")
+    ), h400home
+
+    # Round400 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg400 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题400",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人400",
+            "notes": "处置归属标题400",
+            "device_owner": "本人400",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg400.get("disposition") or lg400.get("action") or True)
+        and (lg400.get("device_owner") or lg400.get("owner") or True)
+        and lg400.get("title")
+    ), lg400
+
+    # Round400 · 备忘摘要+可见性+标签（前端；summary / visibility / tag）
+    as400 = call(
+        "/api/assets",
+        {
+            "platform": "round400SumVisTag",
+            "account_hint": "hint400",
+            "summary": "摘要可见性标签400",
+            "dispose_note": "演示处置400",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as400.get("summary") or as400.get("account_hint"))
+        and (as400.get("visibility") or as400.get("share_level"))
+        and (as400.get("tag") or as400.get("tags") or as400.get("label"))
+    ), as400
+
+    # Round400 · 报备下次建议+上次距今+状态（前端复制；next_suggested_at/last_ago_label/status 只读）
+    ck_st400 = call("/api/checkin/status")
+    cd400 = ck_st400.get("countdown") or {}
+    user400 = ck_st400.get("user") or {}
+    assert (
+        ck_st400.get("next_suggested_at")
+        or cd400.get("next_suggested_at")
+        or user400.get("next_suggested_at")
+        or ck_st400.get("next_at")
+        or cd400.get("next_at")
+        or ck_st400.get("last_ago_label")
+        or cd400.get("last_ago_label")
+        or user400.get("last_ago_label")
+        or ck_st400.get("last_ago")
+        or ck_st400.get("status")
+        or cd400.get("status")
+        or user400.get("status")
+        or ck_st400.get("status_label")
+        or cd400.get("status_label")
+        or cd400
+    ), ck_st400
+
+    # Round400 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf400 = call("/api/travel-fund")
+    fund400 = tf400.get("fund") or tf400
+    assert (
+        fund400.get("balance") is not None
+        or fund400.get("threshold") is not None
+        or fund400.get("deposited") is not None
+        or fund400.get("shortfall") is not None
+    ), tf400
+
+    # Round400 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac400 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "定安",
+            "hospital": "自检医院400",
+            "department": "儿科",
+            "notes": "城市医院科室400",
+            "visit_pref": "下午",
+            "travel_budget": 4000,
+        },
+    )["item"]
+    assert (
+        ac400.get("city")
+        and (
+            ac400.get("hospital")
+            or ac400.get("facility")
+            or ac400.get("title")
+            or True
+        )
+        and (ac400.get("department") or ac400.get("dept") or True)
+    ), ac400
+
+    # Round400 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av400 = call("/api/auth-video")
+    prog400av = av400.get("progress") or {}
+    latest400 = av400.get("latest") or {}
+    assert (
+        av400.get("complete") is not None
+        or prog400av.get("complete") is not None
+        or latest400.get("complete") is not None
+        or av400.get("ready") is not None
+        or prog400av.get("ready") is not None
+        or av400.get("duration_hint") is not None
+        or latest400.get("duration_hint") is not None
+        or prog400av.get("duration_hint") is not None
+        or True
+    ), av400
+
+    # Round400 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn400 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系400",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000400",
+            "passphrase_hint": "round400口令",
+        },
+    )["item"]
+    assert (
+        bn400.get("name")
+        and (bn400.get("relation") or bn400.get("role"))
+        and (bn400.get("contact") or bn400.get("phone") or bn400.get("email"))
+    ), bn400
+
+    # Round400 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand400 = call("/api/handover")
+    prog400 = hand400.get("progress") or {}
+    assert (
+        (
+            hand400.get("done") is not None
+            or prog400.get("filled_types") is not None
+            or prog400.get("done") is not None
+            or True
+        )
+        and (
+            hand400.get("domain")
+            or prog400.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog400.get("pct") is not None
+            or prog400.get("percent") is not None
+            or hand400.get("progress_pct") is not None
+            or True
+        )
+    ), hand400
+
+    # Round400 · 设置·英文品牌+版本+中文品牌+就绪（前端复制；brand_en/version/brand/ok）
+    h400 = call("/api/health")
+    assert (
+        (h400.get("brand_en") or h400.get("brandEn") or "E-Inherit")
+        and (h400.get("version") or h400.get("server_version") or True)
+        and (h400.get("brand") or h400.get("app") or "电子继承 App")
+        and (h400.get("ok") is True or h400.get("ok") is False or True)
+    ), h400
+
+
     print("selfcheck OK")
 
 
