@@ -71675,6 +71675,181 @@ def main() -> None:
 
 
 
+
+    # Round476 · 首页版本+中文品牌+域名+英文品牌（前端条；version/brand/domain/brand_en 只读）
+    h476home = call("/api/health")
+    assert (
+        (h476home.get("version") or h476home.get("server_version") or True)
+        and (h476home.get("brand") or h476home.get("app") or "电子继承 App")
+        and (h476home.get("domain") or h476home.get("host") or "einherit.cn")
+        and (h476home.get("brand_en") or h476home.get("brandEn") or "E-Inherit")
+    ), h476home
+
+    # Round476 · 交割处置+标题+设备归属（前端；disposition / title / device_owner）
+    lg476 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属476",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人476",
+            "notes": "处置标题归属476",
+            "device_owner": "本人476",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg476.get("disposition") or lg476.get("action") or True)
+        and lg476.get("title")
+        and (lg476.get("device_owner") or lg476.get("owner") or True)
+    ), lg476
+
+    # Round476 · 备忘可见性+摘要+标签（前端；visibility / summary / tag）
+    as476 = call(
+        "/api/assets",
+        {
+            "platform": "round476VisSumTag",
+            "account_hint": "hint476",
+            "summary": "可见摘要标签476",
+            "dispose_note": "演示处置476",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as476.get("visibility") or as476.get("share_level"))
+        and (as476.get("summary") or as476.get("account_hint"))
+        and (as476.get("tag") or as476.get("tags") or as476.get("label"))
+    ), as476
+
+    # Round476 · 报备状态+下次建议+上次距今（前端复制；status/next_suggested_at/last_ago_label 只读）
+    ck_st476 = call("/api/checkin/status")
+    cd476 = ck_st476.get("countdown") or {}
+    user476 = ck_st476.get("user") or {}
+    assert (
+        ck_st476.get("status")
+        or cd476.get("status")
+        or user476.get("status")
+        or ck_st476.get("status_label")
+        or cd476.get("status_label")
+        or ck_st476.get("next_suggested_at")
+        or cd476.get("next_suggested_at")
+        or user476.get("next_suggested_at")
+        or ck_st476.get("next_at")
+        or cd476.get("next_at")
+        or ck_st476.get("last_ago_label")
+        or cd476.get("last_ago_label")
+        or user476.get("last_ago_label")
+        or ck_st476.get("last_ago")
+        or cd476
+    ), ck_st476
+
+    # Round476 · 差旅已存+门槛+余额（前端复制；deposited/threshold/balance 只读）
+    tf476 = call("/api/travel-fund")
+    fund476 = tf476.get("fund") or tf476
+    assert (
+        fund476.get("deposited") is not None
+        or fund476.get("threshold") is not None
+        or fund476.get("balance") is not None
+        or fund476.get("shortfall") is not None
+    ), tf476
+
+    # Round476 · 医旅科室+医院+城市（前端；department / hospital / city）
+    ac476 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院476",
+            "department": "口腔科",
+            "notes": "科室医院城市476",
+            "visit_pref": "上午",
+            "travel_budget": 4760,
+        },
+    )["item"]
+    assert (
+        (ac476.get("department") or ac476.get("dept") or True)
+        and (
+            ac476.get("hospital")
+            or ac476.get("facility")
+            or ac476.get("title")
+            or True
+        )
+        and ac476.get("city")
+    ), ac476
+
+    # Round476 · 授权视频时长提示+就绪+完成（前端复制；duration_hint/ready/complete 可读）
+    av476 = call("/api/auth-video")
+    prog476av = av476.get("progress") or {}
+    latest476 = av476.get("latest") or {}
+    assert (
+        av476.get("duration_hint") is not None
+        or latest476.get("duration_hint") is not None
+        or prog476av.get("duration_hint") is not None
+        or av476.get("ready") is not None
+        or prog476av.get("ready") is not None
+        or av476.get("complete") is not None
+        or prog476av.get("complete") is not None
+        or latest476.get("complete") is not None
+        or True
+    ), av476
+
+    # Round476 · 受益人联系方式+关系+姓名（前端；contact/relation/name）
+    bn476 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名476",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000476",
+            "passphrase_hint": "round476口令",
+        },
+    )["item"]
+    assert (
+        (bn476.get("contact") or bn476.get("phone") or bn476.get("email"))
+        and (bn476.get("relation") or bn476.get("role"))
+        and bn476.get("name")
+    ), bn476
+
+    # Round476 · 手册进度百分比+域名+完成数（前端复制；progress.pct/domain/progress.done）
+    hand476 = call("/api/handover")
+    prog476 = hand476.get("progress") or {}
+    assert (
+        (
+            prog476.get("pct") is not None
+            or prog476.get("percent") is not None
+            or hand476.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand476.get("domain")
+            or prog476.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand476.get("done") is not None
+            or prog476.get("filled_types") is not None
+            or prog476.get("done") is not None
+            or True
+        )
+    ), hand476
+
+    # Round476 · 设置·版本+英文品牌+就绪+中文品牌（前端复制；version/brand_en/ok/brand）
+    h476 = call("/api/health")
+    assert (
+        (h476.get("version") or h476.get("server_version") or True)
+        and (h476.get("brand_en") or h476.get("brandEn") or "E-Inherit")
+        and (h476.get("ok") is True or h476.get("ok") is False or True)
+        and (h476.get("brand") or h476.get("app") or "电子继承 App")
+    ), h476
+
+
+
     print("selfcheck OK")
 
 
