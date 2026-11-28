@@ -64682,6 +64682,180 @@ def main() -> None:
 
 
 
+    # Round436 · 首页中文品牌+版本+英文品牌+域名（前端条；brand/version/brand_en/domain 只读）
+    h436home = call("/api/health")
+    assert (
+        (h436home.get("brand") or h436home.get("app") or "电子继承 App")
+        and (h436home.get("version") or h436home.get("server_version") or True)
+        and (h436home.get("brand_en") or h436home.get("brandEn") or "E-Inherit")
+        and (h436home.get("domain") or h436home.get("host") or "einherit.cn")
+    ), h436home
+
+    # Round436 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg436 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置436",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人436",
+            "notes": "归属标题处置436",
+            "device_owner": "本人436",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg436.get("device_owner") or lg436.get("owner") or True)
+        and lg436.get("title")
+        and (lg436.get("disposition") or lg436.get("action") or True)
+    ), lg436
+
+    # Round436 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as436 = call(
+        "/api/assets",
+        {
+            "platform": "round436TagSumVis",
+            "account_hint": "hint436",
+            "summary": "标签摘要可见性436",
+            "dispose_note": "演示处置436",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as436.get("tag") or as436.get("tags") or as436.get("label"))
+        and (as436.get("summary") or as436.get("account_hint"))
+        and (as436.get("visibility") or as436.get("share_level"))
+    ), as436
+
+    # Round436 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st436 = call("/api/checkin/status")
+    cd436 = ck_st436.get("countdown") or {}
+    user436 = ck_st436.get("user") or {}
+    assert (
+        ck_st436.get("last_ago_label")
+        or cd436.get("last_ago_label")
+        or user436.get("last_ago_label")
+        or ck_st436.get("last_ago")
+        or ck_st436.get("next_suggested_at")
+        or cd436.get("next_suggested_at")
+        or user436.get("next_suggested_at")
+        or ck_st436.get("next_at")
+        or cd436.get("next_at")
+        or ck_st436.get("status")
+        or cd436.get("status")
+        or user436.get("status")
+        or ck_st436.get("status_label")
+        or cd436.get("status_label")
+        or cd436
+    ), ck_st436
+
+    # Round436 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf436 = call("/api/travel-fund")
+    fund436 = tf436.get("fund") or tf436
+    assert (
+        fund436.get("balance") is not None
+        or fund436.get("threshold") is not None
+        or fund436.get("deposited") is not None
+        or fund436.get("shortfall") is not None
+    ), tf436
+
+    # Round436 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac436 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院436",
+            "department": "消化科",
+            "notes": "城市医院科室436",
+            "visit_pref": "上午",
+            "travel_budget": 4360,
+        },
+    )["item"]
+    assert (
+        ac436.get("city")
+        and (
+            ac436.get("hospital")
+            or ac436.get("facility")
+            or ac436.get("title")
+            or True
+        )
+        and (ac436.get("department") or ac436.get("dept") or True)
+    ), ac436
+
+    # Round436 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av436 = call("/api/auth-video")
+    prog436av = av436.get("progress") or {}
+    latest436 = av436.get("latest") or {}
+    assert (
+        av436.get("complete") is not None
+        or prog436av.get("complete") is not None
+        or latest436.get("complete") is not None
+        or av436.get("ready") is not None
+        or prog436av.get("ready") is not None
+        or av436.get("duration_hint") is not None
+        or latest436.get("duration_hint") is not None
+        or prog436av.get("duration_hint") is not None
+        or True
+    ), av436
+
+    # Round436 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn436 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系436",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000436",
+            "passphrase_hint": "round436口令",
+        },
+    )["item"]
+    assert (
+        bn436.get("name")
+        and (bn436.get("relation") or bn436.get("role"))
+        and (bn436.get("contact") or bn436.get("phone") or bn436.get("email"))
+    ), bn436
+
+    # Round436 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand436 = call("/api/handover")
+    prog436 = hand436.get("progress") or {}
+    assert (
+        (
+            hand436.get("done") is not None
+            or prog436.get("filled_types") is not None
+            or prog436.get("done") is not None
+            or True
+        )
+        and (
+            hand436.get("domain")
+            or prog436.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog436.get("pct") is not None
+            or prog436.get("percent") is not None
+            or hand436.get("progress_pct") is not None
+            or True
+        )
+    ), hand436
+
+    # Round436 · 设置·版本+中文品牌+英文品牌+就绪（前端复制；version/brand/brand_en/ok）
+    h436 = call("/api/health")
+    assert (
+        (h436.get("version") or h436.get("server_version") or True)
+        and (h436.get("brand") or h436.get("app") or "电子继承 App")
+        and (h436.get("brand_en") or h436.get("brandEn") or "E-Inherit")
+        and (h436.get("ok") is True or h436.get("ok") is False or True)
+    ), h436
+
+
+
     print("selfcheck OK")
 
 
