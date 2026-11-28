@@ -19648,3 +19648,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsVersionBrandEnBrandOkR468CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round469：中文·域名·英文·版本 / 归属处置标题 / 标签可见摘要 / 距今状态下次 / 余额已存门槛 —— */
+#homeBrandDomainBrandEnVersionCalmBarR469,
+#checkinLastAgoStatusNextSuggestedPlainR469CopyCard,
+#travelBalanceDepositedThresholdPlainR469CopyCard,
+#avCompleteDurationHintReadyCopyR469Card,
+#handDoneProgressPctDomainCopyR469Card,
+#settingsBrandBrandEnOkVersionR469CopyCard {
+  letter-spacing: 0.01em;
+}
