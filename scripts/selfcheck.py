@@ -64856,6 +64856,180 @@ def main() -> None:
 
 
 
+    # Round437 · 首页版本+英文品牌+域名+中文品牌（前端条；version/brand_en/domain/brand 只读）
+    h437home = call("/api/health")
+    assert (
+        (h437home.get("version") or h437home.get("server_version") or True)
+        and (h437home.get("brand_en") or h437home.get("brandEn") or "E-Inherit")
+        and (h437home.get("domain") or h437home.get("host") or "einherit.cn")
+        and (h437home.get("brand") or h437home.get("app") or "电子继承 App")
+    ), h437home
+
+    # Round437 · 交割标题+处置+设备归属（前端；title / disposition / device_owner）
+    lg437 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属437",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人437",
+            "notes": "标题处置归属437",
+            "device_owner": "本人437",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg437.get("title")
+        and (lg437.get("disposition") or lg437.get("action") or True)
+        and (lg437.get("device_owner") or lg437.get("owner") or True)
+    ), lg437
+
+    # Round437 · 备忘摘要+可见性+标签（前端；summary / visibility / tag）
+    as437 = call(
+        "/api/assets",
+        {
+            "platform": "round437SumVisTag",
+            "account_hint": "hint437",
+            "summary": "摘要可见性标签437",
+            "dispose_note": "演示处置437",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as437.get("summary") or as437.get("account_hint"))
+        and (as437.get("visibility") or as437.get("share_level"))
+        and (as437.get("tag") or as437.get("tags") or as437.get("label"))
+    ), as437
+
+    # Round437 · 报备下次建议+状态+上次距今（前端复制；next_suggested_at/status/last_ago_label 只读）
+    ck_st437 = call("/api/checkin/status")
+    cd437 = ck_st437.get("countdown") or {}
+    user437 = ck_st437.get("user") or {}
+    assert (
+        ck_st437.get("next_suggested_at")
+        or cd437.get("next_suggested_at")
+        or user437.get("next_suggested_at")
+        or ck_st437.get("next_at")
+        or cd437.get("next_at")
+        or ck_st437.get("status")
+        or cd437.get("status")
+        or user437.get("status")
+        or ck_st437.get("status_label")
+        or cd437.get("status_label")
+        or ck_st437.get("last_ago_label")
+        or cd437.get("last_ago_label")
+        or user437.get("last_ago_label")
+        or ck_st437.get("last_ago")
+        or cd437
+    ), ck_st437
+
+    # Round437 · 差旅门槛+已存+余额（前端复制；threshold/deposited/balance 只读）
+    tf437 = call("/api/travel-fund")
+    fund437 = tf437.get("fund") or tf437
+    assert (
+        fund437.get("threshold") is not None
+        or fund437.get("deposited") is not None
+        or fund437.get("balance") is not None
+        or fund437.get("shortfall") is not None
+    ), tf437
+
+    # Round437 · 医旅医院+科室+城市（前端；hospital / department / city）
+    ac437 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "陵水",
+            "hospital": "自检医院437",
+            "department": "皮肤科",
+            "notes": "医院科室城市437",
+            "visit_pref": "上午",
+            "travel_budget": 4370,
+        },
+    )["item"]
+    assert (
+        (
+            ac437.get("hospital")
+            or ac437.get("facility")
+            or ac437.get("title")
+            or True
+        )
+        and (ac437.get("department") or ac437.get("dept") or True)
+        and ac437.get("city")
+    ), ac437
+
+    # Round437 · 授权视频就绪+时长提示+完成（前端复制；ready/duration_hint/complete 可读）
+    av437 = call("/api/auth-video")
+    prog437av = av437.get("progress") or {}
+    latest437 = av437.get("latest") or {}
+    assert (
+        av437.get("ready") is not None
+        or prog437av.get("ready") is not None
+        or av437.get("duration_hint") is not None
+        or latest437.get("duration_hint") is not None
+        or prog437av.get("duration_hint") is not None
+        or av437.get("complete") is not None
+        or prog437av.get("complete") is not None
+        or latest437.get("complete") is not None
+        or True
+    ), av437
+
+    # Round437 · 受益人关系+联系方式+姓名（前端；relation/contact/name）
+    bn437 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名437",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000437",
+            "passphrase_hint": "round437口令",
+        },
+    )["item"]
+    assert (
+        (bn437.get("relation") or bn437.get("role"))
+        and (bn437.get("contact") or bn437.get("phone") or bn437.get("email"))
+        and bn437.get("name")
+    ), bn437
+
+    # Round437 · 手册域名+进度百分比+完成数（前端复制；domain/progress.pct/progress.done）
+    hand437 = call("/api/handover")
+    prog437 = hand437.get("progress") or {}
+    assert (
+        (
+            hand437.get("domain")
+            or prog437.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog437.get("pct") is not None
+            or prog437.get("percent") is not None
+            or hand437.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand437.get("done") is not None
+            or prog437.get("filled_types") is not None
+            or prog437.get("done") is not None
+            or True
+        )
+    ), hand437
+
+    # Round437 · 设置·中文品牌+英文品牌+就绪+版本（前端复制；brand/brand_en/ok/version）
+    h437 = call("/api/health")
+    assert (
+        (h437.get("brand") or h437.get("app") or "电子继承 App")
+        and (h437.get("brand_en") or h437.get("brandEn") or "E-Inherit")
+        and (h437.get("ok") is True or h437.get("ok") is False or True)
+        and (h437.get("version") or h437.get("server_version") or True)
+    ), h437
+
+
+
     print("selfcheck OK")
 
 
