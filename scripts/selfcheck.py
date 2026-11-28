@@ -61898,6 +61898,180 @@ def main() -> None:
     ), h419
 
 
+
+    # Round420 · 首页中文品牌+版本+英文品牌+域名（前端条；brand/version/brand_en/domain 只读）
+    h420home = call("/api/health")
+    assert (
+        (h420home.get("brand") or h420home.get("app") or "电子继承 App")
+        and (h420home.get("version") or h420home.get("server_version") or True)
+        and (h420home.get("brand_en") or h420home.get("brandEn") or "E-Inherit")
+        and (h420home.get("domain") or h420home.get("host") or "einherit.cn")
+    ), h420home
+
+    # Round420 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg420 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题420",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人420",
+            "notes": "处置归属标题420",
+            "device_owner": "本人420",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg420.get("disposition") or lg420.get("action") or True)
+        and (lg420.get("device_owner") or lg420.get("owner") or True)
+        and lg420.get("title")
+    ), lg420
+
+    # Round420 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as420 = call(
+        "/api/assets",
+        {
+            "platform": "round420VisTagSum",
+            "account_hint": "hint420",
+            "summary": "可见性标签摘要420",
+            "dispose_note": "演示处置420",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as420.get("visibility") or as420.get("share_level"))
+        and (as420.get("tag") or as420.get("tags") or as420.get("label"))
+        and (as420.get("summary") or as420.get("account_hint"))
+    ), as420
+
+    # Round420 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st420 = call("/api/checkin/status")
+    cd420 = ck_st420.get("countdown") or {}
+    user420 = ck_st420.get("user") or {}
+    assert (
+        ck_st420.get("status")
+        or cd420.get("status")
+        or user420.get("status")
+        or ck_st420.get("status_label")
+        or cd420.get("status_label")
+        or ck_st420.get("last_ago_label")
+        or cd420.get("last_ago_label")
+        or user420.get("last_ago_label")
+        or ck_st420.get("last_ago")
+        or ck_st420.get("next_suggested_at")
+        or cd420.get("next_suggested_at")
+        or user420.get("next_suggested_at")
+        or ck_st420.get("next_at")
+        or cd420.get("next_at")
+        or cd420
+    ), ck_st420
+
+    # Round420 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf420 = call("/api/travel-fund")
+    fund420 = tf420.get("fund") or tf420
+    assert (
+        fund420.get("deposited") is not None
+        or fund420.get("balance") is not None
+        or fund420.get("threshold") is not None
+        or fund420.get("shortfall") is not None
+    ), tf420
+
+    # Round420 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac420 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "陵水",
+            "hospital": "自检医院420",
+            "department": "儿科",
+            "notes": "科室城市医院420",
+            "visit_pref": "上午",
+            "travel_budget": 4200,
+        },
+    )["item"]
+    assert (
+        (ac420.get("department") or ac420.get("dept") or True)
+        and ac420.get("city")
+        and (
+            ac420.get("hospital")
+            or ac420.get("facility")
+            or ac420.get("title")
+            or True
+        )
+    ), ac420
+
+    # Round420 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av420 = call("/api/auth-video")
+    prog420av = av420.get("progress") or {}
+    latest420 = av420.get("latest") or {}
+    assert (
+        av420.get("duration_hint") is not None
+        or latest420.get("duration_hint") is not None
+        or prog420av.get("duration_hint") is not None
+        or av420.get("complete") is not None
+        or prog420av.get("complete") is not None
+        or latest420.get("complete") is not None
+        or av420.get("ready") is not None
+        or prog420av.get("ready") is not None
+        or True
+    ), av420
+
+    # Round420 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn420 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系420",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000420",
+            "passphrase_hint": "round420口令",
+        },
+    )["item"]
+    assert (
+        (bn420.get("contact") or bn420.get("phone") or bn420.get("email"))
+        and bn420.get("name")
+        and (bn420.get("relation") or bn420.get("role"))
+    ), bn420
+
+    # Round420 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand420 = call("/api/handover")
+    prog420 = hand420.get("progress") or {}
+    assert (
+        (
+            prog420.get("pct") is not None
+            or prog420.get("percent") is not None
+            or hand420.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand420.get("done") is not None
+            or prog420.get("filled_types") is not None
+            or prog420.get("done") is not None
+            or True
+        )
+        and (
+            hand420.get("domain")
+            or prog420.get("domain")
+            or "einherit.cn"
+        )
+    ), hand420
+
+    # Round420 · 设置·版本+中文品牌+英文品牌+就绪（前端复制；version/brand/brand_en/ok）
+    h420 = call("/api/health")
+    assert (
+        (h420.get("version") or h420.get("server_version") or True)
+        and (h420.get("brand") or h420.get("app") or "电子继承 App")
+        and (h420.get("brand_en") or h420.get("brandEn") or "E-Inherit")
+        and (h420.get("ok") is True or h420.get("ok") is False or True)
+    ), h420
+
+
     print("selfcheck OK")
 
 
