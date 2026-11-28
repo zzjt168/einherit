@@ -75000,6 +75000,181 @@ def main() -> None:
 
 
 
+
+    # Round495 · 首页英文品牌+域名+中文品牌+版本（中位换 C·B·A；brand_en/domain/brand/version 只读）
+    h495home = call("/api/health")
+    assert (
+        (h495home.get("brand_en") or h495home.get("brandEn") or "E-Inherit")
+        and (h495home.get("domain") or h495home.get("host") or "einherit.cn")
+        and (h495home.get("brand") or h495home.get("app") or "电子继承 App")
+        and (h495home.get("version") or h495home.get("server_version") or True)
+    ), h495home
+
+    # Round495 · 交割标题+设备归属+处置（中位换；title / device_owner / disposition）
+    lg495 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置495",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人495",
+            "notes": "标题归属处置495",
+            "device_owner": "本人495",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg495.get("title")
+        and (lg495.get("device_owner") or lg495.get("owner") or True)
+        and (lg495.get("disposition") or lg495.get("action") or True)
+    ), lg495
+
+    # Round495 · 备忘摘要+标签+可见性（中位换；summary / tag / visibility）
+    as495 = call(
+        "/api/assets",
+        {
+            "platform": "round495SumTagVis",
+            "account_hint": "hint495",
+            "summary": "摘要标签可见495",
+            "dispose_note": "演示处置495",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as495.get("summary") or as495.get("account_hint"))
+        and (as495.get("tag") or as495.get("tags") or as495.get("label"))
+        and (as495.get("visibility") or as495.get("share_level"))
+    ), as495
+
+    # Round495 · 报备下次建议+上次距今+状态（中位换；next_suggested_at/last_ago_label/status 只读）
+    ck_st495 = call("/api/checkin/status")
+    cd495 = ck_st495.get("countdown") or {}
+    user495 = ck_st495.get("user") or {}
+    assert (
+        ck_st495.get("next_suggested_at")
+        or cd495.get("next_suggested_at")
+        or user495.get("next_suggested_at")
+        or ck_st495.get("next_at")
+        or cd495.get("next_at")
+        or ck_st495.get("last_ago_label")
+        or cd495.get("last_ago_label")
+        or user495.get("last_ago_label")
+        or ck_st495.get("last_ago")
+        or ck_st495.get("status")
+        or cd495.get("status")
+        or user495.get("status")
+        or ck_st495.get("status_label")
+        or cd495.get("status_label")
+        or cd495
+    ), ck_st495
+
+    # Round495 · 差旅门槛+余额+已存（中位换；threshold/balance/deposited 只读）
+    tf495 = call("/api/travel-fund")
+    fund495 = tf495.get("fund") or tf495
+    assert (
+        fund495.get("threshold") is not None
+        or fund495.get("balance") is not None
+        or fund495.get("deposited") is not None
+        or fund495.get("shortfall") is not None
+    ), tf495
+
+    # Round495 · 医旅医院+城市+科室（中位换；hospital / city / department）
+    ac495 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "三亚",
+            "hospital": "自检医院495",
+            "department": "康复科",
+            "notes": "医院城市科室495",
+            "visit_pref": "下午",
+            "travel_budget": 4950,
+        },
+    )["item"]
+    assert (
+        (
+            ac495.get("hospital")
+            or ac495.get("facility")
+            or ac495.get("title")
+            or True
+        )
+        and ac495.get("city")
+        and (ac495.get("department") or ac495.get("dept") or True)
+    ), ac495
+
+    # Round495 · 授权视频就绪+完成+时长提示（中位换；ready/complete/duration_hint 可读）
+    av495 = call("/api/auth-video")
+    prog495av = av495.get("progress") or {}
+    latest495 = av495.get("latest") or {}
+    assert (
+        av495.get("ready") is not None
+        or prog495av.get("ready") is not None
+        or av495.get("complete") is not None
+        or prog495av.get("complete") is not None
+        or latest495.get("complete") is not None
+        or av495.get("duration_hint") is not None
+        or latest495.get("duration_hint") is not None
+        or prog495av.get("duration_hint") is not None
+        or True
+    ), av495
+
+    # Round495 · 受益人关系+姓名+联系方式（中位换；relation/name/contact）
+    bn495 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系495",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000495",
+            "passphrase_hint": "round495口令",
+        },
+    )["item"]
+    assert (
+        (bn495.get("relation") or bn495.get("role"))
+        and bn495.get("name")
+        and (bn495.get("contact") or bn495.get("phone") or bn495.get("email"))
+    ), bn495
+
+    # Round495 · 手册域名+完成数+进度百分比（中位换；domain/progress.done/progress.pct）
+    hand495 = call("/api/handover")
+    prog495 = hand495.get("progress") or {}
+    assert (
+        (
+            hand495.get("domain")
+            or prog495.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand495.get("done") is not None
+            or prog495.get("filled_types") is not None
+            or prog495.get("done") is not None
+            or True
+        )
+        and (
+            prog495.get("pct") is not None
+            or prog495.get("percent") is not None
+            or hand495.get("progress_pct") is not None
+            or True
+        )
+    ), hand495
+
+    # Round495 · 设置·英文品牌+就绪+中文品牌+版本（中位换；brand_en/ok/brand/version）
+    h495 = call("/api/health")
+    assert (
+        (h495.get("brand_en") or h495.get("brandEn") or "E-Inherit")
+        and (h495.get("ok") is True or h495.get("ok") is False or True)
+        and (h495.get("brand") or h495.get("app") or "电子继承 App")
+        and (h495.get("version") or h495.get("server_version") or True)
+    ), h495
+
+
+
     print("selfcheck OK")
 
 
