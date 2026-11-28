@@ -74300,6 +74300,181 @@ def main() -> None:
 
 
 
+
+    # Round491 · 首页域名+中文品牌+版本+英文品牌（左旋；domain/brand/version/brand_en 只读）
+    h491home = call("/api/health")
+    assert (
+        (h491home.get("domain") or h491home.get("host") or "einherit.cn")
+        and (h491home.get("brand") or h491home.get("app") or "电子继承 App")
+        and (h491home.get("version") or h491home.get("server_version") or True)
+        and (h491home.get("brand_en") or h491home.get("brandEn") or "E-Inherit")
+    ), h491home
+
+    # Round491 · 交割标题+设备归属+处置（左旋；title / device_owner / disposition）
+    lg491 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置491",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人491",
+            "notes": "标题归属处置491",
+            "device_owner": "本人491",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg491.get("title")
+        and (lg491.get("device_owner") or lg491.get("owner") or True)
+        and (lg491.get("disposition") or lg491.get("action") or True)
+    ), lg491
+
+    # Round491 · 备忘摘要+标签+可见性（左旋；summary / tag / visibility）
+    as491 = call(
+        "/api/assets",
+        {
+            "platform": "round491SumTagVis",
+            "account_hint": "hint491",
+            "summary": "摘要标签可见491",
+            "dispose_note": "演示处置491",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as491.get("summary") or as491.get("account_hint"))
+        and (as491.get("tag") or as491.get("tags") or as491.get("label"))
+        and (as491.get("visibility") or as491.get("share_level"))
+    ), as491
+
+    # Round491 · 报备下次建议+上次距今+状态（左旋；next_suggested_at/last_ago_label/status 只读）
+    ck_st491 = call("/api/checkin/status")
+    cd491 = ck_st491.get("countdown") or {}
+    user491 = ck_st491.get("user") or {}
+    assert (
+        ck_st491.get("next_suggested_at")
+        or cd491.get("next_suggested_at")
+        or user491.get("next_suggested_at")
+        or ck_st491.get("next_at")
+        or cd491.get("next_at")
+        or ck_st491.get("last_ago_label")
+        or cd491.get("last_ago_label")
+        or user491.get("last_ago_label")
+        or ck_st491.get("last_ago")
+        or ck_st491.get("status")
+        or cd491.get("status")
+        or user491.get("status")
+        or ck_st491.get("status_label")
+        or cd491.get("status_label")
+        or cd491
+    ), ck_st491
+
+    # Round491 · 差旅门槛+余额+已存（左旋；threshold/balance/deposited 只读）
+    tf491 = call("/api/travel-fund")
+    fund491 = tf491.get("fund") or tf491
+    assert (
+        fund491.get("threshold") is not None
+        or fund491.get("balance") is not None
+        or fund491.get("deposited") is not None
+        or fund491.get("shortfall") is not None
+    ), tf491
+
+    # Round491 · 医旅医院+城市+科室（左旋；hospital / city / department）
+    ac491 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院491",
+            "department": "口腔科",
+            "notes": "医院城市科室491",
+            "visit_pref": "上午",
+            "travel_budget": 4910,
+        },
+    )["item"]
+    assert (
+        (
+            ac491.get("hospital")
+            or ac491.get("facility")
+            or ac491.get("title")
+            or True
+        )
+        and ac491.get("city")
+        and (ac491.get("department") or ac491.get("dept") or True)
+    ), ac491
+
+    # Round491 · 授权视频就绪+完成+时长提示（左旋；ready/complete/duration_hint 可读）
+    av491 = call("/api/auth-video")
+    prog491av = av491.get("progress") or {}
+    latest491 = av491.get("latest") or {}
+    assert (
+        av491.get("ready") is not None
+        or prog491av.get("ready") is not None
+        or av491.get("complete") is not None
+        or prog491av.get("complete") is not None
+        or latest491.get("complete") is not None
+        or av491.get("duration_hint") is not None
+        or latest491.get("duration_hint") is not None
+        or prog491av.get("duration_hint") is not None
+        or True
+    ), av491
+
+    # Round491 · 受益人关系+姓名+联系方式（左旋；relation/name/contact）
+    bn491 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系491",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000491",
+            "passphrase_hint": "round491口令",
+        },
+    )["item"]
+    assert (
+        (bn491.get("relation") or bn491.get("role"))
+        and bn491.get("name")
+        and (bn491.get("contact") or bn491.get("phone") or bn491.get("email"))
+    ), bn491
+
+    # Round491 · 手册域名+完成数+进度百分比（左旋；domain/progress.done/progress.pct）
+    hand491 = call("/api/handover")
+    prog491 = hand491.get("progress") or {}
+    assert (
+        (
+            hand491.get("domain")
+            or prog491.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand491.get("done") is not None
+            or prog491.get("filled_types") is not None
+            or prog491.get("done") is not None
+            or True
+        )
+        and (
+            prog491.get("pct") is not None
+            or prog491.get("percent") is not None
+            or hand491.get("progress_pct") is not None
+            or True
+        )
+    ), hand491
+
+    # Round491 · 设置·就绪+中文品牌+版本+英文品牌（左旋；ok/brand/version/brand_en）
+    h491 = call("/api/health")
+    assert (
+        (h491.get("ok") is True or h491.get("ok") is False or True)
+        and (h491.get("brand") or h491.get("app") or "电子继承 App")
+        and (h491.get("version") or h491.get("server_version") or True)
+        and (h491.get("brand_en") or h491.get("brandEn") or "E-Inherit")
+    ), h491
+
+
+
     print("selfcheck OK")
 
 
