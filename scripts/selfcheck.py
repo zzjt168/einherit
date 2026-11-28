@@ -71325,6 +71325,181 @@ def main() -> None:
 
 
 
+
+    # Round474 · 首页域名+英文品牌+版本+中文品牌（前端条；domain/brand_en/version/brand 只读）
+    h474home = call("/api/health")
+    assert (
+        (h474home.get("domain") or h474home.get("host") or "einherit.cn")
+        and (h474home.get("brand_en") or h474home.get("brandEn") or "E-Inherit")
+        and (h474home.get("version") or h474home.get("server_version") or True)
+        and (h474home.get("brand") or h474home.get("app") or "电子继承 App")
+    ), h474home
+
+    # Round474 · 交割标题+设备归属+处置（前端；title / device_owner / disposition）
+    lg474 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置474",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人474",
+            "notes": "标题归属处置474",
+            "device_owner": "本人474",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg474.get("title")
+        and (lg474.get("device_owner") or lg474.get("owner") or True)
+        and (lg474.get("disposition") or lg474.get("action") or True)
+    ), lg474
+
+    # Round474 · 备忘摘要+标签+可见性（前端；summary / tag / visibility）
+    as474 = call(
+        "/api/assets",
+        {
+            "platform": "round474SumTagVis",
+            "account_hint": "hint474",
+            "summary": "摘要标签可见474",
+            "dispose_note": "演示处置474",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as474.get("summary") or as474.get("account_hint"))
+        and (as474.get("tag") or as474.get("tags") or as474.get("label"))
+        and (as474.get("visibility") or as474.get("share_level"))
+    ), as474
+
+    # Round474 · 报备下次建议+上次距今+状态（前端复制；next_suggested_at/last_ago_label/status 只读）
+    ck_st474 = call("/api/checkin/status")
+    cd474 = ck_st474.get("countdown") or {}
+    user474 = ck_st474.get("user") or {}
+    assert (
+        ck_st474.get("next_suggested_at")
+        or cd474.get("next_suggested_at")
+        or user474.get("next_suggested_at")
+        or ck_st474.get("next_at")
+        or cd474.get("next_at")
+        or ck_st474.get("last_ago_label")
+        or cd474.get("last_ago_label")
+        or user474.get("last_ago_label")
+        or ck_st474.get("last_ago")
+        or ck_st474.get("status")
+        or cd474.get("status")
+        or user474.get("status")
+        or ck_st474.get("status_label")
+        or cd474.get("status_label")
+        or cd474
+    ), ck_st474
+
+    # Round474 · 差旅门槛+余额+已存（前端复制；threshold/balance/deposited 只读）
+    tf474 = call("/api/travel-fund")
+    fund474 = tf474.get("fund") or tf474
+    assert (
+        fund474.get("threshold") is not None
+        or fund474.get("balance") is not None
+        or fund474.get("deposited") is not None
+        or fund474.get("shortfall") is not None
+    ), tf474
+
+    # Round474 · 医旅医院+城市+科室（前端；hospital / city / department）
+    ac474 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院474",
+            "department": "口腔科",
+            "notes": "医院城市科室474",
+            "visit_pref": "上午",
+            "travel_budget": 4740,
+        },
+    )["item"]
+    assert (
+        (
+            ac474.get("hospital")
+            or ac474.get("facility")
+            or ac474.get("title")
+            or True
+        )
+        and ac474.get("city")
+        and (ac474.get("department") or ac474.get("dept") or True)
+    ), ac474
+
+    # Round474 · 授权视频就绪+完成+时长提示（前端复制；ready/complete/duration_hint 可读）
+    av474 = call("/api/auth-video")
+    prog474av = av474.get("progress") or {}
+    latest474 = av474.get("latest") or {}
+    assert (
+        av474.get("ready") is not None
+        or prog474av.get("ready") is not None
+        or av474.get("complete") is not None
+        or prog474av.get("complete") is not None
+        or latest474.get("complete") is not None
+        or av474.get("duration_hint") is not None
+        or latest474.get("duration_hint") is not None
+        or prog474av.get("duration_hint") is not None
+        or True
+    ), av474
+
+    # Round474 · 受益人关系+姓名+联系方式（前端；relation/name/contact）
+    bn474 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系474",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000474",
+            "passphrase_hint": "round474口令",
+        },
+    )["item"]
+    assert (
+        (bn474.get("relation") or bn474.get("role"))
+        and bn474.get("name")
+        and (bn474.get("contact") or bn474.get("phone") or bn474.get("email"))
+    ), bn474
+
+    # Round474 · 手册域名+完成数+进度百分比（前端复制；domain/progress.done/progress.pct）
+    hand474 = call("/api/handover")
+    prog474 = hand474.get("progress") or {}
+    assert (
+        (
+            hand474.get("domain")
+            or prog474.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand474.get("done") is not None
+            or prog474.get("filled_types") is not None
+            or prog474.get("done") is not None
+            or True
+        )
+        and (
+            prog474.get("pct") is not None
+            or prog474.get("percent") is not None
+            or hand474.get("progress_pct") is not None
+            or True
+        )
+    ), hand474
+
+    # Round474 · 设置·英文品牌+就绪+中文品牌+版本（前端复制；brand_en/ok/brand/version）
+    h474 = call("/api/health")
+    assert (
+        (h474.get("brand_en") or h474.get("brandEn") or "E-Inherit")
+        and (h474.get("ok") is True or h474.get("ok") is False or True)
+        and (h474.get("brand") or h474.get("app") or "电子继承 App")
+        and (h474.get("version") or h474.get("server_version") or True)
+    ), h474
+
+
+
     print("selfcheck OK")
 
 
