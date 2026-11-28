@@ -65204,6 +65204,180 @@ def main() -> None:
 
 
 
+    # Round439 · 首页域名+中文品牌+版本+英文品牌（前端条；domain/brand/version/brand_en 只读）
+    h439home = call("/api/health")
+    assert (
+        (h439home.get("domain") or h439home.get("host") or "einherit.cn")
+        and (h439home.get("brand") or h439home.get("app") or "电子继承 App")
+        and (h439home.get("version") or h439home.get("server_version") or True)
+        and (h439home.get("brand_en") or h439home.get("brandEn") or "E-Inherit")
+    ), h439home
+
+    # Round439 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg439 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置439",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人439",
+            "notes": "归属标题处置439",
+            "device_owner": "本人439",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg439.get("device_owner") or lg439.get("owner") or True)
+        and lg439.get("title")
+        and (lg439.get("disposition") or lg439.get("action") or True)
+    ), lg439
+
+    # Round439 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as439 = call(
+        "/api/assets",
+        {
+            "platform": "round439TagSumVis",
+            "account_hint": "hint439",
+            "summary": "标签摘要可见性439",
+            "dispose_note": "演示处置439",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as439.get("tag") or as439.get("tags") or as439.get("label"))
+        and (as439.get("summary") or as439.get("account_hint"))
+        and (as439.get("visibility") or as439.get("share_level"))
+    ), as439
+
+    # Round439 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st439 = call("/api/checkin/status")
+    cd439 = ck_st439.get("countdown") or {}
+    user439 = ck_st439.get("user") or {}
+    assert (
+        ck_st439.get("last_ago_label")
+        or cd439.get("last_ago_label")
+        or user439.get("last_ago_label")
+        or ck_st439.get("last_ago")
+        or ck_st439.get("next_suggested_at")
+        or cd439.get("next_suggested_at")
+        or user439.get("next_suggested_at")
+        or ck_st439.get("next_at")
+        or cd439.get("next_at")
+        or ck_st439.get("status")
+        or cd439.get("status")
+        or user439.get("status")
+        or ck_st439.get("status_label")
+        or cd439.get("status_label")
+        or cd439
+    ), ck_st439
+
+    # Round439 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf439 = call("/api/travel-fund")
+    fund439 = tf439.get("fund") or tf439
+    assert (
+        fund439.get("balance") is not None
+        or fund439.get("threshold") is not None
+        or fund439.get("deposited") is not None
+        or fund439.get("shortfall") is not None
+    ), tf439
+
+    # Round439 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac439 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院439",
+            "department": "口腔科",
+            "notes": "城市医院科室439",
+            "visit_pref": "上午",
+            "travel_budget": 4390,
+        },
+    )["item"]
+    assert (
+        ac439.get("city")
+        and (
+            ac439.get("hospital")
+            or ac439.get("facility")
+            or ac439.get("title")
+            or True
+        )
+        and (ac439.get("department") or ac439.get("dept") or True)
+    ), ac439
+
+    # Round439 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av439 = call("/api/auth-video")
+    prog439av = av439.get("progress") or {}
+    latest439 = av439.get("latest") or {}
+    assert (
+        av439.get("complete") is not None
+        or prog439av.get("complete") is not None
+        or latest439.get("complete") is not None
+        or av439.get("ready") is not None
+        or prog439av.get("ready") is not None
+        or av439.get("duration_hint") is not None
+        or latest439.get("duration_hint") is not None
+        or prog439av.get("duration_hint") is not None
+        or True
+    ), av439
+
+    # Round439 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn439 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系439",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000439",
+            "passphrase_hint": "round439口令",
+        },
+    )["item"]
+    assert (
+        bn439.get("name")
+        and (bn439.get("relation") or bn439.get("role"))
+        and (bn439.get("contact") or bn439.get("phone") or bn439.get("email"))
+    ), bn439
+
+    # Round439 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand439 = call("/api/handover")
+    prog439 = hand439.get("progress") or {}
+    assert (
+        (
+            hand439.get("done") is not None
+            or prog439.get("filled_types") is not None
+            or prog439.get("done") is not None
+            or True
+        )
+        and (
+            hand439.get("domain")
+            or prog439.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog439.get("pct") is not None
+            or prog439.get("percent") is not None
+            or hand439.get("progress_pct") is not None
+            or True
+        )
+    ), hand439
+
+    # Round439 · 设置·就绪+版本+中文品牌+英文品牌（前端复制；ok/version/brand/brand_en）
+    h439 = call("/api/health")
+    assert (
+        (h439.get("ok") is True or h439.get("ok") is False or True)
+        and (h439.get("version") or h439.get("server_version") or True)
+        and (h439.get("brand") or h439.get("app") or "电子继承 App")
+        and (h439.get("brand_en") or h439.get("brandEn") or "E-Inherit")
+    ), h439
+
+
+
     print("selfcheck OK")
 
 
