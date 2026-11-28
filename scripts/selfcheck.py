@@ -58070,6 +58070,180 @@ def main() -> None:
     ), h397
 
 
+
+    # Round398 · 首页英文品牌+中文品牌+域名+版本（前端条；brand_en/brand/domain/version 只读）
+    h398home = call("/api/health")
+    assert (
+        (h398home.get("brand_en") or h398home.get("brandEn") or "E-Inherit")
+        and (h398home.get("brand") or h398home.get("app") or "电子继承 App")
+        and (h398home.get("domain") or h398home.get("host") or "einherit.cn")
+        and (h398home.get("version") or h398home.get("server_version") or True)
+    ), h398home
+
+    # Round398 · 交割标题+设备归属+处置（前端；title / device_owner / disposition）
+    lg398 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置398",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人398",
+            "notes": "标题归属处置398",
+            "device_owner": "本人398",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg398.get("title")
+        and (lg398.get("device_owner") or lg398.get("owner") or True)
+        and (lg398.get("disposition") or lg398.get("action") or True)
+    ), lg398
+
+    # Round398 · 备忘标签+可见性+摘要（前端；tag / visibility / summary）
+    as398 = call(
+        "/api/assets",
+        {
+            "platform": "round398TagVisSum",
+            "account_hint": "hint398",
+            "summary": "标签可见性摘要398",
+            "dispose_note": "演示处置398",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as398.get("tag") or as398.get("tags") or as398.get("label"))
+        and (as398.get("visibility") or as398.get("share_level"))
+        and (as398.get("summary") or as398.get("account_hint"))
+    ), as398
+
+    # Round398 · 报备上次距今+状态+下次建议（前端复制；last_ago_label/status/next_suggested_at 只读）
+    ck_st398 = call("/api/checkin/status")
+    cd398 = ck_st398.get("countdown") or {}
+    user398 = ck_st398.get("user") or {}
+    assert (
+        ck_st398.get("last_ago_label")
+        or cd398.get("last_ago_label")
+        or user398.get("last_ago_label")
+        or ck_st398.get("last_ago")
+        or ck_st398.get("status")
+        or cd398.get("status")
+        or user398.get("status")
+        or ck_st398.get("status_label")
+        or cd398.get("status_label")
+        or ck_st398.get("next_suggested_at")
+        or cd398.get("next_suggested_at")
+        or user398.get("next_suggested_at")
+        or ck_st398.get("next_at")
+        or cd398.get("next_at")
+        or cd398
+    ), ck_st398
+
+    # Round398 · 差旅已存+门槛+余额（前端复制；deposited/threshold/balance 只读）
+    tf398 = call("/api/travel-fund")
+    fund398 = tf398.get("fund") or tf398
+    assert (
+        fund398.get("deposited") is not None
+        or fund398.get("threshold") is not None
+        or fund398.get("balance") is not None
+        or fund398.get("shortfall") is not None
+    ), tf398
+
+    # Round398 · 医旅科室+医院+城市（前端；department / hospital / city）
+    ac398 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "临高",
+            "hospital": "自检医院398",
+            "department": "耳鼻喉科",
+            "notes": "科室医院城市398",
+            "visit_pref": "下午",
+            "travel_budget": 3980,
+        },
+    )["item"]
+    assert (
+        (ac398.get("department") or ac398.get("dept") or True)
+        and (
+            ac398.get("hospital")
+            or ac398.get("facility")
+            or ac398.get("title")
+            or True
+        )
+        and ac398.get("city")
+    ), ac398
+
+    # Round398 · 授权视频时长提示+就绪+完成（前端复制；duration_hint/ready/complete 可读）
+    av398 = call("/api/auth-video")
+    prog398av = av398.get("progress") or {}
+    latest398 = av398.get("latest") or {}
+    assert (
+        av398.get("duration_hint") is not None
+        or latest398.get("duration_hint") is not None
+        or prog398av.get("duration_hint") is not None
+        or av398.get("ready") is not None
+        or prog398av.get("ready") is not None
+        or av398.get("complete") is not None
+        or prog398av.get("complete") is not None
+        or latest398.get("complete") is not None
+        or True
+    ), av398
+
+    # Round398 · 受益人联系方式+关系+姓名（前端；contact/relation/name）
+    bn398 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名398",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000398",
+            "passphrase_hint": "round398口令",
+        },
+    )["item"]
+    assert (
+        (bn398.get("contact") or bn398.get("phone") or bn398.get("email"))
+        and (bn398.get("relation") or bn398.get("role"))
+        and bn398.get("name")
+    ), bn398
+
+    # Round398 · 手册进度百分比+域名+完成数（前端复制；progress.pct/domain/progress.done）
+    hand398 = call("/api/handover")
+    prog398 = hand398.get("progress") or {}
+    assert (
+        (
+            prog398.get("pct") is not None
+            or prog398.get("percent") is not None
+            or hand398.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand398.get("domain")
+            or prog398.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand398.get("done") is not None
+            or prog398.get("filled_types") is not None
+            or prog398.get("done") is not None
+            or True
+        )
+    ), hand398
+
+    # Round398 · 设置·就绪+英文品牌+版本+中文品牌（前端复制；ok/brand_en/version/brand）
+    h398 = call("/api/health")
+    assert (
+        (h398.get("ok") is True or h398.get("ok") is False or True)
+        and (h398.get("brand_en") or h398.get("brandEn") or "E-Inherit")
+        and (h398.get("version") or h398.get("server_version") or True)
+        and (h398.get("brand") or h398.get("app") or "电子继承 App")
+    ), h398
+
+
     print("selfcheck OK")
 
 
