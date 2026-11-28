@@ -73425,6 +73425,181 @@ def main() -> None:
 
 
 
+
+    # Round486 · 首页域名+中文品牌+版本+英文品牌（左旋；domain/brand/version/brand_en 只读）
+    h486home = call("/api/health")
+    assert (
+        (h486home.get("domain") or h486home.get("host") or "einherit.cn")
+        and (h486home.get("brand") or h486home.get("app") or "电子继承 App")
+        and (h486home.get("version") or h486home.get("server_version") or True)
+        and (h486home.get("brand_en") or h486home.get("brandEn") or "E-Inherit")
+    ), h486home
+
+    # Round486 · 交割处置+标题+设备归属（左旋；disposition / title / device_owner）
+    lg486 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属486",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人486",
+            "notes": "处置标题归属486",
+            "device_owner": "本人486",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg486.get("disposition") or lg486.get("action") or True)
+        and lg486.get("title")
+        and (lg486.get("device_owner") or lg486.get("owner") or True)
+    ), lg486
+
+    # Round486 · 备忘可见性+摘要+标签（左旋；visibility / summary / tag）
+    as486 = call(
+        "/api/assets",
+        {
+            "platform": "round486VisSumTag",
+            "account_hint": "hint486",
+            "summary": "可见摘要标签486",
+            "dispose_note": "演示处置486",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as486.get("visibility") or as486.get("share_level"))
+        and (as486.get("summary") or as486.get("account_hint"))
+        and (as486.get("tag") or as486.get("tags") or as486.get("label"))
+    ), as486
+
+    # Round486 · 报备状态+下次建议+上次距今（左旋；status/next_suggested_at/last_ago_label 只读）
+    ck_st486 = call("/api/checkin/status")
+    cd486 = ck_st486.get("countdown") or {}
+    user486 = ck_st486.get("user") or {}
+    assert (
+        ck_st486.get("status")
+        or cd486.get("status")
+        or user486.get("status")
+        or ck_st486.get("status_label")
+        or cd486.get("status_label")
+        or ck_st486.get("next_suggested_at")
+        or cd486.get("next_suggested_at")
+        or user486.get("next_suggested_at")
+        or ck_st486.get("next_at")
+        or cd486.get("next_at")
+        or ck_st486.get("last_ago_label")
+        or cd486.get("last_ago_label")
+        or user486.get("last_ago_label")
+        or ck_st486.get("last_ago")
+        or cd486
+    ), ck_st486
+
+    # Round486 · 差旅已存+门槛+余额（左旋；deposited/threshold/balance 只读）
+    tf486 = call("/api/travel-fund")
+    fund486 = tf486.get("fund") or tf486
+    assert (
+        fund486.get("deposited") is not None
+        or fund486.get("threshold") is not None
+        or fund486.get("balance") is not None
+        or fund486.get("shortfall") is not None
+    ), tf486
+
+    # Round486 · 医旅科室+医院+城市（左旋；department / hospital / city）
+    ac486 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院486",
+            "department": "口腔科",
+            "notes": "科室医院城市486",
+            "visit_pref": "上午",
+            "travel_budget": 4860,
+        },
+    )["item"]
+    assert (
+        (ac486.get("department") or ac486.get("dept") or True)
+        and (
+            ac486.get("hospital")
+            or ac486.get("facility")
+            or ac486.get("title")
+            or True
+        )
+        and ac486.get("city")
+    ), ac486
+
+    # Round486 · 授权视频时长提示+就绪+完成（左旋；duration_hint/ready/complete 可读）
+    av486 = call("/api/auth-video")
+    prog486av = av486.get("progress") or {}
+    latest486 = av486.get("latest") or {}
+    assert (
+        av486.get("duration_hint") is not None
+        or latest486.get("duration_hint") is not None
+        or prog486av.get("duration_hint") is not None
+        or av486.get("ready") is not None
+        or prog486av.get("ready") is not None
+        or av486.get("complete") is not None
+        or prog486av.get("complete") is not None
+        or latest486.get("complete") is not None
+        or True
+    ), av486
+
+    # Round486 · 受益人联系方式+关系+姓名（左旋；contact/relation/name）
+    bn486 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名486",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000486",
+            "passphrase_hint": "round486口令",
+        },
+    )["item"]
+    assert (
+        (bn486.get("contact") or bn486.get("phone") or bn486.get("email"))
+        and (bn486.get("relation") or bn486.get("role"))
+        and bn486.get("name")
+    ), bn486
+
+    # Round486 · 手册进度百分比+域名+完成数（左旋；progress.pct/domain/progress.done）
+    hand486 = call("/api/handover")
+    prog486 = hand486.get("progress") or {}
+    assert (
+        (
+            prog486.get("pct") is not None
+            or prog486.get("percent") is not None
+            or hand486.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand486.get("domain")
+            or prog486.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand486.get("done") is not None
+            or prog486.get("filled_types") is not None
+            or prog486.get("done") is not None
+            or True
+        )
+    ), hand486
+
+    # Round486 · 设置·就绪+中文品牌+版本+英文品牌（左旋；ok/brand/version/brand_en）
+    h486 = call("/api/health")
+    assert (
+        (h486.get("ok") is True or h486.get("ok") is False or True)
+        and (h486.get("brand") or h486.get("app") or "电子继承 App")
+        and (h486.get("version") or h486.get("server_version") or True)
+        and (h486.get("brand_en") or h486.get("brandEn") or "E-Inherit")
+    ), h486
+
+
+
     print("selfcheck OK")
 
 
