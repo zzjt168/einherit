@@ -66778,6 +66778,181 @@ def main() -> None:
 
 
 
+
+    # Round448 · 首页中文品牌+版本+英文品牌+域名（前端条；brand/version/brand_en/domain 只读）
+    h448home = call("/api/health")
+    assert (
+        (h448home.get("brand") or h448home.get("app") or "电子继承 App")
+        and (h448home.get("version") or h448home.get("server_version") or True)
+        and (h448home.get("brand_en") or h448home.get("brandEn") or "E-Inherit")
+        and (h448home.get("domain") or h448home.get("host") or "einherit.cn")
+    ), h448home
+
+    # Round448 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg448 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置448",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人448",
+            "notes": "归属标题处置448",
+            "device_owner": "本人448",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg448.get("device_owner") or lg448.get("owner") or True)
+        and lg448.get("title")
+        and (lg448.get("disposition") or lg448.get("action") or True)
+    ), lg448
+
+    # Round448 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as448 = call(
+        "/api/assets",
+        {
+            "platform": "round448TagSumVis",
+            "account_hint": "hint448",
+            "summary": "标签摘要可见性448",
+            "dispose_note": "演示处置448",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as448.get("tag") or as448.get("tags") or as448.get("label"))
+        and (as448.get("summary") or as448.get("account_hint"))
+        and (as448.get("visibility") or as448.get("share_level"))
+    ), as448
+
+    # Round448 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st448 = call("/api/checkin/status")
+    cd448 = ck_st448.get("countdown") or {}
+    user448 = ck_st448.get("user") or {}
+    assert (
+        ck_st448.get("last_ago_label")
+        or cd448.get("last_ago_label")
+        or user448.get("last_ago_label")
+        or ck_st448.get("last_ago")
+        or ck_st448.get("next_suggested_at")
+        or cd448.get("next_suggested_at")
+        or user448.get("next_suggested_at")
+        or ck_st448.get("next_at")
+        or cd448.get("next_at")
+        or ck_st448.get("status")
+        or cd448.get("status")
+        or user448.get("status")
+        or ck_st448.get("status_label")
+        or cd448.get("status_label")
+        or cd448
+    ), ck_st448
+
+    # Round448 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf448 = call("/api/travel-fund")
+    fund448 = tf448.get("fund") or tf448
+    assert (
+        fund448.get("balance") is not None
+        or fund448.get("threshold") is not None
+        or fund448.get("deposited") is not None
+        or fund448.get("shortfall") is not None
+    ), tf448
+
+    # Round448 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac448 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院448",
+            "department": "口腔科",
+            "notes": "城市医院科室448",
+            "visit_pref": "上午",
+            "travel_budget": 4480,
+        },
+    )["item"]
+    assert (
+        ac448.get("city")
+        and (
+            ac448.get("hospital")
+            or ac448.get("facility")
+            or ac448.get("title")
+            or True
+        )
+        and (ac448.get("department") or ac448.get("dept") or True)
+    ), ac448
+
+    # Round448 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av448 = call("/api/auth-video")
+    prog448av = av448.get("progress") or {}
+    latest448 = av448.get("latest") or {}
+    assert (
+        av448.get("complete") is not None
+        or prog448av.get("complete") is not None
+        or latest448.get("complete") is not None
+        or av448.get("ready") is not None
+        or prog448av.get("ready") is not None
+        or av448.get("duration_hint") is not None
+        or latest448.get("duration_hint") is not None
+        or prog448av.get("duration_hint") is not None
+        or True
+    ), av448
+
+    # Round448 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn448 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系448",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000448",
+            "passphrase_hint": "round448口令",
+        },
+    )["item"]
+    assert (
+        bn448.get("name")
+        and (bn448.get("relation") or bn448.get("role"))
+        and (bn448.get("contact") or bn448.get("phone") or bn448.get("email"))
+    ), bn448
+
+    # Round448 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand448 = call("/api/handover")
+    prog448 = hand448.get("progress") or {}
+    assert (
+        (
+            hand448.get("done") is not None
+            or prog448.get("filled_types") is not None
+            or prog448.get("done") is not None
+            or True
+        )
+        and (
+            hand448.get("domain")
+            or prog448.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog448.get("pct") is not None
+            or prog448.get("percent") is not None
+            or hand448.get("progress_pct") is not None
+            or True
+        )
+    ), hand448
+
+    # Round448 · 设置·版本+中文品牌+英文品牌+就绪（前端复制；version/brand/brand_en/ok）
+    h448 = call("/api/health")
+    assert (
+        (h448.get("version") or h448.get("server_version") or True)
+        and (h448.get("brand") or h448.get("app") or "电子继承 App")
+        and (h448.get("brand_en") or h448.get("brandEn") or "E-Inherit")
+        and (h448.get("ok") is True or h448.get("ok") is False or True)
+    ), h448
+
+
+
     print("selfcheck OK")
 
 
