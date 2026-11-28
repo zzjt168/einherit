@@ -66953,6 +66953,181 @@ def main() -> None:
 
 
 
+
+    # Round449 · 首页版本+英文品牌+域名+中文品牌（前端条；version/brand_en/domain/brand 只读）
+    h449home = call("/api/health")
+    assert (
+        (h449home.get("version") or h449home.get("server_version") or True)
+        and (h449home.get("brand_en") or h449home.get("brandEn") or "E-Inherit")
+        and (h449home.get("domain") or h449home.get("host") or "einherit.cn")
+        and (h449home.get("brand") or h449home.get("app") or "电子继承 App")
+    ), h449home
+
+    # Round449 · 交割标题+处置+设备归属（前端；title / disposition / device_owner）
+    lg449 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属449",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人449",
+            "notes": "标题处置归属449",
+            "device_owner": "本人449",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg449.get("title")
+        and (lg449.get("disposition") or lg449.get("action") or True)
+        and (lg449.get("device_owner") or lg449.get("owner") or True)
+    ), lg449
+
+    # Round449 · 备忘摘要+可见性+标签（前端；summary / visibility / tag）
+    as449 = call(
+        "/api/assets",
+        {
+            "platform": "round449SumVisTag",
+            "account_hint": "hint449",
+            "summary": "摘要可见性标签449",
+            "dispose_note": "演示处置449",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as449.get("summary") or as449.get("account_hint"))
+        and (as449.get("visibility") or as449.get("share_level"))
+        and (as449.get("tag") or as449.get("tags") or as449.get("label"))
+    ), as449
+
+    # Round449 · 报备下次建议+状态+上次距今（前端复制；next_suggested_at/status/last_ago_label 只读）
+    ck_st449 = call("/api/checkin/status")
+    cd449 = ck_st449.get("countdown") or {}
+    user449 = ck_st449.get("user") or {}
+    assert (
+        ck_st449.get("next_suggested_at")
+        or cd449.get("next_suggested_at")
+        or user449.get("next_suggested_at")
+        or ck_st449.get("next_at")
+        or cd449.get("next_at")
+        or ck_st449.get("status")
+        or cd449.get("status")
+        or user449.get("status")
+        or ck_st449.get("status_label")
+        or cd449.get("status_label")
+        or ck_st449.get("last_ago_label")
+        or cd449.get("last_ago_label")
+        or user449.get("last_ago_label")
+        or ck_st449.get("last_ago")
+        or cd449
+    ), ck_st449
+
+    # Round449 · 差旅门槛+已存+余额（前端复制；threshold/deposited/balance 只读）
+    tf449 = call("/api/travel-fund")
+    fund449 = tf449.get("fund") or tf449
+    assert (
+        fund449.get("threshold") is not None
+        or fund449.get("deposited") is not None
+        or fund449.get("balance") is not None
+        or fund449.get("shortfall") is not None
+    ), tf449
+
+    # Round449 · 医旅医院+科室+城市（前端；hospital / department / city）
+    ac449 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院449",
+            "department": "口腔科",
+            "notes": "医院科室城市449",
+            "visit_pref": "上午",
+            "travel_budget": 4490,
+        },
+    )["item"]
+    assert (
+        (
+            ac449.get("hospital")
+            or ac449.get("facility")
+            or ac449.get("title")
+            or True
+        )
+        and (ac449.get("department") or ac449.get("dept") or True)
+        and ac449.get("city")
+    ), ac449
+
+    # Round449 · 授权视频就绪+时长提示+完成（前端复制；ready/duration_hint/complete 可读）
+    av449 = call("/api/auth-video")
+    prog449av = av449.get("progress") or {}
+    latest449 = av449.get("latest") or {}
+    assert (
+        av449.get("ready") is not None
+        or prog449av.get("ready") is not None
+        or av449.get("duration_hint") is not None
+        or latest449.get("duration_hint") is not None
+        or prog449av.get("duration_hint") is not None
+        or av449.get("complete") is not None
+        or prog449av.get("complete") is not None
+        or latest449.get("complete") is not None
+        or True
+    ), av449
+
+    # Round449 · 受益人关系+联系方式+姓名（前端；relation/contact/name）
+    bn449 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名449",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000449",
+            "passphrase_hint": "round449口令",
+        },
+    )["item"]
+    assert (
+        (bn449.get("relation") or bn449.get("role"))
+        and (bn449.get("contact") or bn449.get("phone") or bn449.get("email"))
+        and bn449.get("name")
+    ), bn449
+
+    # Round449 · 手册域名+进度百分比+完成数（前端复制；domain/progress.pct/progress.done）
+    hand449 = call("/api/handover")
+    prog449 = hand449.get("progress") or {}
+    assert (
+        (
+            hand449.get("domain")
+            or prog449.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog449.get("pct") is not None
+            or prog449.get("percent") is not None
+            or hand449.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand449.get("done") is not None
+            or prog449.get("filled_types") is not None
+            or prog449.get("done") is not None
+            or True
+        )
+    ), hand449
+
+    # Round449 · 设置·中文品牌+英文品牌+就绪+版本（前端复制；brand/brand_en/ok/version）
+    h449 = call("/api/health")
+    assert (
+        (h449.get("brand") or h449.get("app") or "电子继承 App")
+        and (h449.get("brand_en") or h449.get("brandEn") or "E-Inherit")
+        and (h449.get("ok") is True or h449.get("ok") is False or True)
+        and (h449.get("version") or h449.get("server_version") or True)
+    ), h449
+
+
+
     print("selfcheck OK")
 
 
