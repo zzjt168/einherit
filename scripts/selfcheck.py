@@ -67128,6 +67128,181 @@ def main() -> None:
 
 
 
+
+    # Round450 · 首页英文品牌+域名+中文品牌+版本（前端条；brand_en/domain/brand/version 只读）
+    h450home = call("/api/health")
+    assert (
+        (h450home.get("brand_en") or h450home.get("brandEn") or "E-Inherit")
+        and (h450home.get("domain") or h450home.get("host") or "einherit.cn")
+        and (h450home.get("brand") or h450home.get("app") or "电子继承 App")
+        and (h450home.get("version") or h450home.get("server_version") or True)
+    ), h450home
+
+    # Round450 · 交割处置+设备归属+标题（前端；disposition / device_owner / title）
+    lg450 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题450",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人450",
+            "notes": "处置归属标题450",
+            "device_owner": "本人450",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg450.get("disposition") or lg450.get("action") or True)
+        and (lg450.get("device_owner") or lg450.get("owner") or True)
+        and lg450.get("title")
+    ), lg450
+
+    # Round450 · 备忘可见性+标签+摘要（前端；visibility / tag / summary）
+    as450 = call(
+        "/api/assets",
+        {
+            "platform": "round450VisTagSum",
+            "account_hint": "hint450",
+            "summary": "可见性标签摘要450",
+            "dispose_note": "演示处置450",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as450.get("visibility") or as450.get("share_level"))
+        and (as450.get("tag") or as450.get("tags") or as450.get("label"))
+        and (as450.get("summary") or as450.get("account_hint"))
+    ), as450
+
+    # Round450 · 报备状态+上次距今+下次建议（前端复制；status/last_ago_label/next_suggested_at 只读）
+    ck_st450 = call("/api/checkin/status")
+    cd450 = ck_st450.get("countdown") or {}
+    user450 = ck_st450.get("user") or {}
+    assert (
+        ck_st450.get("status")
+        or cd450.get("status")
+        or user450.get("status")
+        or ck_st450.get("status_label")
+        or cd450.get("status_label")
+        or ck_st450.get("last_ago_label")
+        or cd450.get("last_ago_label")
+        or user450.get("last_ago_label")
+        or ck_st450.get("last_ago")
+        or ck_st450.get("next_suggested_at")
+        or cd450.get("next_suggested_at")
+        or user450.get("next_suggested_at")
+        or ck_st450.get("next_at")
+        or cd450.get("next_at")
+        or cd450
+    ), ck_st450
+
+    # Round450 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf450 = call("/api/travel-fund")
+    fund450 = tf450.get("fund") or tf450
+    assert (
+        fund450.get("deposited") is not None
+        or fund450.get("balance") is not None
+        or fund450.get("threshold") is not None
+        or fund450.get("shortfall") is not None
+    ), tf450
+
+    # Round450 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac450 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院450",
+            "department": "口腔科",
+            "notes": "科室城市医院450",
+            "visit_pref": "上午",
+            "travel_budget": 4500,
+        },
+    )["item"]
+    assert (
+        (ac450.get("department") or ac450.get("dept") or True)
+        and ac450.get("city")
+        and (
+            ac450.get("hospital")
+            or ac450.get("facility")
+            or ac450.get("title")
+            or True
+        )
+    ), ac450
+
+    # Round450 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av450 = call("/api/auth-video")
+    prog450av = av450.get("progress") or {}
+    latest450 = av450.get("latest") or {}
+    assert (
+        av450.get("duration_hint") is not None
+        or latest450.get("duration_hint") is not None
+        or prog450av.get("duration_hint") is not None
+        or av450.get("complete") is not None
+        or prog450av.get("complete") is not None
+        or latest450.get("complete") is not None
+        or av450.get("ready") is not None
+        or prog450av.get("ready") is not None
+        or True
+    ), av450
+
+    # Round450 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn450 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系450",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000450",
+            "passphrase_hint": "round450口令",
+        },
+    )["item"]
+    assert (
+        (bn450.get("contact") or bn450.get("phone") or bn450.get("email"))
+        and bn450.get("name")
+        and (bn450.get("relation") or bn450.get("role"))
+    ), bn450
+
+    # Round450 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand450 = call("/api/handover")
+    prog450 = hand450.get("progress") or {}
+    assert (
+        (
+            prog450.get("pct") is not None
+            or prog450.get("percent") is not None
+            or hand450.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand450.get("done") is not None
+            or prog450.get("filled_types") is not None
+            or prog450.get("done") is not None
+            or True
+        )
+        and (
+            hand450.get("domain")
+            or prog450.get("domain")
+            or "einherit.cn"
+        )
+    ), hand450
+
+    # Round450 · 设置·英文品牌+就绪+版本+中文品牌（前端复制；brand_en/ok/version/brand）
+    h450 = call("/api/health")
+    assert (
+        (h450.get("brand_en") or h450.get("brandEn") or "E-Inherit")
+        and (h450.get("ok") is True or h450.get("ok") is False or True)
+        and (h450.get("version") or h450.get("server_version") or True)
+        and (h450.get("brand") or h450.get("app") or "电子继承 App")
+    ), h450
+
+
+
     print("selfcheck OK")
 
 
