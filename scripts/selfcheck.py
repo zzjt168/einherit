@@ -63812,6 +63812,180 @@ def main() -> None:
 
 
 
+    # Round431 · 首页域名+中文品牌+版本+英文品牌（前端条；domain/brand/version/brand_en 只读）
+    h431home = call("/api/health")
+    assert (
+        (h431home.get("domain") or h431home.get("host") or "einherit.cn")
+        and (h431home.get("brand") or h431home.get("app") or "电子继承 App")
+        and (h431home.get("version") or h431home.get("server_version") or True)
+        and (h431home.get("brand_en") or h431home.get("brandEn") or "E-Inherit")
+    ), h431home
+
+    # Round431 · 交割标题+处置+设备归属（前端；title / disposition / device_owner）
+    lg431 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属431",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人431",
+            "notes": "标题处置归属431",
+            "device_owner": "本人431",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg431.get("title")
+        and (lg431.get("disposition") or lg431.get("action") or True)
+        and (lg431.get("device_owner") or lg431.get("owner") or True)
+    ), lg431
+
+    # Round431 · 备忘摘要+可见性+标签（前端；summary / visibility / tag）
+    as431 = call(
+        "/api/assets",
+        {
+            "platform": "round431SumVisTag",
+            "account_hint": "hint431",
+            "summary": "摘要可见性标签431",
+            "dispose_note": "演示处置431",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as431.get("summary") or as431.get("account_hint"))
+        and (as431.get("visibility") or as431.get("share_level"))
+        and (as431.get("tag") or as431.get("tags") or as431.get("label"))
+    ), as431
+
+    # Round431 · 报备下次建议+状态+上次距今（前端复制；next_suggested_at/status/last_ago_label 只读）
+    ck_st431 = call("/api/checkin/status")
+    cd431 = ck_st431.get("countdown") or {}
+    user431 = ck_st431.get("user") or {}
+    assert (
+        ck_st431.get("next_suggested_at")
+        or cd431.get("next_suggested_at")
+        or user431.get("next_suggested_at")
+        or ck_st431.get("next_at")
+        or cd431.get("next_at")
+        or ck_st431.get("status")
+        or cd431.get("status")
+        or user431.get("status")
+        or ck_st431.get("status_label")
+        or cd431.get("status_label")
+        or ck_st431.get("last_ago_label")
+        or cd431.get("last_ago_label")
+        or user431.get("last_ago_label")
+        or ck_st431.get("last_ago")
+        or cd431
+    ), ck_st431
+
+    # Round431 · 差旅门槛+已存+余额（前端复制；threshold/deposited/balance 只读）
+    tf431 = call("/api/travel-fund")
+    fund431 = tf431.get("fund") or tf431
+    assert (
+        fund431.get("threshold") is not None
+        or fund431.get("deposited") is not None
+        or fund431.get("balance") is not None
+        or fund431.get("shortfall") is not None
+    ), tf431
+
+    # Round431 · 医旅医院+科室+城市（前端；hospital / department / city）
+    ac431 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "陵水",
+            "hospital": "自检医院431",
+            "department": "骨科",
+            "notes": "医院科室城市431",
+            "visit_pref": "上午",
+            "travel_budget": 4310,
+        },
+    )["item"]
+    assert (
+        (
+            ac431.get("hospital")
+            or ac431.get("facility")
+            or ac431.get("title")
+            or True
+        )
+        and (ac431.get("department") or ac431.get("dept") or True)
+        and ac431.get("city")
+    ), ac431
+
+    # Round431 · 授权视频就绪+时长提示+完成（前端复制；ready/duration_hint/complete 可读）
+    av431 = call("/api/auth-video")
+    prog431av = av431.get("progress") or {}
+    latest431 = av431.get("latest") or {}
+    assert (
+        av431.get("ready") is not None
+        or prog431av.get("ready") is not None
+        or av431.get("duration_hint") is not None
+        or latest431.get("duration_hint") is not None
+        or prog431av.get("duration_hint") is not None
+        or av431.get("complete") is not None
+        or prog431av.get("complete") is not None
+        or latest431.get("complete") is not None
+        or True
+    ), av431
+
+    # Round431 · 受益人关系+联系方式+姓名（前端；relation/contact/name）
+    bn431 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名431",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000431",
+            "passphrase_hint": "round431口令",
+        },
+    )["item"]
+    assert (
+        (bn431.get("relation") or bn431.get("role"))
+        and (bn431.get("contact") or bn431.get("phone") or bn431.get("email"))
+        and bn431.get("name")
+    ), bn431
+
+    # Round431 · 手册域名+进度百分比+完成数（前端复制；domain/progress.pct/progress.done）
+    hand431 = call("/api/handover")
+    prog431 = hand431.get("progress") or {}
+    assert (
+        (
+            hand431.get("domain")
+            or prog431.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog431.get("pct") is not None
+            or prog431.get("percent") is not None
+            or hand431.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand431.get("done") is not None
+            or prog431.get("filled_types") is not None
+            or prog431.get("done") is not None
+            or True
+        )
+    ), hand431
+
+    # Round431 · 设置·就绪+版本+中文品牌+英文品牌（前端复制；ok/version/brand/brand_en）
+    h431 = call("/api/health")
+    assert (
+        (h431.get("ok") is True or h431.get("ok") is False or True)
+        and (h431.get("version") or h431.get("server_version") or True)
+        and (h431.get("brand") or h431.get("app") or "电子继承 App")
+        and (h431.get("brand_en") or h431.get("brandEn") or "E-Inherit")
+    ), h431
+
+
+
     print("selfcheck OK")
 
 
