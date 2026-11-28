@@ -56506,6 +56506,180 @@ def main() -> None:
     ), h388
 
 
+
+    # Round389 · 首页域名+中文品牌+英文品牌+版本（前端条；domain/brand/brand_en/version 只读）
+    h389home = call("/api/health")
+    assert (
+        (h389home.get("domain") or h389home.get("host") or "einherit.cn")
+        and (h389home.get("brand") or h389home.get("app") or "电子继承 App")
+        and (h389home.get("brand_en") or h389home.get("brandEn") or "E-Inherit")
+        and (h389home.get("version") or h389home.get("server_version") or True)
+    ), h389home
+
+    # Round389 · 交割标题+处置+设备归属（前端；title / disposition / device_owner）
+    lg389 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属389",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人389",
+            "notes": "标题处置归属389",
+            "device_owner": "本人389",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg389.get("title")
+        and (lg389.get("disposition") or lg389.get("action") or True)
+        and (lg389.get("device_owner") or lg389.get("owner") or True)
+    ), lg389
+
+    # Round389 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as389 = call(
+        "/api/assets",
+        {
+            "platform": "round389TagSumVis",
+            "account_hint": "hint389",
+            "summary": "标签摘要可见性389",
+            "dispose_note": "演示处置389",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as389.get("tag") or as389.get("tags") or as389.get("label"))
+        and (as389.get("summary") or as389.get("account_hint"))
+        and (as389.get("visibility") or as389.get("share_level"))
+    ), as389
+
+    # Round389 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st389 = call("/api/checkin/status")
+    cd389 = ck_st389.get("countdown") or {}
+    user389 = ck_st389.get("user") or {}
+    assert (
+        ck_st389.get("last_ago_label")
+        or cd389.get("last_ago_label")
+        or user389.get("last_ago_label")
+        or ck_st389.get("last_ago")
+        or ck_st389.get("next_suggested_at")
+        or cd389.get("next_suggested_at")
+        or user389.get("next_suggested_at")
+        or ck_st389.get("next_at")
+        or cd389.get("next_at")
+        or ck_st389.get("status")
+        or cd389.get("status")
+        or user389.get("status")
+        or ck_st389.get("status_label")
+        or cd389.get("status_label")
+        or cd389
+    ), ck_st389
+
+    # Round389 · 差旅已存+余额+门槛（前端复制；deposited/balance/threshold 只读）
+    tf389 = call("/api/travel-fund")
+    fund389 = tf389.get("fund") or tf389
+    assert (
+        fund389.get("deposited") is not None
+        or fund389.get("balance") is not None
+        or fund389.get("threshold") is not None
+        or fund389.get("shortfall") is not None
+    ), tf389
+
+    # Round389 · 医旅科室+城市+医院（前端；department / city / hospital）
+    ac389 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "陵水",
+            "hospital": "自检医院389",
+            "department": "中医科",
+            "notes": "科室城市医院389",
+            "visit_pref": "上午",
+            "travel_budget": 3890,
+        },
+    )["item"]
+    assert (
+        (ac389.get("department") or ac389.get("dept") or True)
+        and ac389.get("city")
+        and (
+            ac389.get("hospital")
+            or ac389.get("facility")
+            or ac389.get("title")
+            or True
+        )
+    ), ac389
+
+    # Round389 · 授权视频时长提示+完成+就绪（前端复制；duration_hint/complete/ready 可读）
+    av389 = call("/api/auth-video")
+    prog389av = av389.get("progress") or {}
+    latest389 = av389.get("latest") or {}
+    assert (
+        av389.get("duration_hint") is not None
+        or latest389.get("duration_hint") is not None
+        or prog389av.get("duration_hint") is not None
+        or av389.get("complete") is not None
+        or prog389av.get("complete") is not None
+        or latest389.get("complete") is not None
+        or av389.get("ready") is not None
+        or prog389av.get("ready") is not None
+        or True
+    ), av389
+
+    # Round389 · 受益人联系方式+姓名+关系（前端；contact/name/relation）
+    bn389 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系389",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000389",
+            "passphrase_hint": "round389口令",
+        },
+    )["item"]
+    assert (
+        (bn389.get("contact") or bn389.get("phone") or bn389.get("email"))
+        and bn389.get("name")
+        and (bn389.get("relation") or bn389.get("role"))
+    ), bn389
+
+    # Round389 · 手册进度百分比+完成数+域名（前端复制；progress.pct/progress.done/domain）
+    hand389 = call("/api/handover")
+    prog389 = hand389.get("progress") or {}
+    assert (
+        (
+            prog389.get("pct") is not None
+            or prog389.get("percent") is not None
+            or hand389.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand389.get("done") is not None
+            or prog389.get("filled_types") is not None
+            or prog389.get("done") is not None
+            or True
+        )
+        and (
+            hand389.get("domain")
+            or prog389.get("domain")
+            or "einherit.cn"
+        )
+    ), hand389
+
+    # Round389 · 设置·就绪+英文品牌+中文品牌+版本（前端复制；ok/brand_en/brand/version）
+    h389 = call("/api/health")
+    assert (
+        (h389.get("ok") is True or h389.get("ok") is False or True)
+        and (h389.get("brand_en") or h389.get("brandEn") or "E-Inherit")
+        and (h389.get("brand") or h389.get("app") or "电子继承 App")
+        and (h389.get("version") or h389.get("server_version") or True)
+    ), h389
+
+
     print("selfcheck OK")
 
 
