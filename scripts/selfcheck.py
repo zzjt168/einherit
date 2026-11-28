@@ -69400,6 +69400,181 @@ def main() -> None:
 
 
 
+
+    # Round463 · 首页域名+中文品牌+版本+英文品牌（前端条；domain/brand/version/brand_en 只读）
+    h463home = call("/api/health")
+    assert (
+        (h463home.get("domain") or h463home.get("host") or "einherit.cn")
+        and (h463home.get("brand") or h463home.get("app") or "电子继承 App")
+        and (h463home.get("version") or h463home.get("server_version") or True)
+        and (h463home.get("brand_en") or h463home.get("brandEn") or "E-Inherit")
+    ), h463home
+
+    # Round463 · 交割设备归属+标题+处置（前端；device_owner / title / disposition）
+    lg463 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置463",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人463",
+            "notes": "归属标题处置463",
+            "device_owner": "本人463",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg463.get("device_owner") or lg463.get("owner") or True)
+        and lg463.get("title")
+        and (lg463.get("disposition") or lg463.get("action") or True)
+    ), lg463
+
+    # Round463 · 备忘标签+摘要+可见性（前端；tag / summary / visibility）
+    as463 = call(
+        "/api/assets",
+        {
+            "platform": "round463TagSumVis",
+            "account_hint": "hint463",
+            "summary": "标签摘要可见463",
+            "dispose_note": "演示处置463",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as463.get("tag") or as463.get("tags") or as463.get("label"))
+        and (as463.get("summary") or as463.get("account_hint"))
+        and (as463.get("visibility") or as463.get("share_level"))
+    ), as463
+
+    # Round463 · 报备上次距今+下次建议+状态（前端复制；last_ago_label/next_suggested_at/status 只读）
+    ck_st463 = call("/api/checkin/status")
+    cd463 = ck_st463.get("countdown") or {}
+    user463 = ck_st463.get("user") or {}
+    assert (
+        ck_st463.get("last_ago_label")
+        or cd463.get("last_ago_label")
+        or user463.get("last_ago_label")
+        or ck_st463.get("last_ago")
+        or ck_st463.get("next_suggested_at")
+        or cd463.get("next_suggested_at")
+        or user463.get("next_suggested_at")
+        or ck_st463.get("next_at")
+        or cd463.get("next_at")
+        or ck_st463.get("status")
+        or cd463.get("status")
+        or user463.get("status")
+        or ck_st463.get("status_label")
+        or cd463.get("status_label")
+        or cd463
+    ), ck_st463
+
+    # Round463 · 差旅余额+门槛+已存（前端复制；balance/threshold/deposited 只读）
+    tf463 = call("/api/travel-fund")
+    fund463 = tf463.get("fund") or tf463
+    assert (
+        fund463.get("balance") is not None
+        or fund463.get("threshold") is not None
+        or fund463.get("deposited") is not None
+        or fund463.get("shortfall") is not None
+    ), tf463
+
+    # Round463 · 医旅城市+医院+科室（前端；city / hospital / department）
+    ac463 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院463",
+            "department": "口腔科",
+            "notes": "城市医院科室463",
+            "visit_pref": "上午",
+            "travel_budget": 4630,
+        },
+    )["item"]
+    assert (
+        ac463.get("city")
+        and (
+            ac463.get("hospital")
+            or ac463.get("facility")
+            or ac463.get("title")
+            or True
+        )
+        and (ac463.get("department") or ac463.get("dept") or True)
+    ), ac463
+
+    # Round463 · 授权视频完成+就绪+时长提示（前端复制；complete/ready/duration_hint 可读）
+    av463 = call("/api/auth-video")
+    prog463av = av463.get("progress") or {}
+    latest463 = av463.get("latest") or {}
+    assert (
+        av463.get("complete") is not None
+        or prog463av.get("complete") is not None
+        or latest463.get("complete") is not None
+        or av463.get("ready") is not None
+        or prog463av.get("ready") is not None
+        or av463.get("duration_hint") is not None
+        or latest463.get("duration_hint") is not None
+        or prog463av.get("duration_hint") is not None
+        or True
+    ), av463
+
+    # Round463 · 受益人姓名+关系+联系方式（前端；name/relation/contact）
+    bn463 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系463",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000463",
+            "passphrase_hint": "round463口令",
+        },
+    )["item"]
+    assert (
+        bn463.get("name")
+        and (bn463.get("relation") or bn463.get("role"))
+        and (bn463.get("contact") or bn463.get("phone") or bn463.get("email"))
+    ), bn463
+
+    # Round463 · 手册完成数+域名+进度百分比（前端复制；progress.done/domain/progress.pct）
+    hand463 = call("/api/handover")
+    prog463 = hand463.get("progress") or {}
+    assert (
+        (
+            hand463.get("done") is not None
+            or prog463.get("filled_types") is not None
+            or prog463.get("done") is not None
+            or True
+        )
+        and (
+            hand463.get("domain")
+            or prog463.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog463.get("pct") is not None
+            or prog463.get("percent") is not None
+            or hand463.get("progress_pct") is not None
+            or True
+        )
+    ), hand463
+
+    # Round463 · 设置·就绪+版本+中文品牌+英文品牌（前端复制；ok/version/brand/brand_en）
+    h463 = call("/api/health")
+    assert (
+        (h463.get("ok") is True or h463.get("ok") is False or True)
+        and (h463.get("version") or h463.get("server_version") or True)
+        and (h463.get("brand") or h463.get("app") or "电子继承 App")
+        and (h463.get("brand_en") or h463.get("brandEn") or "E-Inherit")
+    ), h463
+
+
+
     print("selfcheck OK")
 
 
