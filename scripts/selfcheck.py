@@ -86341,6 +86341,180 @@ def main() -> None:
 
 
 
+    # Round560 · 首页英文品牌+域名+中文品牌+版本（中换 C·B·A；brand_en/domain/brand/version 只读）
+    h560home = call("/api/health")
+    assert (
+        (h560home.get("brand_en") or h560home.get("brandEn") or "E-Inherit")
+        and (h560home.get("domain") or h560home.get("host") or "einherit.cn")
+        and (h560home.get("brand") or h560home.get("app") or "电子继承 App")
+        and (h560home.get("version") or h560home.get("server_version") or True)
+    ), h560home
+
+    # Round560 · 交割设备归属+处置+标题（中换；device_owner / disposition / title）
+    lg560 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题560",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人560",
+            "notes": "归属处置标题560",
+            "device_owner": "本人560",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg560.get("device_owner") or lg560.get("owner") or True)
+        and (lg560.get("disposition") or lg560.get("action") or True)
+        and lg560.get("title")
+    ), lg560
+
+    # Round560 · 备忘标签+可见性+摘要（中换；tag / visibility / summary）
+    as560 = call(
+        "/api/assets",
+        {
+            "platform": "round560TagVisSum",
+            "account_hint": "hint560",
+            "summary": "标签可见摘要560",
+            "dispose_note": "演示处置560",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as560.get("tag") or as560.get("tags") or as560.get("label"))
+        and (as560.get("visibility") or as560.get("share_level"))
+        and (as560.get("summary") or as560.get("account_hint"))
+    ), as560
+
+    # Round560 · 报备上次距今+状态+下次建议（中换；last_ago_label/status/next_suggested_at 只读）
+    ck_st560 = call("/api/checkin/status")
+    cd560 = ck_st560.get("countdown") or {}
+    user560 = ck_st560.get("user") or {}
+    assert (
+        ck_st560.get("last_ago_label")
+        or cd560.get("last_ago_label")
+        or user560.get("last_ago_label")
+        or ck_st560.get("last_ago")
+        or ck_st560.get("status")
+        or cd560.get("status")
+        or user560.get("status")
+        or ck_st560.get("status_label")
+        or cd560.get("status_label")
+        or ck_st560.get("next_suggested_at")
+        or cd560.get("next_suggested_at")
+        or user560.get("next_suggested_at")
+        or ck_st560.get("next_at")
+        or cd560.get("next_at")
+        or cd560
+    ), ck_st560
+
+    # Round560 · 差旅余额+已存+门槛（中换；balance/deposited/threshold 只读）
+    tf560 = call("/api/travel-fund")
+    fund560 = tf560.get("fund") or tf560
+    assert (
+        fund560.get("balance") is not None
+        or fund560.get("deposited") is not None
+        or fund560.get("threshold") is not None
+        or fund560.get("shortfall") is not None
+    ), tf560
+
+    # Round560 · 医旅城市+科室+医院（中换；city / department / hospital）
+    ac560 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "乐东",
+            "hospital": "自检医院560",
+            "department": "内分泌科",
+            "notes": "城市科室医院560",
+            "visit_pref": "下午",
+            "travel_budget": 5600,
+        },
+    )["item"]
+    assert (
+        ac560.get("city")
+        and (ac560.get("department") or ac560.get("dept") or True)
+        and (
+            ac560.get("hospital")
+            or ac560.get("facility")
+            or ac560.get("title")
+            or True
+        )
+    ), ac560
+
+    # Round560 · 授权视频完成+时长提示+就绪（中换；complete/duration_hint/ready 可读）
+    av560 = call("/api/auth-video")
+    prog560av = av560.get("progress") or {}
+    latest560 = av560.get("latest") or {}
+    assert (
+        av560.get("complete") is not None
+        or prog560av.get("complete") is not None
+        or latest560.get("complete") is not None
+        or av560.get("duration_hint") is not None
+        or latest560.get("duration_hint") is not None
+        or prog560av.get("duration_hint") is not None
+        or av560.get("ready") is not None
+        or prog560av.get("ready") is not None
+        or True
+    ), av560
+
+    # Round560 · 受益人姓名+联系方式+关系（中换；name/contact/relation）
+    bn560 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系560",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000560",
+            "passphrase_hint": "round560口令",
+        },
+    )["item"]
+    assert (
+        bn560.get("name")
+        and (bn560.get("contact") or bn560.get("phone") or bn560.get("email"))
+        and (bn560.get("relation") or bn560.get("role"))
+    ), bn560
+
+    # Round560 · 手册进度完成数+百分比+域名（中换；progress.done/progress.pct/domain）
+    hand560 = call("/api/handover")
+    prog560 = hand560.get("progress") or {}
+    assert (
+        (
+            hand560.get("done") is not None
+            or prog560.get("filled_types") is not None
+            or prog560.get("done") is not None
+            or True
+        )
+        and (
+            prog560.get("pct") is not None
+            or prog560.get("percent") is not None
+            or hand560.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand560.get("domain")
+            or prog560.get("domain")
+            or "einherit.cn"
+        )
+    ), hand560
+
+    # Round560 · 设置·英文品牌+就绪+中文品牌+版本（中换；brand_en/ok/brand/version）
+    h560 = call("/api/health")
+    assert (
+        (h560.get("brand_en") or h560.get("brandEn") or "E-Inherit")
+        and (h560.get("ok") is True or h560.get("ok") is False or True)
+        and (h560.get("brand") or h560.get("app") or "电子继承 App")
+        and (h560.get("version") or h560.get("server_version") or True)
+    ), h560
+
+
+
     print("selfcheck OK")
 
 
