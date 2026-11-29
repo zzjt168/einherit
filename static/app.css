@@ -20648,3 +20648,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandEnOkBrandVersionR570CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round571 左旋：域名·中文·版本·英文 / 处置标题归属 / 可见摘要标签 / 状态下次距今 / 已存门槛余额 —— */
+#homeDomainBrandVersionBrandEnCalmBarR571,
+#checkinStatusNextSuggestedLastAgoPlainR571CopyCard,
+#travelDepositedThresholdBalancePlainR571CopyCard,
+#avDurationHintReadyCompleteCopyR571Card,
+#handProgressPctDomainDoneCopyR571Card,
+#settingsOkBrandVersionBrandEnR571CopyCard {
+  letter-spacing: 0.01em;
+}
