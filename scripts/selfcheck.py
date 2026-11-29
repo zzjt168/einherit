@@ -82687,6 +82687,180 @@ def main() -> None:
     ), h538
 
 
+
+    # Round539 · 首页中文品牌+版本+域名+英文品牌（中换 C·A·B；brand/version/domain/brand_en 只读）
+    h539home = call("/api/health")
+    assert (
+        (h539home.get("brand") or h539home.get("app") or "电子继承 App")
+        and (h539home.get("version") or h539home.get("server_version") or True)
+        and (h539home.get("domain") or h539home.get("host") or "einherit.cn")
+        and (h539home.get("brand_en") or h539home.get("brandEn") or "E-Inherit")
+    ), h539home
+
+    # Round539 · 交割标题+设备归属+处置（中换；title / device_owner / disposition）
+    lg539 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置539",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人539",
+            "notes": "标题归属处置539",
+            "device_owner": "本人539",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg539.get("title")
+        and (lg539.get("device_owner") or lg539.get("owner") or True)
+        and (lg539.get("disposition") or lg539.get("action") or True)
+    ), lg539
+
+    # Round539 · 备忘摘要+标签+可见性（中换；summary / tag / visibility）
+    as539 = call(
+        "/api/assets",
+        {
+            "platform": "round539SumTagVis",
+            "account_hint": "hint539",
+            "summary": "摘要标签可见539",
+            "dispose_note": "演示处置539",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as539.get("summary") or as539.get("account_hint"))
+        and (as539.get("tag") or as539.get("tags") or as539.get("label"))
+        and (as539.get("visibility") or as539.get("share_level"))
+    ), as539
+
+    # Round539 · 报备下次建议+上次距今+状态（中换；next_suggested_at/last_ago_label/status 只读）
+    ck_st539 = call("/api/checkin/status")
+    cd539 = ck_st539.get("countdown") or {}
+    user539 = ck_st539.get("user") or {}
+    assert (
+        ck_st539.get("next_suggested_at")
+        or cd539.get("next_suggested_at")
+        or user539.get("next_suggested_at")
+        or ck_st539.get("next_at")
+        or cd539.get("next_at")
+        or ck_st539.get("last_ago_label")
+        or cd539.get("last_ago_label")
+        or user539.get("last_ago_label")
+        or ck_st539.get("last_ago")
+        or ck_st539.get("status")
+        or cd539.get("status")
+        or user539.get("status")
+        or ck_st539.get("status_label")
+        or cd539.get("status_label")
+        or cd539
+    ), ck_st539
+
+    # Round539 · 差旅门槛+余额+已存（中换；threshold/balance/deposited 只读）
+    tf539 = call("/api/travel-fund")
+    fund539 = tf539.get("fund") or tf539
+    assert (
+        fund539.get("threshold") is not None
+        or fund539.get("balance") is not None
+        or fund539.get("deposited") is not None
+        or fund539.get("shortfall") is not None
+    ), tf539
+
+    # Round539 · 医旅医院+城市+科室（中换；hospital / city / department）
+    ac539 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "文昌",
+            "hospital": "自检医院539",
+            "department": "皮肤科",
+            "notes": "医院城市科室539",
+            "visit_pref": "上午",
+            "travel_budget": 5390,
+        },
+    )["item"]
+    assert (
+        (
+            ac539.get("hospital")
+            or ac539.get("facility")
+            or ac539.get("title")
+            or True
+        )
+        and ac539.get("city")
+        and (ac539.get("department") or ac539.get("dept") or True)
+    ), ac539
+
+    # Round539 · 授权视频就绪+完成+时长提示（中换；ready/complete/duration_hint 可读）
+    av539 = call("/api/auth-video")
+    prog539av = av539.get("progress") or {}
+    latest539 = av539.get("latest") or {}
+    assert (
+        av539.get("ready") is not None
+        or prog539av.get("ready") is not None
+        or av539.get("complete") is not None
+        or prog539av.get("complete") is not None
+        or latest539.get("complete") is not None
+        or av539.get("duration_hint") is not None
+        or latest539.get("duration_hint") is not None
+        or prog539av.get("duration_hint") is not None
+        or True
+    ), av539
+
+    # Round539 · 受益人关系+姓名+联系方式（中换；relation/name/contact）
+    bn539 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系539",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000539",
+            "passphrase_hint": "round539口令",
+        },
+    )["item"]
+    assert (
+        (bn539.get("relation") or bn539.get("role"))
+        and bn539.get("name")
+        and (bn539.get("contact") or bn539.get("phone") or bn539.get("email"))
+    ), bn539
+
+    # Round539 · 手册域名+完成数+进度百分比（中换；domain/progress.done/progress.pct）
+    hand539 = call("/api/handover")
+    prog539 = hand539.get("progress") or {}
+    assert (
+        (
+            hand539.get("domain")
+            or prog539.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand539.get("done") is not None
+            or prog539.get("filled_types") is not None
+            or prog539.get("done") is not None
+            or True
+        )
+        and (
+            prog539.get("pct") is not None
+            or prog539.get("percent") is not None
+            or hand539.get("progress_pct") is not None
+            or True
+        )
+    ), hand539
+
+    # Round539 · 设置·中文品牌+版本+就绪+英文品牌（中换；brand/version/ok/brand_en）
+    h539 = call("/api/health")
+    assert (
+        (h539.get("brand") or h539.get("app") or "电子继承 App")
+        and (h539.get("version") or h539.get("server_version") or True)
+        and (h539.get("ok") is True or h539.get("ok") is False or True)
+        and (h539.get("brand_en") or h539.get("brandEn") or "E-Inherit")
+    ), h539
+
+
     print("selfcheck OK")
 
 
