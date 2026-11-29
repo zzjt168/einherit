@@ -21104,3 +21104,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandVersionOkBrandEnR619CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round620 中换 C·B·A：版本·域名·中文·英文 / 标题归属处置 / 摘要标签可见 / 下次上次状态 / 门槛余额已存 —— */
+#homeVersionDomainBrandBrandEnCalmBarR620,
+#checkinNextSuggestedLastAgoStatusPlainR620CopyCard,
+#travelThresholdBalanceDepositedPlainR620CopyCard,
+#avReadyCompleteDurationHintCopyR620Card,
+#handDomainDoneProgressPctCopyR620Card,
+#settingsOkVersionBrandBrandEnR620CopyCard {
+  letter-spacing: 0.01em;
+}
