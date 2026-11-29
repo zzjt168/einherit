@@ -21264,3 +21264,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsOkVersionBrandBrandEnR635CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round636 左旋：域名·中文·英文·版本 / 标题处置归属 / 摘要可见标签 / 下次状态上次 / 门槛已存余额 —— */
+#homeDomainBrandBrandEnVersionCalmBarR636,
+#checkinNextSuggestedStatusLastAgoPlainR636CopyCard,
+#travelThresholdDepositedBalancePlainR636CopyCard,
+#avReadyDurationHintCompleteCopyR636Card,
+#handProgressDomainPctDoneCopyR636Card,
+#settingsVersionBrandBrandEnOkR636CopyCard {
+  letter-spacing: 0.01em;
+}
