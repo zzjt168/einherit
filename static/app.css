@@ -20964,3 +20964,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandOkVersionBrandEnR605CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round606 左旋：版本·域名·英文·中文 / 标题处置归属 / 摘要可见标签 / 下次状态距今 / 门槛已存余额 —— */
+#homeVersionDomainBrandEnBrandCalmBarR606,
+#checkinNextSuggestedStatusLastAgoPlainR606CopyCard,
+#travelThresholdDepositedBalancePlainR606CopyCard,
+#avReadyDurationHintCompleteCopyR606Card,
+#handDomainProgressPctDoneCopyR606Card,
+#settingsOkVersionBrandEnBrandR606CopyCard {
+  letter-spacing: 0.01em;
+}
