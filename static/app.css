@@ -20008,3 +20008,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandVersionOkBrandEnR504CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round505 中换 C·B·A：英文·域名·中文·版本 / 处置标题归属 / 可见摘要标签 / 状态下次距今 / 已存门槛余额 —— */
+#homeBrandEnDomainBrandVersionCalmBarR505,
+#checkinStatusNextSuggestedLastAgoPlainR505CopyCard,
+#travelDepositedThresholdBalancePlainR505CopyCard,
+#avDurationHintReadyCompleteCopyR505Card,
+#handProgressPctDomainDoneCopyR505Card,
+#settingsBrandEnOkBrandVersionR505CopyCard {
+  letter-spacing: 0.01em;
+}
