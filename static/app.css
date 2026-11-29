@@ -20729,3 +20729,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsVersionBrandEnOkBrandR579CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round580 中换 C·B·A：域名·版本·英文·中文 / 处置标题归属 / 可见摘要标签 / 状态下次距今 / 已存门槛余额 —— */
+#homeDomainVersionBrandEnBrandCalmBarR580,
+#checkinStatusNextSuggestedLastAgoPlainR580CopyCard,
+#travelDepositedThresholdBalancePlainR580CopyCard,
+#avDurationHintReadyCompleteCopyR580Card,
+#handProgressPctDomainDoneCopyR580Card,
+#settingsVersionOkBrandEnBrandR580CopyCard {
+  letter-spacing: 0.01em;
+}
