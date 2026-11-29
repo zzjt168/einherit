@@ -20891,3 +20891,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsOkBrandBrandEnVersionR597CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round598 中换 B·A·C：中文·版本·英文·域名 / 归属标题处置 / 标签摘要可见 / 距今下次状态 / 余额门槛已存 —— */
+#homeBrandVersionBrandEnDomainCalmBarR598,
+#checkinLastAgoNextSuggestedStatusPlainR598CopyCard,
+#travelBalanceThresholdDepositedPlainR598CopyCard,
+#avCompleteReadyDurationHintCopyR598Card,
+#handDoneDomainProgressPctCopyR598Card,
+#settingsBrandOkBrandEnVersionR598CopyCard {
+  letter-spacing: 0.01em;
+}
