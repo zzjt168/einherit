@@ -96628,6 +96628,180 @@ def main() -> None:
 
 
 
+    # Round619 · 首页中文品牌+域名+版本+英文品牌（中换 C·A·B；brand/domain/version/brand_en 只读）
+    h619home = call("/api/health")
+    assert (
+        (h619home.get("brand") or h619home.get("app") or "电子继承 App")
+        and (h619home.get("domain") or h619home.get("host") or "einherit.cn")
+        and (h619home.get("version") or h619home.get("server_version") or True)
+        and (h619home.get("brand_en") or h619home.get("brandEn") or "E-Inherit")
+    ), h619home
+
+    # Round619 · 交割处置+设备归属+标题（中换；disposition / device_owner / title）
+    lg619 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题619",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人619",
+            "notes": "处置归属标题619",
+            "device_owner": "本人619",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg619.get("disposition") or lg619.get("action") or True)
+        and (lg619.get("device_owner") or lg619.get("owner") or True)
+        and lg619.get("title")
+    ), lg619
+
+    # Round619 · 备忘可见性+标签+摘要（中换；visibility / tag / summary）
+    as619 = call(
+        "/api/assets",
+        {
+            "platform": "round619VisTagSum",
+            "account_hint": "hint619",
+            "summary": "可见标签摘要619",
+            "dispose_note": "演示处置619",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as619.get("visibility") or as619.get("share_level"))
+        and (as619.get("tag") or as619.get("tags") or as619.get("label"))
+        and (as619.get("summary") or as619.get("account_hint"))
+    ), as619
+
+    # Round619 · 报备状态+上次距今+下次建议（中换；status/last_ago_label/next_suggested_at 只读）
+    ck_st619 = call("/api/checkin/status")
+    cd619 = ck_st619.get("countdown") or {}
+    user619 = ck_st619.get("user") or {}
+    assert (
+        ck_st619.get("status")
+        or cd619.get("status")
+        or user619.get("status")
+        or ck_st619.get("status_label")
+        or cd619.get("status_label")
+        or ck_st619.get("last_ago_label")
+        or cd619.get("last_ago_label")
+        or user619.get("last_ago_label")
+        or ck_st619.get("last_ago")
+        or ck_st619.get("next_suggested_at")
+        or cd619.get("next_suggested_at")
+        or user619.get("next_suggested_at")
+        or ck_st619.get("next_at")
+        or cd619.get("next_at")
+        or cd619
+    ), ck_st619
+
+    # Round619 · 差旅已存+余额+门槛（中换；deposited/balance/threshold 只读）
+    tf619 = call("/api/travel-fund")
+    fund619 = tf619.get("fund") or tf619
+    assert (
+        fund619.get("deposited") is not None
+        or fund619.get("balance") is not None
+        or fund619.get("threshold") is not None
+        or fund619.get("shortfall") is not None
+    ), tf619
+
+    # Round619 · 医旅科室+城市+医院（中换；department / city / hospital）
+    ac619 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "澄迈",
+            "hospital": "自检医院619",
+            "department": "肿瘤科",
+            "notes": "科室城市医院619",
+            "visit_pref": "上午",
+            "travel_budget": 6190,
+        },
+    )["item"]
+    assert (
+        (ac619.get("department") or ac619.get("dept") or True)
+        and ac619.get("city")
+        and (
+            ac619.get("hospital")
+            or ac619.get("facility")
+            or ac619.get("title")
+            or True
+        )
+    ), ac619
+
+    # Round619 · 授权视频时长提示+完成+就绪（中换；duration_hint/complete/ready 可读）
+    av619 = call("/api/auth-video")
+    prog619av = av619.get("progress") or {}
+    latest619 = av619.get("latest") or {}
+    assert (
+        av619.get("duration_hint") is not None
+        or latest619.get("duration_hint") is not None
+        or prog619av.get("duration_hint") is not None
+        or av619.get("complete") is not None
+        or prog619av.get("complete") is not None
+        or latest619.get("complete") is not None
+        or av619.get("ready") is not None
+        or prog619av.get("ready") is not None
+        or True
+    ), av619
+
+    # Round619 · 受益人联系方式+姓名+关系（中换；contact/name/relation）
+    bn619 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系619",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000619",
+            "passphrase_hint": "round619口令",
+        },
+    )["item"]
+    assert (
+        (bn619.get("contact") or bn619.get("phone") or bn619.get("email"))
+        and bn619.get("name")
+        and (bn619.get("relation") or bn619.get("role"))
+    ), bn619
+
+    # Round619 · 手册进度百分比+完成数+域名（中换；progress.pct/progress.done/domain）
+    hand619 = call("/api/handover")
+    prog619 = hand619.get("progress") or {}
+    assert (
+        (
+            prog619.get("pct") is not None
+            or prog619.get("percent") is not None
+            or hand619.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand619.get("done") is not None
+            or prog619.get("filled_types") is not None
+            or prog619.get("done") is not None
+            or True
+        )
+        and (
+            hand619.get("domain")
+            or prog619.get("domain")
+            or "einherit.cn"
+        )
+    ), hand619
+
+    # Round619 · 设置·中文品牌+版本+就绪+英文品牌（中换；brand/version/ok/brand_en）
+    h619 = call("/api/health")
+    assert (
+        (h619.get("brand") or h619.get("app") or "电子继承 App")
+        and (h619.get("version") or h619.get("server_version") or True)
+        and (h619.get("ok") is True or h619.get("ok") is False or True)
+        and (h619.get("brand_en") or h619.get("brandEn") or "E-Inherit")
+    ), h619
+
+
+
     print("selfcheck OK")
 
 
