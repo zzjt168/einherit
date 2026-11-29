@@ -20502,3 +20502,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandVersionOkBrandEnR554CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round555 中换 C·B·A：英文·域名·中文·版本 / 归属处置标题 / 标签可见摘要 / 距今状态下次 / 余额已存门槛 —— */
+#homeBrandEnDomainBrandVersionCalmBarR555,
+#checkinLastAgoStatusNextSuggestedPlainR555CopyCard,
+#travelBalanceDepositedThresholdPlainR555CopyCard,
+#avCompleteDurationHintReadyCopyR555Card,
+#handDoneProgressPctDomainCopyR555Card,
+#settingsBrandEnOkBrandVersionR555CopyCard {
+  letter-spacing: 0.01em;
+}
