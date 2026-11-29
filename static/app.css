@@ -20837,3 +20837,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsOkVersionBrandEnBrandR591CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round592 中换 A·C·B：版本·英文·域名·中文 / 标题处置归属 / 摘要可见标签 / 下次状态距今 / 门槛已存余额 —— */
+#homeVersionBrandEnDomainBrandCalmBarR592,
+#checkinNextSuggestedStatusLastAgoPlainR592CopyCard,
+#travelThresholdDepositedBalancePlainR592CopyCard,
+#avReadyDurationHintCompleteCopyR592Card,
+#handDomainProgressPctDoneCopyR592Card,
+#settingsOkBrandEnVersionBrandR592CopyCard {
+  letter-spacing: 0.01em;
+}
