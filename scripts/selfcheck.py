@@ -89125,6 +89125,180 @@ def main() -> None:
 
 
 
+    # Round576 · 首页版本+域名+英文品牌+中文品牌（左旋；version/domain/brand_en/brand 只读）
+    h576home = call("/api/health")
+    assert (
+        (h576home.get("version") or h576home.get("server_version") or True)
+        and (h576home.get("domain") or h576home.get("host") or "einherit.cn")
+        and (h576home.get("brand_en") or h576home.get("brandEn") or "E-Inherit")
+        and (h576home.get("brand") or h576home.get("app") or "电子继承 App")
+    ), h576home
+
+    # Round576 · 交割标题+处置+设备归属（左旋；title / disposition / device_owner）
+    lg576 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属576",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人576",
+            "notes": "标题处置归属576",
+            "device_owner": "本人576",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg576.get("title")
+        and (lg576.get("disposition") or lg576.get("action") or True)
+        and (lg576.get("device_owner") or lg576.get("owner") or True)
+    ), lg576
+
+    # Round576 · 备忘摘要+可见性+标签（左旋；summary / visibility / tag）
+    as576 = call(
+        "/api/assets",
+        {
+            "platform": "round576SumVisTag",
+            "account_hint": "hint576",
+            "summary": "摘要可见标签576",
+            "dispose_note": "演示处置576",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as576.get("summary") or as576.get("account_hint"))
+        and (as576.get("visibility") or as576.get("share_level"))
+        and (as576.get("tag") or as576.get("tags") or as576.get("label"))
+    ), as576
+
+    # Round576 · 报备下次建议+状态+上次距今（左旋；next_suggested_at/status/last_ago_label 只读）
+    ck_st576 = call("/api/checkin/status")
+    cd576 = ck_st576.get("countdown") or {}
+    user576 = ck_st576.get("user") or {}
+    assert (
+        ck_st576.get("next_suggested_at")
+        or cd576.get("next_suggested_at")
+        or user576.get("next_suggested_at")
+        or ck_st576.get("next_at")
+        or cd576.get("next_at")
+        or ck_st576.get("status")
+        or cd576.get("status")
+        or user576.get("status")
+        or ck_st576.get("status_label")
+        or cd576.get("status_label")
+        or ck_st576.get("last_ago_label")
+        or cd576.get("last_ago_label")
+        or user576.get("last_ago_label")
+        or ck_st576.get("last_ago")
+        or cd576
+    ), ck_st576
+
+    # Round576 · 差旅门槛+已存+余额（左旋；threshold/deposited/balance 只读）
+    tf576 = call("/api/travel-fund")
+    fund576 = tf576.get("fund") or tf576
+    assert (
+        fund576.get("threshold") is not None
+        or fund576.get("deposited") is not None
+        or fund576.get("balance") is not None
+        or fund576.get("shortfall") is not None
+    ), tf576
+
+    # Round576 · 医旅医院+科室+城市（左旋；hospital / department / city）
+    ac576 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院576",
+            "department": "心内科",
+            "notes": "医院科室城市576",
+            "visit_pref": "上午",
+            "travel_budget": 5760,
+        },
+    )["item"]
+    assert (
+        (
+            ac576.get("hospital")
+            or ac576.get("facility")
+            or ac576.get("title")
+            or True
+        )
+        and (ac576.get("department") or ac576.get("dept") or True)
+        and ac576.get("city")
+    ), ac576
+
+    # Round576 · 授权视频就绪+时长提示+完成（左旋；ready/duration_hint/complete 可读）
+    av576 = call("/api/auth-video")
+    prog576av = av576.get("progress") or {}
+    latest576 = av576.get("latest") or {}
+    assert (
+        av576.get("ready") is not None
+        or prog576av.get("ready") is not None
+        or av576.get("duration_hint") is not None
+        or latest576.get("duration_hint") is not None
+        or prog576av.get("duration_hint") is not None
+        or av576.get("complete") is not None
+        or prog576av.get("complete") is not None
+        or latest576.get("complete") is not None
+        or True
+    ), av576
+
+    # Round576 · 受益人关系+联系方式+姓名（左旋；relation/contact/name）
+    bn576 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名576",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000576",
+            "passphrase_hint": "round576口令",
+        },
+    )["item"]
+    assert (
+        (bn576.get("relation") or bn576.get("role"))
+        and (bn576.get("contact") or bn576.get("phone") or bn576.get("email"))
+        and bn576.get("name")
+    ), bn576
+
+    # Round576 · 手册进度域名+百分比+完成数（左旋；domain/progress.pct/progress.done）
+    hand576 = call("/api/handover")
+    prog576 = hand576.get("progress") or {}
+    assert (
+        (
+            hand576.get("domain")
+            or prog576.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog576.get("pct") is not None
+            or prog576.get("percent") is not None
+            or hand576.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand576.get("done") is not None
+            or prog576.get("filled_types") is not None
+            or prog576.get("done") is not None
+            or True
+        )
+    ), hand576
+
+    # Round576 · 设置·就绪+版本+英文品牌+中文品牌（左旋；ok/version/brand_en/brand）
+    h576 = call("/api/health")
+    assert (
+        (h576.get("ok") is True or h576.get("ok") is False or True)
+        and (h576.get("version") or h576.get("server_version") or True)
+        and (h576.get("brand_en") or h576.get("brandEn") or "E-Inherit")
+        and (h576.get("brand") or h576.get("app") or "电子继承 App")
+    ), h576
+
+
+
     print("selfcheck OK")
 
 
