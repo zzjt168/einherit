@@ -20900,3 +20900,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandOkBrandEnVersionR598CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round599 中换 C·A·B：英文·中文·版本·域名 / 处置归属标题 / 可见标签摘要 / 状态距今下次 / 已存余额门槛 —— */
+#homeBrandEnBrandVersionDomainCalmBarR599,
+#checkinStatusLastAgoNextSuggestedPlainR599CopyCard,
+#travelDepositedBalanceThresholdPlainR599CopyCard,
+#avDurationHintCompleteReadyCopyR599Card,
+#handProgressPctDoneDomainCopyR599Card,
+#settingsBrandEnBrandOkVersionR599CopyCard {
+  letter-spacing: 0.01em;
+}
