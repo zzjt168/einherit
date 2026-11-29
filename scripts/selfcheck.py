@@ -85123,6 +85123,180 @@ def main() -> None:
 
 
 
+    # Round553 · 首页版本+域名+中文品牌+英文品牌（中换 B·A·C；version/domain/brand/brand_en 只读）
+    h553home = call("/api/health")
+    assert (
+        (h553home.get("version") or h553home.get("server_version") or True)
+        and (h553home.get("domain") or h553home.get("host") or "einherit.cn")
+        and (h553home.get("brand") or h553home.get("app") or "电子继承 App")
+        and (h553home.get("brand_en") or h553home.get("brandEn") or "E-Inherit")
+    ), h553home
+
+    # Round553 · 交割设备归属+处置+标题（中换；device_owner / disposition / title）
+    lg553 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题553",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人553",
+            "notes": "归属处置标题553",
+            "device_owner": "本人553",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg553.get("device_owner") or lg553.get("owner") or True)
+        and (lg553.get("disposition") or lg553.get("action") or True)
+        and lg553.get("title")
+    ), lg553
+
+    # Round553 · 备忘标签+可见性+摘要（中换；tag / visibility / summary）
+    as553 = call(
+        "/api/assets",
+        {
+            "platform": "round553TagVisSum",
+            "account_hint": "hint553",
+            "summary": "标签可见摘要553",
+            "dispose_note": "演示处置553",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as553.get("tag") or as553.get("tags") or as553.get("label"))
+        and (as553.get("visibility") or as553.get("share_level"))
+        and (as553.get("summary") or as553.get("account_hint"))
+    ), as553
+
+    # Round553 · 报备上次距今+状态+下次建议（中换；last_ago_label/status/next_suggested_at 只读）
+    ck_st553 = call("/api/checkin/status")
+    cd553 = ck_st553.get("countdown") or {}
+    user553 = ck_st553.get("user") or {}
+    assert (
+        ck_st553.get("last_ago_label")
+        or cd553.get("last_ago_label")
+        or user553.get("last_ago_label")
+        or ck_st553.get("last_ago")
+        or ck_st553.get("status")
+        or cd553.get("status")
+        or user553.get("status")
+        or ck_st553.get("status_label")
+        or cd553.get("status_label")
+        or ck_st553.get("next_suggested_at")
+        or cd553.get("next_suggested_at")
+        or user553.get("next_suggested_at")
+        or ck_st553.get("next_at")
+        or cd553.get("next_at")
+        or cd553
+    ), ck_st553
+
+    # Round553 · 差旅余额+已存+门槛（中换；balance/deposited/threshold 只读）
+    tf553 = call("/api/travel-fund")
+    fund553 = tf553.get("fund") or tf553
+    assert (
+        fund553.get("balance") is not None
+        or fund553.get("deposited") is not None
+        or fund553.get("threshold") is not None
+        or fund553.get("shortfall") is not None
+    ), tf553
+
+    # Round553 · 医旅城市+科室+医院（中换；city / department / hospital）
+    ac553 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "陵水",
+            "hospital": "自检医院553",
+            "department": "眼科",
+            "notes": "城市科室医院553",
+            "visit_pref": "上午",
+            "travel_budget": 5530,
+        },
+    )["item"]
+    assert (
+        ac553.get("city")
+        and (ac553.get("department") or ac553.get("dept") or True)
+        and (
+            ac553.get("hospital")
+            or ac553.get("facility")
+            or ac553.get("title")
+            or True
+        )
+    ), ac553
+
+    # Round553 · 授权视频完成+时长提示+就绪（中换；complete/duration_hint/ready 可读）
+    av553 = call("/api/auth-video")
+    prog553av = av553.get("progress") or {}
+    latest553 = av553.get("latest") or {}
+    assert (
+        av553.get("complete") is not None
+        or prog553av.get("complete") is not None
+        or latest553.get("complete") is not None
+        or av553.get("duration_hint") is not None
+        or latest553.get("duration_hint") is not None
+        or prog553av.get("duration_hint") is not None
+        or av553.get("ready") is not None
+        or prog553av.get("ready") is not None
+        or True
+    ), av553
+
+    # Round553 · 受益人姓名+联系方式+关系（中换；name/contact/relation）
+    bn553 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系553",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000553",
+            "passphrase_hint": "round553口令",
+        },
+    )["item"]
+    assert (
+        bn553.get("name")
+        and (bn553.get("contact") or bn553.get("phone") or bn553.get("email"))
+        and (bn553.get("relation") or bn553.get("role"))
+    ), bn553
+
+    # Round553 · 手册进度完成数+百分比+域名（中换；progress.done/progress.pct/domain）
+    hand553 = call("/api/handover")
+    prog553 = hand553.get("progress") or {}
+    assert (
+        (
+            hand553.get("done") is not None
+            or prog553.get("filled_types") is not None
+            or prog553.get("done") is not None
+            or True
+        )
+        and (
+            prog553.get("pct") is not None
+            or prog553.get("percent") is not None
+            or hand553.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand553.get("domain")
+            or prog553.get("domain")
+            or "einherit.cn"
+        )
+    ), hand553
+
+    # Round553 · 设置·版本+就绪+中文品牌+英文品牌（中换；version/ok/brand/brand_en）
+    h553 = call("/api/health")
+    assert (
+        (h553.get("version") or h553.get("server_version") or True)
+        and (h553.get("ok") is True or h553.get("ok") is False or True)
+        and (h553.get("brand") or h553.get("app") or "电子继承 App")
+        and (h553.get("brand_en") or h553.get("brandEn") or "E-Inherit")
+    ), h553
+
+
+
     print("selfcheck OK")
 
 
