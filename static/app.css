@@ -20639,3 +20639,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandVersionOkBrandEnR569CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round570 中换 C·B·A：英文·域名·中文·版本 / 归属处置标题 / 标签可见摘要 / 距今状态下次 / 余额已存门槛 —— */
+#homeBrandEnDomainBrandVersionCalmBarR570,
+#checkinLastAgoStatusNextSuggestedPlainR570CopyCard,
+#travelBalanceDepositedThresholdPlainR570CopyCard,
+#avCompleteDurationHintReadyCopyR570Card,
+#handDoneProgressPctDomainCopyR570Card,
+#settingsBrandEnOkBrandVersionR570CopyCard {
+  letter-spacing: 0.01em;
+}
