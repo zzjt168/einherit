@@ -20292,3 +20292,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsVersionOkBrandBrandEnR533CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round534 中换 C·A·B：中文·版本·域名·英文 / 标题归属处置 / 摘要标签可见 / 下次距今状态 / 门槛余额已存 —— */
+#homeBrandVersionDomainBrandEnCalmBarR534,
+#checkinNextSuggestedLastAgoStatusPlainR534CopyCard,
+#travelThresholdBalanceDepositedPlainR534CopyCard,
+#avReadyCompleteDurationHintCopyR534Card,
+#handDomainDoneProgressPctCopyR534Card,
+#settingsBrandVersionOkBrandEnR534CopyCard {
+  letter-spacing: 0.01em;
+}
