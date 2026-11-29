@@ -21284,3 +21284,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsVersionBrandEnBrandOkR637CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round638 中换 B·A·C：英文·域名·中文·版本 / 归属标题处置 / 标签摘要可见 / 上次下次状态 / 余额门槛已存 —— */
+#homeBrandEnDomainBrandVersionCalmBarR638,
+#checkinLastAgoNextSuggestedStatusPlainR638CopyCard,
+#travelBalanceThresholdDepositedPlainR638CopyCard,
+#avCompleteReadyDurationHintCopyR638Card,
+#handProgressDoneDomainPctCopyR638Card,
+#settingsBrandEnVersionBrandOkR638CopyCard {
+  letter-spacing: 0.01em;
+}
