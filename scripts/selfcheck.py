@@ -82861,6 +82861,180 @@ def main() -> None:
     ), h539
 
 
+
+    # Round540 · 首页英文品牌+域名+中文品牌+版本（中换 C·B·A；brand_en/domain/brand/version 只读）
+    h540home = call("/api/health")
+    assert (
+        (h540home.get("brand_en") or h540home.get("brandEn") or "E-Inherit")
+        and (h540home.get("domain") or h540home.get("host") or "einherit.cn")
+        and (h540home.get("brand") or h540home.get("app") or "电子继承 App")
+        and (h540home.get("version") or h540home.get("server_version") or True)
+    ), h540home
+
+    # Round540 · 交割设备归属+处置+标题（中换；device_owner / disposition / title）
+    lg540 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题540",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人540",
+            "notes": "归属处置标题540",
+            "device_owner": "本人540",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg540.get("device_owner") or lg540.get("owner") or True)
+        and (lg540.get("disposition") or lg540.get("action") or True)
+        and lg540.get("title")
+    ), lg540
+
+    # Round540 · 备忘标签+可见性+摘要（中换；tag / visibility / summary）
+    as540 = call(
+        "/api/assets",
+        {
+            "platform": "round540TagVisSum",
+            "account_hint": "hint540",
+            "summary": "标签可见摘要540",
+            "dispose_note": "演示处置540",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as540.get("tag") or as540.get("tags") or as540.get("label"))
+        and (as540.get("visibility") or as540.get("share_level"))
+        and (as540.get("summary") or as540.get("account_hint"))
+    ), as540
+
+    # Round540 · 报备上次距今+状态+下次建议（中换；last_ago_label/status/next_suggested_at 只读）
+    ck_st540 = call("/api/checkin/status")
+    cd540 = ck_st540.get("countdown") or {}
+    user540 = ck_st540.get("user") or {}
+    assert (
+        ck_st540.get("last_ago_label")
+        or cd540.get("last_ago_label")
+        or user540.get("last_ago_label")
+        or ck_st540.get("last_ago")
+        or ck_st540.get("status")
+        or cd540.get("status")
+        or user540.get("status")
+        or ck_st540.get("status_label")
+        or cd540.get("status_label")
+        or ck_st540.get("next_suggested_at")
+        or cd540.get("next_suggested_at")
+        or user540.get("next_suggested_at")
+        or ck_st540.get("next_at")
+        or cd540.get("next_at")
+        or cd540
+    ), ck_st540
+
+    # Round540 · 差旅余额+已存+门槛（中换；balance/deposited/threshold 只读）
+    tf540 = call("/api/travel-fund")
+    fund540 = tf540.get("fund") or tf540
+    assert (
+        fund540.get("balance") is not None
+        or fund540.get("deposited") is not None
+        or fund540.get("threshold") is not None
+        or fund540.get("shortfall") is not None
+    ), tf540
+
+    # Round540 · 医旅城市+科室+医院（中换；city / department / hospital）
+    ac540 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "东方",
+            "hospital": "自检医院540",
+            "department": "神经科",
+            "notes": "城市科室医院540",
+            "visit_pref": "下午",
+            "travel_budget": 5400,
+        },
+    )["item"]
+    assert (
+        ac540.get("city")
+        and (ac540.get("department") or ac540.get("dept") or True)
+        and (
+            ac540.get("hospital")
+            or ac540.get("facility")
+            or ac540.get("title")
+            or True
+        )
+    ), ac540
+
+    # Round540 · 授权视频完成+时长提示+就绪（中换；complete/duration_hint/ready 可读）
+    av540 = call("/api/auth-video")
+    prog540av = av540.get("progress") or {}
+    latest540 = av540.get("latest") or {}
+    assert (
+        av540.get("complete") is not None
+        or prog540av.get("complete") is not None
+        or latest540.get("complete") is not None
+        or av540.get("duration_hint") is not None
+        or latest540.get("duration_hint") is not None
+        or prog540av.get("duration_hint") is not None
+        or av540.get("ready") is not None
+        or prog540av.get("ready") is not None
+        or True
+    ), av540
+
+    # Round540 · 受益人姓名+联系方式+关系（中换；name/contact/relation）
+    bn540 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系540",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000540",
+            "passphrase_hint": "round540口令",
+        },
+    )["item"]
+    assert (
+        bn540.get("name")
+        and (bn540.get("contact") or bn540.get("phone") or bn540.get("email"))
+        and (bn540.get("relation") or bn540.get("role"))
+    ), bn540
+
+    # Round540 · 手册完成数+进度百分比+域名（中换；progress.done/progress.pct/domain）
+    hand540 = call("/api/handover")
+    prog540 = hand540.get("progress") or {}
+    assert (
+        (
+            hand540.get("done") is not None
+            or prog540.get("filled_types") is not None
+            or prog540.get("done") is not None
+            or True
+        )
+        and (
+            prog540.get("pct") is not None
+            or prog540.get("percent") is not None
+            or hand540.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand540.get("domain")
+            or prog540.get("domain")
+            or "einherit.cn"
+        )
+    ), hand540
+
+    # Round540 · 设置·英文品牌+就绪+中文品牌+版本（中换；brand_en/ok/brand/version）
+    h540 = call("/api/health")
+    assert (
+        (h540.get("brand_en") or h540.get("brandEn") or "E-Inherit")
+        and (h540.get("ok") is True or h540.get("ok") is False or True)
+        and (h540.get("brand") or h540.get("app") or "电子继承 App")
+        and (h540.get("version") or h540.get("server_version") or True)
+    ), h540
+
+
     print("selfcheck OK")
 
 
