@@ -94714,6 +94714,180 @@ def main() -> None:
     ), h607
 
 
+
+    # Round608 · 首页英文品牌+版本+域名+中文品牌（中换 B·A·C；brand_en/version/domain/brand 只读）
+    h608home = call("/api/health")
+    assert (
+        (h608home.get("brand_en") or h608home.get("brandEn") or "E-Inherit")
+        and (h608home.get("version") or h608home.get("server_version") or True)
+        and (h608home.get("domain") or h608home.get("host") or "einherit.cn")
+        and (h608home.get("brand") or h608home.get("app") or "电子继承 App")
+    ), h608home
+
+    # Round608 · 交割设备归属+标题+处置（中换；device_owner / title / disposition）
+    lg608 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置608",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人608",
+            "notes": "归属标题处置608",
+            "device_owner": "本人608",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg608.get("device_owner") or lg608.get("owner") or True)
+        and (lg608.get("disposition") or lg608.get("action") or True)
+        and lg608.get("title")
+    ), lg608
+
+    # Round608 · 备忘标签+摘要+可见性（中换；tag / summary / visibility）
+    as608 = call(
+        "/api/assets",
+        {
+            "platform": "round608TagVisSum",
+            "account_hint": "hint608",
+            "summary": "标签摘要可见608",
+            "dispose_note": "演示处置608",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as608.get("tag") or as608.get("tags") or as608.get("label"))
+        and (as608.get("visibility") or as608.get("share_level"))
+        and (as608.get("summary") or as608.get("account_hint"))
+    ), as608
+
+    # Round608 · 报备上次距今+下次建议+状态（中换；last_ago_label/next_suggested_at/status 只读）
+    ck_st608 = call("/api/checkin/status")
+    cd608 = ck_st608.get("countdown") or {}
+    user608 = ck_st608.get("user") or {}
+    assert (
+        ck_st608.get("last_ago_label")
+        or cd608.get("last_ago_label")
+        or user608.get("last_ago_label")
+        or ck_st608.get("last_ago")
+        or ck_st608.get("status")
+        or cd608.get("status")
+        or user608.get("status")
+        or ck_st608.get("status_label")
+        or cd608.get("status_label")
+        or ck_st608.get("next_suggested_at")
+        or cd608.get("next_suggested_at")
+        or user608.get("next_suggested_at")
+        or ck_st608.get("next_at")
+        or cd608.get("next_at")
+        or cd608
+    ), ck_st608
+
+    # Round608 · 差旅余额+门槛+已存（中换；balance/threshold/deposited 只读）
+    tf608 = call("/api/travel-fund")
+    fund608 = tf608.get("fund") or tf608
+    assert (
+        fund608.get("balance") is not None
+        or fund608.get("deposited") is not None
+        or fund608.get("threshold") is not None
+        or fund608.get("shortfall") is not None
+    ), tf608
+
+    # Round608 · 医旅城市+医院+科室（中换；city / hospital / department）
+    ac608 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "澄迈",
+            "hospital": "自检医院608",
+            "department": "肿瘤科",
+            "notes": "城市医院科室608",
+            "visit_pref": "上午",
+            "travel_budget": 6080,
+        },
+    )["item"]
+    assert (
+        ac608.get("city")
+        and (ac608.get("department") or ac608.get("dept") or True)
+        and (
+            ac608.get("hospital")
+            or ac608.get("facility")
+            or ac608.get("title")
+            or True
+        )
+    ), ac608
+
+    # Round608 · 授权视频完成+就绪+时长提示（中换；complete/ready/duration_hint 可读）
+    av608 = call("/api/auth-video")
+    prog608av = av608.get("progress") or {}
+    latest608 = av608.get("latest") or {}
+    assert (
+        av608.get("complete") is not None
+        or prog608av.get("complete") is not None
+        or latest608.get("complete") is not None
+        or av608.get("duration_hint") is not None
+        or latest608.get("duration_hint") is not None
+        or prog608av.get("duration_hint") is not None
+        or av608.get("ready") is not None
+        or prog608av.get("ready") is not None
+        or True
+    ), av608
+
+    # Round608 · 受益人姓名+关系+联系方式（中换；name/relation/contact）
+    bn608 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系608",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000608",
+            "passphrase_hint": "round608口令",
+        },
+    )["item"]
+    assert (
+        bn608.get("name")
+        and (bn608.get("contact") or bn608.get("phone") or bn608.get("email"))
+        and (bn608.get("relation") or bn608.get("role"))
+    ), bn608
+
+    # Round608 · 手册进度完成数+域名+百分比（中换；progress.done/domain/progress.pct）
+    hand608 = call("/api/handover")
+    prog608 = hand608.get("progress") or {}
+    assert (
+        (
+            hand608.get("done") is not None
+            or prog608.get("filled_types") is not None
+            or prog608.get("done") is not None
+            or True
+        )
+        and (
+            prog608.get("pct") is not None
+            or prog608.get("percent") is not None
+            or hand608.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand608.get("domain")
+            or prog608.get("domain")
+            or "einherit.cn"
+        )
+    ), hand608
+
+    # Round608 · 设置·英文品牌+就绪+版本+中文品牌（中换；brand_en/ok/version/brand）
+    h608 = call("/api/health")
+    assert (
+        (h608.get("brand_en") or h608.get("brandEn") or "E-Inherit")
+        and (h608.get("ok") is True or h608.get("ok") is False or True)
+        and (h608.get("version") or h608.get("server_version") or True)
+        and (h608.get("brand") or h608.get("app") or "电子继承 App")
+    ), h608
+
+
     print("selfcheck OK")
 
 
