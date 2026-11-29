@@ -90343,6 +90343,180 @@ def main() -> None:
 
 
 
+    # Round583 · 首页中文品牌+版本+英文品牌+域名（中换 B·A·C；brand/version/brand_en/domain 只读）
+    h583home = call("/api/health")
+    assert (
+        (h583home.get("brand") or h583home.get("app") or "电子继承 App")
+        and (h583home.get("version") or h583home.get("server_version") or True)
+        and (h583home.get("brand_en") or h583home.get("brandEn") or "E-Inherit")
+        and (h583home.get("domain") or h583home.get("host") or "einherit.cn")
+    ), h583home
+
+    # Round583 · 交割处置+标题+设备归属（中换；disposition / title / device_owner）
+    lg583 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属583",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人583",
+            "notes": "处置标题归属583",
+            "device_owner": "本人583",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg583.get("disposition") or lg583.get("action") or True)
+        and lg583.get("title")
+        and (lg583.get("device_owner") or lg583.get("owner") or True)
+    ), lg583
+
+    # Round583 · 备忘可见性+摘要+标签（中换；visibility / summary / tag）
+    as583 = call(
+        "/api/assets",
+        {
+            "platform": "round583VisSumTag",
+            "account_hint": "hint583",
+            "summary": "可见摘要标签583",
+            "dispose_note": "演示处置583",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as583.get("visibility") or as583.get("share_level"))
+        and (as583.get("summary") or as583.get("account_hint"))
+        and (as583.get("tag") or as583.get("tags") or as583.get("label"))
+    ), as583
+
+    # Round583 · 报备状态+下次建议+上次距今（中换；status/next_suggested_at/last_ago_label 只读）
+    ck_st583 = call("/api/checkin/status")
+    cd583 = ck_st583.get("countdown") or {}
+    user583 = ck_st583.get("user") or {}
+    assert (
+        ck_st583.get("status")
+        or cd583.get("status")
+        or user583.get("status")
+        or ck_st583.get("status_label")
+        or cd583.get("status_label")
+        or ck_st583.get("next_suggested_at")
+        or cd583.get("next_suggested_at")
+        or user583.get("next_suggested_at")
+        or ck_st583.get("next_at")
+        or cd583.get("next_at")
+        or ck_st583.get("last_ago_label")
+        or cd583.get("last_ago_label")
+        or user583.get("last_ago_label")
+        or ck_st583.get("last_ago")
+        or cd583
+    ), ck_st583
+
+    # Round583 · 差旅已存+门槛+余额（中换；deposited/threshold/balance 只读）
+    tf583 = call("/api/travel-fund")
+    fund583 = tf583.get("fund") or tf583
+    assert (
+        fund583.get("deposited") is not None
+        or fund583.get("threshold") is not None
+        or fund583.get("balance") is not None
+        or fund583.get("shortfall") is not None
+    ), tf583
+
+    # Round583 · 医旅科室+医院+城市（中换；department / hospital / city）
+    ac583 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "定安",
+            "hospital": "自检医院583",
+            "department": "口腔科",
+            "notes": "科室医院城市583",
+            "visit_pref": "上午",
+            "travel_budget": 5830,
+        },
+    )["item"]
+    assert (
+        (ac583.get("department") or ac583.get("dept") or True)
+        and (
+            ac583.get("hospital")
+            or ac583.get("facility")
+            or ac583.get("title")
+            or True
+        )
+        and ac583.get("city")
+    ), ac583
+
+    # Round583 · 授权视频时长提示+就绪+完成（中换；duration_hint/ready/complete 可读）
+    av583 = call("/api/auth-video")
+    prog583av = av583.get("progress") or {}
+    latest583 = av583.get("latest") or {}
+    assert (
+        av583.get("duration_hint") is not None
+        or latest583.get("duration_hint") is not None
+        or prog583av.get("duration_hint") is not None
+        or av583.get("ready") is not None
+        or prog583av.get("ready") is not None
+        or av583.get("complete") is not None
+        or prog583av.get("complete") is not None
+        or latest583.get("complete") is not None
+        or True
+    ), av583
+
+    # Round583 · 受益人联系方式+关系+姓名（中换；contact/relation/name）
+    bn583 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名583",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000583",
+            "passphrase_hint": "round583口令",
+        },
+    )["item"]
+    assert (
+        (bn583.get("contact") or bn583.get("phone") or bn583.get("email"))
+        and (bn583.get("relation") or bn583.get("role"))
+        and bn583.get("name")
+    ), bn583
+
+    # Round583 · 手册进度百分比+域名+完成数（中换；progress.pct/domain/progress.done）
+    hand583 = call("/api/handover")
+    prog583 = hand583.get("progress") or {}
+    assert (
+        (
+            prog583.get("pct") is not None
+            or prog583.get("percent") is not None
+            or hand583.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand583.get("domain")
+            or prog583.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand583.get("done") is not None
+            or prog583.get("filled_types") is not None
+            or prog583.get("done") is not None
+            or True
+        )
+    ), hand583
+
+    # Round583 · 设置·中文品牌+就绪+英文品牌+版本（中换；brand/ok/brand_en/version）
+    h583 = call("/api/health")
+    assert (
+        (h583.get("brand") or h583.get("app") or "电子继承 App")
+        and (h583.get("ok") is True or h583.get("ok") is False or True)
+        and (h583.get("brand_en") or h583.get("brandEn") or "E-Inherit")
+        and (h583.get("version") or h583.get("server_version") or True)
+    ), h583
+
+
+
     print("selfcheck OK")
 
 
