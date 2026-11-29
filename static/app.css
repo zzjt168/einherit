@@ -20927,3 +20927,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsOkBrandVersionBrandEnR601CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round602 中换 A·C·B：版本·域名·中文·英文 / 标题处置归属 / 摘要可见标签 / 下次状态距今 / 门槛已存余额 —— */
+#homeVersionDomainBrandBrandEnCalmBarR602,
+#checkinNextSuggestedStatusLastAgoPlainR602CopyCard,
+#travelThresholdDepositedBalancePlainR602CopyCard,
+#avReadyDurationHintCompleteCopyR602Card,
+#handDomainProgressPctDoneCopyR602Card,
+#settingsOkVersionBrandBrandEnR602CopyCard {
+  letter-spacing: 0.01em;
+}
