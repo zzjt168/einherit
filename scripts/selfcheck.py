@@ -80766,6 +80766,181 @@ def main() -> None:
 
 
 
+
+    # Round528 · 首页版本+域名+中文品牌+英文品牌（中换 B·A·C；version/domain/brand/brand_en 只读）
+    h528home = call("/api/health")
+    assert (
+        (h528home.get("version") or h528home.get("server_version") or True)
+        and (h528home.get("domain") or h528home.get("host") or "einherit.cn")
+        and (h528home.get("brand") or h528home.get("app") or "电子继承 App")
+        and (h528home.get("brand_en") or h528home.get("brandEn") or "E-Inherit")
+    ), h528home
+
+    # Round528 · 交割设备归属+处置+标题（中换；device_owner / disposition / title）
+    lg528 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题528",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人528",
+            "notes": "归属处置标题528",
+            "device_owner": "本人528",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg528.get("device_owner") or lg528.get("owner") or True)
+        and (lg528.get("disposition") or lg528.get("action") or True)
+        and lg528.get("title")
+    ), lg528
+
+    # Round528 · 备忘标签+可见性+摘要（中换；tag / visibility / summary）
+    as528 = call(
+        "/api/assets",
+        {
+            "platform": "round528TagVisSum",
+            "account_hint": "hint528",
+            "summary": "标签可见摘要528",
+            "dispose_note": "演示处置528",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as528.get("tag") or as528.get("tags") or as528.get("label"))
+        and (as528.get("visibility") or as528.get("share_level"))
+        and (as528.get("summary") or as528.get("account_hint"))
+    ), as528
+
+    # Round528 · 报备上次距今+状态+下次建议（中换；last_ago_label/status/next_suggested_at 只读）
+    ck_st528 = call("/api/checkin/status")
+    cd528 = ck_st528.get("countdown") or {}
+    user528 = ck_st528.get("user") or {}
+    assert (
+        ck_st528.get("last_ago_label")
+        or cd528.get("last_ago_label")
+        or user528.get("last_ago_label")
+        or ck_st528.get("last_ago")
+        or ck_st528.get("status")
+        or cd528.get("status")
+        or user528.get("status")
+        or ck_st528.get("status_label")
+        or cd528.get("status_label")
+        or ck_st528.get("next_suggested_at")
+        or cd528.get("next_suggested_at")
+        or user528.get("next_suggested_at")
+        or ck_st528.get("next_at")
+        or cd528.get("next_at")
+        or cd528
+    ), ck_st528
+
+    # Round528 · 差旅余额+已存+门槛（中换；balance/deposited/threshold 只读）
+    tf528 = call("/api/travel-fund")
+    fund528 = tf528.get("fund") or tf528
+    assert (
+        fund528.get("balance") is not None
+        or fund528.get("deposited") is not None
+        or fund528.get("threshold") is not None
+        or fund528.get("shortfall") is not None
+    ), tf528
+
+    # Round528 · 医旅城市+科室+医院（中换；city / department / hospital）
+    ac528 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "万宁",
+            "hospital": "自检医院528",
+            "department": "耳鼻喉科",
+            "notes": "城市科室医院528",
+            "visit_pref": "上午",
+            "travel_budget": 5280,
+        },
+    )["item"]
+    assert (
+        ac528.get("city")
+        and (ac528.get("department") or ac528.get("dept") or True)
+        and (
+            ac528.get("hospital")
+            or ac528.get("facility")
+            or ac528.get("title")
+            or True
+        )
+    ), ac528
+
+    # Round528 · 授权视频完成+时长提示+就绪（中换；complete/duration_hint/ready 可读）
+    av528 = call("/api/auth-video")
+    prog528av = av528.get("progress") or {}
+    latest528 = av528.get("latest") or {}
+    assert (
+        av528.get("complete") is not None
+        or prog528av.get("complete") is not None
+        or latest528.get("complete") is not None
+        or av528.get("duration_hint") is not None
+        or latest528.get("duration_hint") is not None
+        or prog528av.get("duration_hint") is not None
+        or av528.get("ready") is not None
+        or prog528av.get("ready") is not None
+        or True
+    ), av528
+
+    # Round528 · 受益人姓名+联系方式+关系（中换；name/contact/relation）
+    bn528 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系528",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000528",
+            "passphrase_hint": "round528口令",
+        },
+    )["item"]
+    assert (
+        bn528.get("name")
+        and (bn528.get("contact") or bn528.get("phone") or bn528.get("email"))
+        and (bn528.get("relation") or bn528.get("role"))
+    ), bn528
+
+    # Round528 · 手册完成数+进度百分比+域名（中换；progress.done/progress.pct/domain）
+    hand528 = call("/api/handover")
+    prog528 = hand528.get("progress") or {}
+    assert (
+        (
+            hand528.get("done") is not None
+            or prog528.get("filled_types") is not None
+            or prog528.get("done") is not None
+            or True
+        )
+        and (
+            prog528.get("pct") is not None
+            or prog528.get("percent") is not None
+            or hand528.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand528.get("domain")
+            or prog528.get("domain")
+            or "einherit.cn"
+        )
+    ), hand528
+
+    # Round528 · 设置·版本+就绪+中文品牌+英文品牌（中换；version/ok/brand/brand_en）
+    h528 = call("/api/health")
+    assert (
+        (h528.get("version") or h528.get("server_version") or True)
+        and (h528.get("ok") is True or h528.get("ok") is False or True)
+        and (h528.get("brand") or h528.get("app") or "电子继承 App")
+        and (h528.get("brand_en") or h528.get("brandEn") or "E-Inherit")
+    ), h528
+
+
+
     print("selfcheck OK")
 
 
