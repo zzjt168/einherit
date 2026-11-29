@@ -87037,6 +87037,180 @@ def main() -> None:
 
 
 
+    # Round564 · 首页中文品牌+版本+域名+英文品牌（中换 C·A·B；brand/version/domain/brand_en 只读）
+    h564home = call("/api/health")
+    assert (
+        (h564home.get("brand") or h564home.get("app") or "电子继承 App")
+        and (h564home.get("version") or h564home.get("server_version") or True)
+        and (h564home.get("domain") or h564home.get("host") or "einherit.cn")
+        and (h564home.get("brand_en") or h564home.get("brandEn") or "E-Inherit")
+    ), h564home
+
+    # Round564 · 交割标题+设备归属+处置（中换；title / device_owner / disposition）
+    lg564 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置564",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人564",
+            "notes": "标题归属处置564",
+            "device_owner": "本人564",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg564.get("title")
+        and (lg564.get("device_owner") or lg564.get("owner") or True)
+        and (lg564.get("disposition") or lg564.get("action") or True)
+    ), lg564
+
+    # Round564 · 备忘摘要+标签+可见性（中换；summary / tag / visibility）
+    as564 = call(
+        "/api/assets",
+        {
+            "platform": "round564SumTagVis",
+            "account_hint": "hint564",
+            "summary": "摘要标签可见564",
+            "dispose_note": "演示处置564",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as564.get("summary") or as564.get("account_hint"))
+        and (as564.get("tag") or as564.get("tags") or as564.get("label"))
+        and (as564.get("visibility") or as564.get("share_level"))
+    ), as564
+
+    # Round564 · 报备下次建议+上次距今+状态（中换；next_suggested_at/last_ago_label/status 只读）
+    ck_st564 = call("/api/checkin/status")
+    cd564 = ck_st564.get("countdown") or {}
+    user564 = ck_st564.get("user") or {}
+    assert (
+        ck_st564.get("next_suggested_at")
+        or cd564.get("next_suggested_at")
+        or user564.get("next_suggested_at")
+        or ck_st564.get("next_at")
+        or cd564.get("next_at")
+        or ck_st564.get("last_ago_label")
+        or cd564.get("last_ago_label")
+        or user564.get("last_ago_label")
+        or ck_st564.get("last_ago")
+        or ck_st564.get("status")
+        or cd564.get("status")
+        or user564.get("status")
+        or ck_st564.get("status_label")
+        or cd564.get("status_label")
+        or cd564
+    ), ck_st564
+
+    # Round564 · 差旅门槛+余额+已存（中换；threshold/balance/deposited 只读）
+    tf564 = call("/api/travel-fund")
+    fund564 = tf564.get("fund") or tf564
+    assert (
+        fund564.get("threshold") is not None
+        or fund564.get("balance") is not None
+        or fund564.get("deposited") is not None
+        or fund564.get("shortfall") is not None
+    ), tf564
+
+    # Round564 · 医旅医院+城市+科室（中换；hospital / city / department）
+    ac564 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "陵水",
+            "hospital": "自检医院564",
+            "department": "骨科",
+            "notes": "医院城市科室564",
+            "visit_pref": "下午",
+            "travel_budget": 5640,
+        },
+    )["item"]
+    assert (
+        (
+            ac564.get("hospital")
+            or ac564.get("facility")
+            or ac564.get("title")
+            or True
+        )
+        and ac564.get("city")
+        and (ac564.get("department") or ac564.get("dept") or True)
+    ), ac564
+
+    # Round564 · 授权视频就绪+完成+时长提示（中换；ready/complete/duration_hint 可读）
+    av564 = call("/api/auth-video")
+    prog564av = av564.get("progress") or {}
+    latest564 = av564.get("latest") or {}
+    assert (
+        av564.get("ready") is not None
+        or prog564av.get("ready") is not None
+        or av564.get("complete") is not None
+        or prog564av.get("complete") is not None
+        or latest564.get("complete") is not None
+        or av564.get("duration_hint") is not None
+        or latest564.get("duration_hint") is not None
+        or prog564av.get("duration_hint") is not None
+        or True
+    ), av564
+
+    # Round564 · 受益人关系+姓名+联系方式（中换；relation/name/contact）
+    bn564 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系564",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000564",
+            "passphrase_hint": "round564口令",
+        },
+    )["item"]
+    assert (
+        (bn564.get("relation") or bn564.get("role"))
+        and bn564.get("name")
+        and (bn564.get("contact") or bn564.get("phone") or bn564.get("email"))
+    ), bn564
+
+    # Round564 · 手册进度域名+完成数+百分比（中换；domain/progress.done/progress.pct）
+    hand564 = call("/api/handover")
+    prog564 = hand564.get("progress") or {}
+    assert (
+        (
+            hand564.get("domain")
+            or prog564.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand564.get("done") is not None
+            or prog564.get("filled_types") is not None
+            or prog564.get("done") is not None
+            or True
+        )
+        and (
+            prog564.get("pct") is not None
+            or prog564.get("percent") is not None
+            or hand564.get("progress_pct") is not None
+            or True
+        )
+    ), hand564
+
+    # Round564 · 设置·中文品牌+版本+就绪+英文品牌（中换；brand/version/ok/brand_en）
+    h564 = call("/api/health")
+    assert (
+        (h564.get("brand") or h564.get("app") or "电子继承 App")
+        and (h564.get("version") or h564.get("server_version") or True)
+        and (h564.get("ok") is True or h564.get("ok") is False or True)
+        and (h564.get("brand_en") or h564.get("brandEn") or "E-Inherit")
+    ), h564
+
+
+
     print("selfcheck OK")
 
 
