@@ -20362,3 +20362,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandEnOkBrandVersionR540CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round541 左旋：域名·中文·版本·英文 / 处置标题归属 / 可见摘要标签 / 状态下次距今 / 已存门槛余额 —— */
+#homeDomainBrandVersionBrandEnCalmBarR541,
+#checkinStatusNextSuggestedLastAgoPlainR541CopyCard,
+#travelDepositedThresholdBalancePlainR541CopyCard,
+#avDurationHintReadyCompleteCopyR541Card,
+#handProgressPctDomainDoneCopyR541Card,
+#settingsOkBrandVersionBrandEnR541CopyCard {
+  letter-spacing: 0.01em;
+}
