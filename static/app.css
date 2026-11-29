@@ -20738,3 +20738,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsVersionOkBrandEnBrandR580CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round581 左旋：版本·英文·中文·域名 / 标题归属处置 / 摘要标签可见 / 下次距今状态 / 门槛余额已存 —— */
+#homeVersionBrandEnBrandDomainCalmBarR581,
+#checkinNextSuggestedLastAgoStatusPlainR581CopyCard,
+#travelThresholdBalanceDepositedPlainR581CopyCard,
+#avReadyCompleteDurationHintCopyR581Card,
+#handDomainDoneProgressPctCopyR581Card,
+#settingsOkBrandEnBrandVersionR581CopyCard {
+  letter-spacing: 0.01em;
+}
