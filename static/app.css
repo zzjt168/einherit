@@ -20174,3 +20174,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsOkBrandVersionBrandEnR521CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round522 中换 A·C·B：域名·版本·中文·英文 / 处置归属标题 / 可见标签摘要 / 状态距今下次 / 已存余额门槛 —— */
+#homeDomainVersionBrandBrandEnCalmBarR522,
+#checkinStatusLastAgoNextSuggestedPlainR522CopyCard,
+#travelDepositedBalanceThresholdPlainR522CopyCard,
+#avDurationHintCompleteReadyCopyR522Card,
+#handProgressPctDoneDomainCopyR522Card,
+#settingsOkVersionBrandBrandEnR522CopyCard {
+  letter-spacing: 0.01em;
+}
