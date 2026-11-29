@@ -21314,3 +21314,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsVersionBrandEnBrandOkR640CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round641 左旋：英文·中文·版本·域名 / 归属处置标题 / 标签可见摘要 / 上次状态下次 / 余额已存门槛 —— */
+#homeBrandEnBrandVersionDomainCalmBarR641,
+#checkinLastAgoStatusNextSuggestedPlainR641CopyCard,
+#travelBalanceDepositedThresholdPlainR641CopyCard,
+#avCompleteDurationHintReadyCopyR641Card,
+#handProgressDonePctDomainCopyR641Card,
+#settingsBrandEnBrandOkVersionR641CopyCard {
+  letter-spacing: 0.01em;
+}
