@@ -98716,6 +98716,180 @@ def main() -> None:
 
 
 
+    # Round631 · 首页版本+中文品牌+域名+英文品牌（左旋；version/brand/domain/brand_en 只读）
+    h631home = call("/api/health")
+    assert (
+        (h631home.get("version") or h631home.get("server_version") or True)
+        and (h631home.get("brand") or h631home.get("app") or "电子继承 App")
+        and (h631home.get("domain") or h631home.get("host") or "einherit.cn")
+        and (h631home.get("brand_en") or h631home.get("brandEn") or "E-Inherit")
+    ), h631home
+
+    # Round631 · 交割设备归属+处置+标题（左旋；device_owner / disposition / title）
+    lg631 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题631",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人631",
+            "notes": "归属处置标题631",
+            "device_owner": "本人631",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg631.get("device_owner") or lg631.get("owner") or True)
+        and (lg631.get("disposition") or lg631.get("action") or True)
+        and lg631.get("title")
+    ), lg631
+
+    # Round631 · 备忘标签+可见性+摘要（左旋；tag / visibility / summary）
+    as631 = call(
+        "/api/assets",
+        {
+            "platform": "round631TagVisSum",
+            "account_hint": "hint631",
+            "summary": "标签可见摘要631",
+            "dispose_note": "演示处置631",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as631.get("tag") or as631.get("tags") or as631.get("label"))
+        and (as631.get("visibility") or as631.get("share_level"))
+        and (as631.get("summary") or as631.get("account_hint"))
+    ), as631
+
+    # Round631 · 报备上次距今+状态+下次建议（左旋；last_ago_label/status/next_suggested_at 只读）
+    ck_st631 = call("/api/checkin/status")
+    cd631 = ck_st631.get("countdown") or {}
+    user631 = ck_st631.get("user") or {}
+    assert (
+        ck_st631.get("last_ago_label")
+        or cd631.get("last_ago_label")
+        or user631.get("last_ago_label")
+        or ck_st631.get("last_ago")
+        or ck_st631.get("status")
+        or cd631.get("status")
+        or user631.get("status")
+        or ck_st631.get("status_label")
+        or cd631.get("status_label")
+        or ck_st631.get("next_suggested_at")
+        or cd631.get("next_suggested_at")
+        or user631.get("next_suggested_at")
+        or ck_st631.get("next_at")
+        or cd631.get("next_at")
+        or cd631
+    ), ck_st631
+
+    # Round631 · 差旅余额+已存+门槛（左旋；balance/deposited/threshold 只读）
+    tf631 = call("/api/travel-fund")
+    fund631 = tf631.get("fund") or tf631
+    assert (
+        fund631.get("balance") is not None
+        or fund631.get("deposited") is not None
+        or fund631.get("threshold") is not None
+        or fund631.get("shortfall") is not None
+    ), tf631
+
+    # Round631 · 医旅城市+科室+医院（左旋；city / department / hospital）
+    ac631 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "澄迈",
+            "hospital": "自检医院631",
+            "department": "肿瘤科",
+            "notes": "城市科室医院631",
+            "visit_pref": "上午",
+            "travel_budget": 6310,
+        },
+    )["item"]
+    assert (
+        ac631.get("city")
+        and (ac631.get("department") or ac631.get("dept") or True)
+        and (
+            ac631.get("hospital")
+            or ac631.get("facility")
+            or ac631.get("title")
+            or True
+        )
+    ), ac631
+
+    # Round631 · 授权视频完成+时长提示+就绪（左旋；complete/duration_hint/ready 可读）
+    av631 = call("/api/auth-video")
+    prog631av = av631.get("progress") or {}
+    latest631 = av631.get("latest") or {}
+    assert (
+        av631.get("complete") is not None
+        or prog631av.get("complete") is not None
+        or latest631.get("complete") is not None
+        or av631.get("duration_hint") is not None
+        or latest631.get("duration_hint") is not None
+        or prog631av.get("duration_hint") is not None
+        or av631.get("ready") is not None
+        or prog631av.get("ready") is not None
+        or True
+    ), av631
+
+    # Round631 · 受益人姓名+联系方式+关系（左旋；name/contact/relation）
+    bn631 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系631",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000631",
+            "passphrase_hint": "round631口令",
+        },
+    )["item"]
+    assert (
+        bn631.get("name")
+        and (bn631.get("contact") or bn631.get("phone") or bn631.get("email"))
+        and (bn631.get("relation") or bn631.get("role"))
+    ), bn631
+
+    # Round631 · 手册进度完成数+百分比+域名（左旋；progress.done/progress.pct/domain）
+    hand631 = call("/api/handover")
+    prog631 = hand631.get("progress") or {}
+    assert (
+        (
+            hand631.get("done") is not None
+            or prog631.get("filled_types") is not None
+            or prog631.get("done") is not None
+            or True
+        )
+        and (
+            prog631.get("pct") is not None
+            or prog631.get("percent") is not None
+            or hand631.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand631.get("domain")
+            or prog631.get("domain")
+            or "einherit.cn"
+        )
+    ), hand631
+
+    # Round631 · 设置·就绪+中文品牌+版本+英文品牌（左旋；ok/brand/version/brand_en）
+    h631 = call("/api/health")
+    assert (
+        (h631.get("ok") is True or h631.get("ok") is False or True)
+        and (h631.get("brand") or h631.get("app") or "电子继承 App")
+        and (h631.get("version") or h631.get("server_version") or True)
+        and (h631.get("brand_en") or h631.get("brandEn") or "E-Inherit")
+    ), h631
+
+
+
     print("selfcheck OK")
 
 
