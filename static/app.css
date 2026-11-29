@@ -21004,3 +21004,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsVersionBrandEnOkBrandR609CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round610 中换 C·B·A：域名·版本·英文·中文 / 处置标题归属 / 可见摘要标签 / 状态下次距今 / 已存门槛余额 —— */
+#homeDomainVersionBrandEnBrandCalmBarR610,
+#checkinStatusNextSuggestedLastAgoPlainR610CopyCard,
+#travelDepositedThresholdBalancePlainR610CopyCard,
+#avDurationHintReadyCompleteCopyR610Card,
+#handProgressPctDomainDoneCopyR610Card,
+#settingsVersionOkBrandEnBrandR610CopyCard {
+  letter-spacing: 0.01em;
+}
