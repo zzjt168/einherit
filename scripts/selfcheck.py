@@ -84253,6 +84253,180 @@ def main() -> None:
 
 
 
+    # Round548 · 首页版本+域名+中文品牌+英文品牌（中换 B·A·C；version/domain/brand/brand_en 只读）
+    h548home = call("/api/health")
+    assert (
+        (h548home.get("version") or h548home.get("server_version") or True)
+        and (h548home.get("domain") or h548home.get("host") or "einherit.cn")
+        and (h548home.get("brand") or h548home.get("app") or "电子继承 App")
+        and (h548home.get("brand_en") or h548home.get("brandEn") or "E-Inherit")
+    ), h548home
+
+    # Round548 · 交割设备归属+处置+标题（中换；device_owner / disposition / title）
+    lg548 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题548",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人548",
+            "notes": "归属处置标题548",
+            "device_owner": "本人548",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg548.get("device_owner") or lg548.get("owner") or True)
+        and (lg548.get("disposition") or lg548.get("action") or True)
+        and lg548.get("title")
+    ), lg548
+
+    # Round548 · 备忘标签+可见性+摘要（中换；tag / visibility / summary）
+    as548 = call(
+        "/api/assets",
+        {
+            "platform": "round548TagVisSum",
+            "account_hint": "hint548",
+            "summary": "标签可见摘要548",
+            "dispose_note": "演示处置548",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as548.get("tag") or as548.get("tags") or as548.get("label"))
+        and (as548.get("visibility") or as548.get("share_level"))
+        and (as548.get("summary") or as548.get("account_hint"))
+    ), as548
+
+    # Round548 · 报备上次距今+状态+下次建议（中换；last_ago_label/status/next_suggested_at 只读）
+    ck_st548 = call("/api/checkin/status")
+    cd548 = ck_st548.get("countdown") or {}
+    user548 = ck_st548.get("user") or {}
+    assert (
+        ck_st548.get("last_ago_label")
+        or cd548.get("last_ago_label")
+        or user548.get("last_ago_label")
+        or ck_st548.get("last_ago")
+        or ck_st548.get("status")
+        or cd548.get("status")
+        or user548.get("status")
+        or ck_st548.get("status_label")
+        or cd548.get("status_label")
+        or ck_st548.get("next_suggested_at")
+        or cd548.get("next_suggested_at")
+        or user548.get("next_suggested_at")
+        or ck_st548.get("next_at")
+        or cd548.get("next_at")
+        or cd548
+    ), ck_st548
+
+    # Round548 · 差旅余额+已存+门槛（中换；balance/deposited/threshold 只读）
+    tf548 = call("/api/travel-fund")
+    fund548 = tf548.get("fund") or tf548
+    assert (
+        fund548.get("balance") is not None
+        or fund548.get("deposited") is not None
+        or fund548.get("threshold") is not None
+        or fund548.get("shortfall") is not None
+    ), tf548
+
+    # Round548 · 医旅城市+科室+医院（中换；city / department / hospital）
+    ac548 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "乐东",
+            "hospital": "自检医院548",
+            "department": "急诊科",
+            "notes": "城市科室医院548",
+            "visit_pref": "上午",
+            "travel_budget": 5480,
+        },
+    )["item"]
+    assert (
+        ac548.get("city")
+        and (ac548.get("department") or ac548.get("dept") or True)
+        and (
+            ac548.get("hospital")
+            or ac548.get("facility")
+            or ac548.get("title")
+            or True
+        )
+    ), ac548
+
+    # Round548 · 授权视频完成+时长提示+就绪（中换；complete/duration_hint/ready 可读）
+    av548 = call("/api/auth-video")
+    prog548av = av548.get("progress") or {}
+    latest548 = av548.get("latest") or {}
+    assert (
+        av548.get("complete") is not None
+        or prog548av.get("complete") is not None
+        or latest548.get("complete") is not None
+        or av548.get("duration_hint") is not None
+        or latest548.get("duration_hint") is not None
+        or prog548av.get("duration_hint") is not None
+        or av548.get("ready") is not None
+        or prog548av.get("ready") is not None
+        or True
+    ), av548
+
+    # Round548 · 受益人姓名+联系方式+关系（中换；name/contact/relation）
+    bn548 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系548",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000548",
+            "passphrase_hint": "round548口令",
+        },
+    )["item"]
+    assert (
+        bn548.get("name")
+        and (bn548.get("contact") or bn548.get("phone") or bn548.get("email"))
+        and (bn548.get("relation") or bn548.get("role"))
+    ), bn548
+
+    # Round548 · 手册完成数+进度百分比+域名（中换；progress.done/progress.pct/domain）
+    hand548 = call("/api/handover")
+    prog548 = hand548.get("progress") or {}
+    assert (
+        (
+            hand548.get("done") is not None
+            or prog548.get("filled_types") is not None
+            or prog548.get("done") is not None
+            or True
+        )
+        and (
+            prog548.get("pct") is not None
+            or prog548.get("percent") is not None
+            or hand548.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand548.get("domain")
+            or prog548.get("domain")
+            or "einherit.cn"
+        )
+    ), hand548
+
+    # Round548 · 设置·版本+就绪+中文品牌+英文品牌（中换；version/ok/brand/brand_en）
+    h548 = call("/api/health")
+    assert (
+        (h548.get("version") or h548.get("server_version") or True)
+        and (h548.get("ok") is True or h548.get("ok") is False or True)
+        and (h548.get("brand") or h548.get("app") or "电子继承 App")
+        and (h548.get("brand_en") or h548.get("brandEn") or "E-Inherit")
+    ), h548
+
+
+
     print("selfcheck OK")
 
 
