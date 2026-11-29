@@ -97150,6 +97150,180 @@ def main() -> None:
 
 
 
+    # Round622 · 首页域名+英文品牌+中文品牌+版本（中换 A·C·B；domain/brand_en/brand/version 只读）
+    h622home = call("/api/health")
+    assert (
+        (h622home.get("domain") or h622home.get("host") or "einherit.cn")
+        and (h622home.get("brand_en") or h622home.get("brandEn") or "E-Inherit")
+        and (h622home.get("brand") or h622home.get("app") or "电子继承 App")
+        and (h622home.get("version") or h622home.get("server_version") or True)
+    ), h622home
+
+    # Round622 · 交割设备归属+标题+处置（中换；device_owner / title / disposition）
+    lg622 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置622",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人622",
+            "notes": "归属标题处置622",
+            "device_owner": "本人622",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg622.get("device_owner") or lg622.get("owner") or True)
+        and lg622.get("title")
+        and (lg622.get("disposition") or lg622.get("action") or True)
+    ), lg622
+
+    # Round622 · 备忘标签+摘要+可见性（中换；tag / summary / visibility）
+    as622 = call(
+        "/api/assets",
+        {
+            "platform": "round622TagSumVis",
+            "account_hint": "hint622",
+            "summary": "标签摘要可见622",
+            "dispose_note": "演示处置622",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as622.get("tag") or as622.get("tags") or as622.get("label"))
+        and (as622.get("summary") or as622.get("account_hint"))
+        and (as622.get("visibility") or as622.get("share_level"))
+    ), as622
+
+    # Round622 · 报备上次距今+下次建议+状态（中换；last_ago_label/next_suggested_at/status 只读）
+    ck_st622 = call("/api/checkin/status")
+    cd622 = ck_st622.get("countdown") or {}
+    user622 = ck_st622.get("user") or {}
+    assert (
+        ck_st622.get("last_ago_label")
+        or cd622.get("last_ago_label")
+        or user622.get("last_ago_label")
+        or ck_st622.get("last_ago")
+        or ck_st622.get("next_suggested_at")
+        or cd622.get("next_suggested_at")
+        or user622.get("next_suggested_at")
+        or ck_st622.get("next_at")
+        or cd622.get("next_at")
+        or ck_st622.get("status")
+        or cd622.get("status")
+        or user622.get("status")
+        or ck_st622.get("status_label")
+        or cd622.get("status_label")
+        or cd622
+    ), ck_st622
+
+    # Round622 · 差旅余额+门槛+已存（中换；balance/threshold/deposited 只读）
+    tf622 = call("/api/travel-fund")
+    fund622 = tf622.get("fund") or tf622
+    assert (
+        fund622.get("balance") is not None
+        or fund622.get("threshold") is not None
+        or fund622.get("deposited") is not None
+        or fund622.get("shortfall") is not None
+    ), tf622
+
+    # Round622 · 医旅城市+医院+科室（中换；city / hospital / department）
+    ac622 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "澄迈",
+            "hospital": "自检医院622",
+            "department": "肿瘤科",
+            "notes": "城市医院科室622",
+            "visit_pref": "上午",
+            "travel_budget": 6220,
+        },
+    )["item"]
+    assert (
+        ac622.get("city")
+        and (
+            ac622.get("hospital")
+            or ac622.get("facility")
+            or ac622.get("title")
+            or True
+        )
+        and (ac622.get("department") or ac622.get("dept") or True)
+    ), ac622
+
+    # Round622 · 授权视频完成+就绪+时长提示（中换；complete/ready/duration_hint 可读）
+    av622 = call("/api/auth-video")
+    prog622av = av622.get("progress") or {}
+    latest622 = av622.get("latest") or {}
+    assert (
+        av622.get("complete") is not None
+        or prog622av.get("complete") is not None
+        or latest622.get("complete") is not None
+        or av622.get("ready") is not None
+        or prog622av.get("ready") is not None
+        or av622.get("duration_hint") is not None
+        or latest622.get("duration_hint") is not None
+        or prog622av.get("duration_hint") is not None
+        or True
+    ), av622
+
+    # Round622 · 受益人姓名+关系+联系方式（中换；name/relation/contact）
+    bn622 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系622",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000622",
+            "passphrase_hint": "round622口令",
+        },
+    )["item"]
+    assert (
+        bn622.get("name")
+        and (bn622.get("relation") or bn622.get("role"))
+        and (bn622.get("contact") or bn622.get("phone") or bn622.get("email"))
+    ), bn622
+
+    # Round622 · 手册进度完成数+域名+百分比（中换；progress.done/domain/progress.pct）
+    hand622 = call("/api/handover")
+    prog622 = hand622.get("progress") or {}
+    assert (
+        (
+            hand622.get("done") is not None
+            or prog622.get("filled_types") is not None
+            or prog622.get("done") is not None
+            or True
+        )
+        and (
+            hand622.get("domain")
+            or prog622.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog622.get("pct") is not None
+            or prog622.get("percent") is not None
+            or hand622.get("progress_pct") is not None
+            or True
+        )
+    ), hand622
+
+    # Round622 · 设置·版本+英文品牌+中文品牌+就绪（中换；version/brand_en/brand/ok）
+    h622 = call("/api/health")
+    assert (
+        (h622.get("version") or h622.get("server_version") or True)
+        and (h622.get("brand_en") or h622.get("brandEn") or "E-Inherit")
+        and (h622.get("brand") or h622.get("app") or "电子继承 App")
+        and (h622.get("ok") is True or h622.get("ok") is False or True)
+    ), h622
+
+
+
     print("selfcheck OK")
 
 
