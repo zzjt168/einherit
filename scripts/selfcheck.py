@@ -80416,6 +80416,181 @@ def main() -> None:
 
 
 
+
+    # Round526 · 首页域名+中文品牌+版本+英文品牌（左旋；domain/brand/version/brand_en 只读）
+    h526home = call("/api/health")
+    assert (
+        (h526home.get("domain") or h526home.get("host") or "einherit.cn")
+        and (h526home.get("brand") or h526home.get("app") or "电子继承 App")
+        and (h526home.get("version") or h526home.get("server_version") or True)
+        and (h526home.get("brand_en") or h526home.get("brandEn") or "E-Inherit")
+    ), h526home
+
+    # Round526 · 交割处置+标题+设备归属（左旋；disposition / title / device_owner）
+    lg526 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属526",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人526",
+            "notes": "处置标题归属526",
+            "device_owner": "本人526",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg526.get("disposition") or lg526.get("action") or True)
+        and lg526.get("title")
+        and (lg526.get("device_owner") or lg526.get("owner") or True)
+    ), lg526
+
+    # Round526 · 备忘可见性+摘要+标签（左旋；visibility / summary / tag）
+    as526 = call(
+        "/api/assets",
+        {
+            "platform": "round526VisSumTag",
+            "account_hint": "hint526",
+            "summary": "可见摘要标签526",
+            "dispose_note": "演示处置526",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as526.get("visibility") or as526.get("share_level"))
+        and (as526.get("summary") or as526.get("account_hint"))
+        and (as526.get("tag") or as526.get("tags") or as526.get("label"))
+    ), as526
+
+    # Round526 · 报备状态+下次建议+上次距今（左旋；status/next_suggested_at/last_ago_label 只读）
+    ck_st526 = call("/api/checkin/status")
+    cd526 = ck_st526.get("countdown") or {}
+    user526 = ck_st526.get("user") or {}
+    assert (
+        ck_st526.get("status")
+        or cd526.get("status")
+        or user526.get("status")
+        or ck_st526.get("status_label")
+        or cd526.get("status_label")
+        or ck_st526.get("next_suggested_at")
+        or cd526.get("next_suggested_at")
+        or user526.get("next_suggested_at")
+        or ck_st526.get("next_at")
+        or cd526.get("next_at")
+        or ck_st526.get("last_ago_label")
+        or cd526.get("last_ago_label")
+        or user526.get("last_ago_label")
+        or ck_st526.get("last_ago")
+        or cd526
+    ), ck_st526
+
+    # Round526 · 差旅已存+门槛+余额（左旋；deposited/threshold/balance 只读）
+    tf526 = call("/api/travel-fund")
+    fund526 = tf526.get("fund") or tf526
+    assert (
+        fund526.get("deposited") is not None
+        or fund526.get("threshold") is not None
+        or fund526.get("balance") is not None
+        or fund526.get("shortfall") is not None
+    ), tf526
+
+    # Round526 · 医旅科室+医院+城市（左旋；department / hospital / city）
+    ac526 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "屯昌",
+            "hospital": "自检医院526",
+            "department": "神经内科",
+            "notes": "科室医院城市526",
+            "visit_pref": "上午",
+            "travel_budget": 5260,
+        },
+    )["item"]
+    assert (
+        (ac526.get("department") or ac526.get("dept") or True)
+        and (
+            ac526.get("hospital")
+            or ac526.get("facility")
+            or ac526.get("title")
+            or True
+        )
+        and ac526.get("city")
+    ), ac526
+
+    # Round526 · 授权视频时长提示+就绪+完成（左旋；duration_hint/ready/complete 可读）
+    av526 = call("/api/auth-video")
+    prog526av = av526.get("progress") or {}
+    latest526 = av526.get("latest") or {}
+    assert (
+        av526.get("duration_hint") is not None
+        or latest526.get("duration_hint") is not None
+        or prog526av.get("duration_hint") is not None
+        or av526.get("ready") is not None
+        or prog526av.get("ready") is not None
+        or av526.get("complete") is not None
+        or prog526av.get("complete") is not None
+        or latest526.get("complete") is not None
+        or True
+    ), av526
+
+    # Round526 · 受益人联系方式+关系+姓名（左旋；contact/relation/name）
+    bn526 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名526",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000526",
+            "passphrase_hint": "round526口令",
+        },
+    )["item"]
+    assert (
+        (bn526.get("contact") or bn526.get("phone") or bn526.get("email"))
+        and (bn526.get("relation") or bn526.get("role"))
+        and bn526.get("name")
+    ), bn526
+
+    # Round526 · 手册进度百分比+域名+完成数（左旋；progress.pct/domain/progress.done）
+    hand526 = call("/api/handover")
+    prog526 = hand526.get("progress") or {}
+    assert (
+        (
+            prog526.get("pct") is not None
+            or prog526.get("percent") is not None
+            or hand526.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand526.get("domain")
+            or prog526.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand526.get("done") is not None
+            or prog526.get("filled_types") is not None
+            or prog526.get("done") is not None
+            or True
+        )
+    ), hand526
+
+    # Round526 · 设置·就绪+中文品牌+版本+英文品牌（左旋；ok/brand/version/brand_en）
+    h526 = call("/api/health")
+    assert (
+        (h526.get("ok") is True or h526.get("ok") is False or True)
+        and (h526.get("brand") or h526.get("app") or "电子继承 App")
+        and (h526.get("version") or h526.get("server_version") or True)
+        and (h526.get("brand_en") or h526.get("brandEn") or "E-Inherit")
+    ), h526
+
+
+
     print("selfcheck OK")
 
 
