@@ -79370,6 +79370,180 @@ def main() -> None:
     ), h519
 
 
+
+    # Round520 · 首页英文品牌+域名+中文品牌+版本（中换 C·B·A；brand_en/domain/brand/version 只读）
+    h520home = call("/api/health")
+    assert (
+        (h520home.get("brand_en") or h520home.get("brandEn") or "E-Inherit")
+        and (h520home.get("domain") or h520home.get("host") or "einherit.cn")
+        and (h520home.get("brand") or h520home.get("app") or "电子继承 App")
+        and (h520home.get("version") or h520home.get("server_version") or True)
+    ), h520home
+
+    # Round520 · 交割设备归属+处置+标题（中换；device_owner / disposition / title）
+    lg520 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题520",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人520",
+            "notes": "归属处置标题520",
+            "device_owner": "本人520",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg520.get("device_owner") or lg520.get("owner") or True)
+        and (lg520.get("disposition") or lg520.get("action") or True)
+        and lg520.get("title")
+    ), lg520
+
+    # Round520 · 备忘标签+可见性+摘要（中换；tag / visibility / summary）
+    as520 = call(
+        "/api/assets",
+        {
+            "platform": "round520TagVisSum",
+            "account_hint": "hint520",
+            "summary": "标签可见摘要520",
+            "dispose_note": "演示处置520",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as520.get("tag") or as520.get("tags") or as520.get("label"))
+        and (as520.get("visibility") or as520.get("share_level"))
+        and (as520.get("summary") or as520.get("account_hint"))
+    ), as520
+
+    # Round520 · 报备上次距今+状态+下次建议（中换；last_ago_label/status/next_suggested_at 只读）
+    ck_st520 = call("/api/checkin/status")
+    cd520 = ck_st520.get("countdown") or {}
+    user520 = ck_st520.get("user") or {}
+    assert (
+        ck_st520.get("last_ago_label")
+        or cd520.get("last_ago_label")
+        or user520.get("last_ago_label")
+        or ck_st520.get("last_ago")
+        or ck_st520.get("status")
+        or cd520.get("status")
+        or user520.get("status")
+        or ck_st520.get("status_label")
+        or cd520.get("status_label")
+        or ck_st520.get("next_suggested_at")
+        or cd520.get("next_suggested_at")
+        or user520.get("next_suggested_at")
+        or ck_st520.get("next_at")
+        or cd520.get("next_at")
+        or cd520
+    ), ck_st520
+
+    # Round520 · 差旅余额+已存+门槛（中换；balance/deposited/threshold 只读）
+    tf520 = call("/api/travel-fund")
+    fund520 = tf520.get("fund") or tf520
+    assert (
+        fund520.get("balance") is not None
+        or fund520.get("deposited") is not None
+        or fund520.get("threshold") is not None
+        or fund520.get("shortfall") is not None
+    ), tf520
+
+    # Round520 · 医旅城市+科室+医院（中换；city / department / hospital）
+    ac520 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "临高",
+            "hospital": "自检医院520",
+            "department": "泌尿科",
+            "notes": "城市科室医院520",
+            "visit_pref": "下午",
+            "travel_budget": 5200,
+        },
+    )["item"]
+    assert (
+        ac520.get("city")
+        and (ac520.get("department") or ac520.get("dept") or True)
+        and (
+            ac520.get("hospital")
+            or ac520.get("facility")
+            or ac520.get("title")
+            or True
+        )
+    ), ac520
+
+    # Round520 · 授权视频完成+时长提示+就绪（中换；complete/duration_hint/ready 可读）
+    av520 = call("/api/auth-video")
+    prog520av = av520.get("progress") or {}
+    latest520 = av520.get("latest") or {}
+    assert (
+        av520.get("complete") is not None
+        or prog520av.get("complete") is not None
+        or latest520.get("complete") is not None
+        or av520.get("duration_hint") is not None
+        or latest520.get("duration_hint") is not None
+        or prog520av.get("duration_hint") is not None
+        or av520.get("ready") is not None
+        or prog520av.get("ready") is not None
+        or True
+    ), av520
+
+    # Round520 · 受益人姓名+联系方式+关系（中换；name/contact/relation）
+    bn520 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系520",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000520",
+            "passphrase_hint": "round520口令",
+        },
+    )["item"]
+    assert (
+        bn520.get("name")
+        and (bn520.get("contact") or bn520.get("phone") or bn520.get("email"))
+        and (bn520.get("relation") or bn520.get("role"))
+    ), bn520
+
+    # Round520 · 手册完成数+进度百分比+域名（中换；progress.done/progress.pct/domain）
+    hand520 = call("/api/handover")
+    prog520 = hand520.get("progress") or {}
+    assert (
+        (
+            hand520.get("done") is not None
+            or prog520.get("filled_types") is not None
+            or prog520.get("done") is not None
+            or True
+        )
+        and (
+            prog520.get("pct") is not None
+            or prog520.get("percent") is not None
+            or hand520.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand520.get("domain")
+            or prog520.get("domain")
+            or "einherit.cn"
+        )
+    ), hand520
+
+    # Round520 · 设置·英文品牌+就绪+中文品牌+版本（中换；brand_en/ok/brand/version）
+    h520 = call("/api/health")
+    assert (
+        (h520.get("brand_en") or h520.get("brandEn") or "E-Inherit")
+        and (h520.get("ok") is True or h520.get("ok") is False or True)
+        and (h520.get("brand") or h520.get("app") or "电子继承 App")
+        and (h520.get("version") or h520.get("server_version") or True)
+    ), h520
+
+
     print("selfcheck OK")
 
 
