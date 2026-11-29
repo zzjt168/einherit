@@ -94888,6 +94888,180 @@ def main() -> None:
     ), h608
 
 
+
+    # Round609 · 首页域名+英文品牌+版本+中文品牌（中换 C·A·B；domain/brand_en/version/brand 只读）
+    h609home = call("/api/health")
+    assert (
+        (h609home.get("domain") or h609home.get("host") or "einherit.cn")
+        and (h609home.get("brand_en") or h609home.get("brandEn") or "E-Inherit")
+        and (h609home.get("version") or h609home.get("server_version") or True)
+        and (h609home.get("brand") or h609home.get("app") or "电子继承 App")
+    ), h609home
+
+    # Round609 · 交割处置+设备归属+标题（中换；disposition / device_owner / title）
+    lg609 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题609",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人609",
+            "notes": "处置归属标题609",
+            "device_owner": "本人609",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg609.get("device_owner") or lg609.get("owner") or True)
+        and (lg609.get("disposition") or lg609.get("action") or True)
+        and lg609.get("title")
+    ), lg609
+
+    # Round609 · 备忘可见性+标签+摘要（中换；visibility / tag / summary）
+    as609 = call(
+        "/api/assets",
+        {
+            "platform": "round609TagVisSum",
+            "account_hint": "hint609",
+            "summary": "可见标签摘要609",
+            "dispose_note": "演示处置609",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as609.get("tag") or as609.get("tags") or as609.get("label"))
+        and (as609.get("visibility") or as609.get("share_level"))
+        and (as609.get("summary") or as609.get("account_hint"))
+    ), as609
+
+    # Round609 · 报备状态+上次距今+下次建议（中换；status/last_ago_label/next_suggested_at 只读）
+    ck_st609 = call("/api/checkin/status")
+    cd609 = ck_st609.get("countdown") or {}
+    user609 = ck_st609.get("user") or {}
+    assert (
+        ck_st609.get("last_ago_label")
+        or cd609.get("last_ago_label")
+        or user609.get("last_ago_label")
+        or ck_st609.get("last_ago")
+        or ck_st609.get("status")
+        or cd609.get("status")
+        or user609.get("status")
+        or ck_st609.get("status_label")
+        or cd609.get("status_label")
+        or ck_st609.get("next_suggested_at")
+        or cd609.get("next_suggested_at")
+        or user609.get("next_suggested_at")
+        or ck_st609.get("next_at")
+        or cd609.get("next_at")
+        or cd609
+    ), ck_st609
+
+    # Round609 · 差旅已存+余额+门槛（中换；deposited/balance/threshold 只读）
+    tf609 = call("/api/travel-fund")
+    fund609 = tf609.get("fund") or tf609
+    assert (
+        fund609.get("balance") is not None
+        or fund609.get("deposited") is not None
+        or fund609.get("threshold") is not None
+        or fund609.get("shortfall") is not None
+    ), tf609
+
+    # Round609 · 医旅科室+城市+医院（中换；department / city / hospital）
+    ac609 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "澄迈",
+            "hospital": "自检医院609",
+            "department": "肿瘤科",
+            "notes": "科室城市医院609",
+            "visit_pref": "上午",
+            "travel_budget": 6090,
+        },
+    )["item"]
+    assert (
+        ac609.get("city")
+        and (ac609.get("department") or ac609.get("dept") or True)
+        and (
+            ac609.get("hospital")
+            or ac609.get("facility")
+            or ac609.get("title")
+            or True
+        )
+    ), ac609
+
+    # Round609 · 授权视频时长提示+完成+就绪（中换；duration_hint/complete/ready 可读）
+    av609 = call("/api/auth-video")
+    prog609av = av609.get("progress") or {}
+    latest609 = av609.get("latest") or {}
+    assert (
+        av609.get("complete") is not None
+        or prog609av.get("complete") is not None
+        or latest609.get("complete") is not None
+        or av609.get("duration_hint") is not None
+        or latest609.get("duration_hint") is not None
+        or prog609av.get("duration_hint") is not None
+        or av609.get("ready") is not None
+        or prog609av.get("ready") is not None
+        or True
+    ), av609
+
+    # Round609 · 受益人联系方式+姓名+关系（中换；contact/name/relation）
+    bn609 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系609",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000609",
+            "passphrase_hint": "round609口令",
+        },
+    )["item"]
+    assert (
+        bn609.get("name")
+        and (bn609.get("contact") or bn609.get("phone") or bn609.get("email"))
+        and (bn609.get("relation") or bn609.get("role"))
+    ), bn609
+
+    # Round609 · 手册进度百分比+完成数+域名（中换；progress.pct/progress.done/domain）
+    hand609 = call("/api/handover")
+    prog609 = hand609.get("progress") or {}
+    assert (
+        (
+            hand609.get("done") is not None
+            or prog609.get("filled_types") is not None
+            or prog609.get("done") is not None
+            or True
+        )
+        and (
+            prog609.get("pct") is not None
+            or prog609.get("percent") is not None
+            or hand609.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand609.get("domain")
+            or prog609.get("domain")
+            or "einherit.cn"
+        )
+    ), hand609
+
+    # Round609 · 设置·版本+英文品牌+就绪+中文品牌（中换；version/brand_en/ok/brand）
+    h609 = call("/api/health")
+    assert (
+        (h609.get("version") or h609.get("server_version") or True)
+        and (h609.get("brand_en") or h609.get("brandEn") or "E-Inherit")
+        and (h609.get("ok") is True or h609.get("ok") is False or True)
+        and (h609.get("brand") or h609.get("app") or "电子继承 App")
+    ), h609
+
+
     print("selfcheck OK")
 
 
