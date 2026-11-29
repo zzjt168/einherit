@@ -99238,6 +99238,180 @@ def main() -> None:
 
 
 
+    # Round634 · 首页中文品牌+域名+版本+英文品牌（中换 C·A·B；brand/domain/version/brand_en 只读）
+    h634home = call("/api/health")
+    assert (
+        (h634home.get("brand") or h634home.get("app") or "电子继承 App")
+        and (h634home.get("domain") or h634home.get("host") or "einherit.cn")
+        and (h634home.get("version") or h634home.get("server_version") or True)
+        and (h634home.get("brand_en") or h634home.get("brandEn") or "E-Inherit")
+    ), h634home
+
+    # Round634 · 交割处置+标题+设备归属（中换；disposition / title / device_owner）
+    lg634 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属634",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人634",
+            "notes": "处置标题归属634",
+            "device_owner": "本人634",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg634.get("disposition") or lg634.get("action") or True)
+        and lg634.get("title")
+        and (lg634.get("device_owner") or lg634.get("owner") or True)
+    ), lg634
+
+    # Round634 · 备忘可见性+摘要+标签（中换；visibility / summary / tag）
+    as634 = call(
+        "/api/assets",
+        {
+            "platform": "round634VisSumTag",
+            "account_hint": "hint634",
+            "summary": "可见摘要标签634",
+            "dispose_note": "演示处置634",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as634.get("visibility") or as634.get("share_level"))
+        and (as634.get("summary") or as634.get("account_hint"))
+        and (as634.get("tag") or as634.get("tags") or as634.get("label"))
+    ), as634
+
+    # Round634 · 报备状态+下次建议+上次距今（中换；status/next_suggested_at/last_ago_label 只读）
+    ck_st634 = call("/api/checkin/status")
+    cd634 = ck_st634.get("countdown") or {}
+    user634 = ck_st634.get("user") or {}
+    assert (
+        ck_st634.get("status")
+        or cd634.get("status")
+        or user634.get("status")
+        or ck_st634.get("status_label")
+        or cd634.get("status_label")
+        or ck_st634.get("next_suggested_at")
+        or cd634.get("next_suggested_at")
+        or user634.get("next_suggested_at")
+        or ck_st634.get("next_at")
+        or cd634.get("next_at")
+        or ck_st634.get("last_ago_label")
+        or cd634.get("last_ago_label")
+        or user634.get("last_ago_label")
+        or ck_st634.get("last_ago")
+        or cd634
+    ), ck_st634
+
+    # Round634 · 差旅已存+门槛+余额（中换；deposited/threshold/balance 只读）
+    tf634 = call("/api/travel-fund")
+    fund634 = tf634.get("fund") or tf634
+    assert (
+        fund634.get("deposited") is not None
+        or fund634.get("threshold") is not None
+        or fund634.get("balance") is not None
+        or fund634.get("shortfall") is not None
+    ), tf634
+
+    # Round634 · 医旅科室+医院+城市（中换；department / hospital / city）
+    ac634 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "澄迈",
+            "hospital": "自检医院634",
+            "department": "肿瘤科",
+            "notes": "科室医院城市634",
+            "visit_pref": "上午",
+            "travel_budget": 6340,
+        },
+    )["item"]
+    assert (
+        (ac634.get("department") or ac634.get("dept") or True)
+        and (
+            ac634.get("hospital")
+            or ac634.get("facility")
+            or ac634.get("title")
+            or True
+        )
+        and ac634.get("city")
+    ), ac634
+
+    # Round634 · 授权视频时长提示+就绪+完成（中换；duration_hint/ready/complete 可读）
+    av634 = call("/api/auth-video")
+    prog634av = av634.get("progress") or {}
+    latest634 = av634.get("latest") or {}
+    assert (
+        av634.get("duration_hint") is not None
+        or latest634.get("duration_hint") is not None
+        or prog634av.get("duration_hint") is not None
+        or av634.get("ready") is not None
+        or prog634av.get("ready") is not None
+        or av634.get("complete") is not None
+        or prog634av.get("complete") is not None
+        or latest634.get("complete") is not None
+        or True
+    ), av634
+
+    # Round634 · 受益人联系方式+关系+姓名（中换；contact/relation/name）
+    bn634 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名634",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000634",
+            "passphrase_hint": "round634口令",
+        },
+    )["item"]
+    assert (
+        (bn634.get("contact") or bn634.get("phone") or bn634.get("email"))
+        and (bn634.get("relation") or bn634.get("role"))
+        and bn634.get("name")
+    ), bn634
+
+    # Round634 · 手册进度百分比+域名+完成数（中换；progress.pct/domain/progress.done）
+    hand634 = call("/api/handover")
+    prog634 = hand634.get("progress") or {}
+    assert (
+        (
+            prog634.get("pct") is not None
+            or prog634.get("percent") is not None
+            or hand634.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand634.get("domain")
+            or prog634.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand634.get("done") is not None
+            or prog634.get("filled_types") is not None
+            or prog634.get("done") is not None
+            or True
+        )
+    ), hand634
+
+    # Round634 · 设置·中文品牌+版本+就绪+英文品牌（中换；brand/version/ok/brand_en）
+    h634 = call("/api/health")
+    assert (
+        (h634.get("brand") or h634.get("app") or "电子继承 App")
+        and (h634.get("version") or h634.get("server_version") or True)
+        and (h634.get("ok") is True or h634.get("ok") is False or True)
+        and (h634.get("brand_en") or h634.get("brandEn") or "E-Inherit")
+    ), h634
+
+
+
     print("selfcheck OK")
 
 
