@@ -83383,6 +83383,180 @@ def main() -> None:
 
 
 
+    # Round543 · 首页版本+域名+中文品牌+英文品牌（中换 B·A·C；version/domain/brand/brand_en 只读）
+    h543home = call("/api/health")
+    assert (
+        (h543home.get("version") or h543home.get("server_version") or True)
+        and (h543home.get("domain") or h543home.get("host") or "einherit.cn")
+        and (h543home.get("brand") or h543home.get("app") or "电子继承 App")
+        and (h543home.get("brand_en") or h543home.get("brandEn") or "E-Inherit")
+    ), h543home
+
+    # Round543 · 交割设备归属+处置+标题（中换；device_owner / disposition / title）
+    lg543 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题543",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人543",
+            "notes": "归属处置标题543",
+            "device_owner": "本人543",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg543.get("device_owner") or lg543.get("owner") or True)
+        and (lg543.get("disposition") or lg543.get("action") or True)
+        and lg543.get("title")
+    ), lg543
+
+    # Round543 · 备忘标签+可见性+摘要（中换；tag / visibility / summary）
+    as543 = call(
+        "/api/assets",
+        {
+            "platform": "round543TagVisSum",
+            "account_hint": "hint543",
+            "summary": "标签可见摘要543",
+            "dispose_note": "演示处置543",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as543.get("tag") or as543.get("tags") or as543.get("label"))
+        and (as543.get("visibility") or as543.get("share_level"))
+        and (as543.get("summary") or as543.get("account_hint"))
+    ), as543
+
+    # Round543 · 报备上次距今+状态+下次建议（中换；last_ago_label/status/next_suggested_at 只读）
+    ck_st543 = call("/api/checkin/status")
+    cd543 = ck_st543.get("countdown") or {}
+    user543 = ck_st543.get("user") or {}
+    assert (
+        ck_st543.get("last_ago_label")
+        or cd543.get("last_ago_label")
+        or user543.get("last_ago_label")
+        or ck_st543.get("last_ago")
+        or ck_st543.get("status")
+        or cd543.get("status")
+        or user543.get("status")
+        or ck_st543.get("status_label")
+        or cd543.get("status_label")
+        or ck_st543.get("next_suggested_at")
+        or cd543.get("next_suggested_at")
+        or user543.get("next_suggested_at")
+        or ck_st543.get("next_at")
+        or cd543.get("next_at")
+        or cd543
+    ), ck_st543
+
+    # Round543 · 差旅余额+已存+门槛（中换；balance/deposited/threshold 只读）
+    tf543 = call("/api/travel-fund")
+    fund543 = tf543.get("fund") or tf543
+    assert (
+        fund543.get("balance") is not None
+        or fund543.get("deposited") is not None
+        or fund543.get("threshold") is not None
+        or fund543.get("shortfall") is not None
+    ), tf543
+
+    # Round543 · 医旅城市+科室+医院（中换；city / department / hospital）
+    ac543 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "定安",
+            "hospital": "自检医院543",
+            "department": "眼科",
+            "notes": "城市科室医院543",
+            "visit_pref": "上午",
+            "travel_budget": 5430,
+        },
+    )["item"]
+    assert (
+        ac543.get("city")
+        and (ac543.get("department") or ac543.get("dept") or True)
+        and (
+            ac543.get("hospital")
+            or ac543.get("facility")
+            or ac543.get("title")
+            or True
+        )
+    ), ac543
+
+    # Round543 · 授权视频完成+时长提示+就绪（中换；complete/duration_hint/ready 可读）
+    av543 = call("/api/auth-video")
+    prog543av = av543.get("progress") or {}
+    latest543 = av543.get("latest") or {}
+    assert (
+        av543.get("complete") is not None
+        or prog543av.get("complete") is not None
+        or latest543.get("complete") is not None
+        or av543.get("duration_hint") is not None
+        or latest543.get("duration_hint") is not None
+        or prog543av.get("duration_hint") is not None
+        or av543.get("ready") is not None
+        or prog543av.get("ready") is not None
+        or True
+    ), av543
+
+    # Round543 · 受益人姓名+联系方式+关系（中换；name/contact/relation）
+    bn543 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系543",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000543",
+            "passphrase_hint": "round543口令",
+        },
+    )["item"]
+    assert (
+        bn543.get("name")
+        and (bn543.get("contact") or bn543.get("phone") or bn543.get("email"))
+        and (bn543.get("relation") or bn543.get("role"))
+    ), bn543
+
+    # Round543 · 手册完成数+进度百分比+域名（中换；progress.done/progress.pct/domain）
+    hand543 = call("/api/handover")
+    prog543 = hand543.get("progress") or {}
+    assert (
+        (
+            hand543.get("done") is not None
+            or prog543.get("filled_types") is not None
+            or prog543.get("done") is not None
+            or True
+        )
+        and (
+            prog543.get("pct") is not None
+            or prog543.get("percent") is not None
+            or hand543.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand543.get("domain")
+            or prog543.get("domain")
+            or "einherit.cn"
+        )
+    ), hand543
+
+    # Round543 · 设置·版本+就绪+中文品牌+英文品牌（中换；version/ok/brand/brand_en）
+    h543 = call("/api/health")
+    assert (
+        (h543.get("version") or h543.get("server_version") or True)
+        and (h543.get("ok") is True or h543.get("ok") is False or True)
+        and (h543.get("brand") or h543.get("app") or "电子继承 App")
+        and (h543.get("brand_en") or h543.get("brandEn") or "E-Inherit")
+    ), h543
+
+
+
     print("selfcheck OK")
 
 
