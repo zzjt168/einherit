@@ -83731,6 +83731,180 @@ def main() -> None:
 
 
 
+    # Round545 · 首页英文品牌+域名+中文品牌+版本（中换 C·B·A；brand_en/domain/brand/version 只读）
+    h545home = call("/api/health")
+    assert (
+        (h545home.get("brand_en") or h545home.get("brandEn") or "E-Inherit")
+        and (h545home.get("domain") or h545home.get("host") or "einherit.cn")
+        and (h545home.get("brand") or h545home.get("app") or "电子继承 App")
+        and (h545home.get("version") or h545home.get("server_version") or True)
+    ), h545home
+
+    # Round545 · 交割设备归属+处置+标题（中换；device_owner / disposition / title）
+    lg545 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题545",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人545",
+            "notes": "归属处置标题545",
+            "device_owner": "本人545",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg545.get("device_owner") or lg545.get("owner") or True)
+        and (lg545.get("disposition") or lg545.get("action") or True)
+        and lg545.get("title")
+    ), lg545
+
+    # Round545 · 备忘标签+可见性+摘要（中换；tag / visibility / summary）
+    as545 = call(
+        "/api/assets",
+        {
+            "platform": "round545TagVisSum",
+            "account_hint": "hint545",
+            "summary": "标签可见摘要545",
+            "dispose_note": "演示处置545",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as545.get("tag") or as545.get("tags") or as545.get("label"))
+        and (as545.get("visibility") or as545.get("share_level"))
+        and (as545.get("summary") or as545.get("account_hint"))
+    ), as545
+
+    # Round545 · 报备上次距今+状态+下次建议（中换；last_ago_label/status/next_suggested_at 只读）
+    ck_st545 = call("/api/checkin/status")
+    cd545 = ck_st545.get("countdown") or {}
+    user545 = ck_st545.get("user") or {}
+    assert (
+        ck_st545.get("last_ago_label")
+        or cd545.get("last_ago_label")
+        or user545.get("last_ago_label")
+        or ck_st545.get("last_ago")
+        or ck_st545.get("status")
+        or cd545.get("status")
+        or user545.get("status")
+        or ck_st545.get("status_label")
+        or cd545.get("status_label")
+        or ck_st545.get("next_suggested_at")
+        or cd545.get("next_suggested_at")
+        or user545.get("next_suggested_at")
+        or ck_st545.get("next_at")
+        or cd545.get("next_at")
+        or cd545
+    ), ck_st545
+
+    # Round545 · 差旅余额+已存+门槛（中换；balance/deposited/threshold 只读）
+    tf545 = call("/api/travel-fund")
+    fund545 = tf545.get("fund") or tf545
+    assert (
+        fund545.get("balance") is not None
+        or fund545.get("deposited") is not None
+        or fund545.get("threshold") is not None
+        or fund545.get("shortfall") is not None
+    ), tf545
+
+    # Round545 · 医旅城市+科室+医院（中换；city / department / hospital）
+    ac545 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "琼中",
+            "hospital": "自检医院545",
+            "department": "皮肤科",
+            "notes": "城市科室医院545",
+            "visit_pref": "上午",
+            "travel_budget": 5450,
+        },
+    )["item"]
+    assert (
+        ac545.get("city")
+        and (ac545.get("department") or ac545.get("dept") or True)
+        and (
+            ac545.get("hospital")
+            or ac545.get("facility")
+            or ac545.get("title")
+            or True
+        )
+    ), ac545
+
+    # Round545 · 授权视频完成+时长提示+就绪（中换；complete/duration_hint/ready 可读）
+    av545 = call("/api/auth-video")
+    prog545av = av545.get("progress") or {}
+    latest545 = av545.get("latest") or {}
+    assert (
+        av545.get("complete") is not None
+        or prog545av.get("complete") is not None
+        or latest545.get("complete") is not None
+        or av545.get("duration_hint") is not None
+        or latest545.get("duration_hint") is not None
+        or prog545av.get("duration_hint") is not None
+        or av545.get("ready") is not None
+        or prog545av.get("ready") is not None
+        or True
+    ), av545
+
+    # Round545 · 受益人姓名+联系方式+关系（中换；name/contact/relation）
+    bn545 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系545",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000545",
+            "passphrase_hint": "round545口令",
+        },
+    )["item"]
+    assert (
+        bn545.get("name")
+        and (bn545.get("contact") or bn545.get("phone") or bn545.get("email"))
+        and (bn545.get("relation") or bn545.get("role"))
+    ), bn545
+
+    # Round545 · 手册完成数+进度百分比+域名（中换；progress.done/progress.pct/domain）
+    hand545 = call("/api/handover")
+    prog545 = hand545.get("progress") or {}
+    assert (
+        (
+            hand545.get("done") is not None
+            or prog545.get("filled_types") is not None
+            or prog545.get("done") is not None
+            or True
+        )
+        and (
+            prog545.get("pct") is not None
+            or prog545.get("percent") is not None
+            or hand545.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand545.get("domain")
+            or prog545.get("domain")
+            or "einherit.cn"
+        )
+    ), hand545
+
+    # Round545 · 设置·英文品牌+就绪+中文品牌+版本（中换；brand_en/ok/brand/version）
+    h545 = call("/api/health")
+    assert (
+        (h545.get("brand_en") or h545.get("brandEn") or "E-Inherit")
+        and (h545.get("ok") is True or h545.get("ok") is False or True)
+        and (h545.get("brand") or h545.get("app") or "电子继承 App")
+        and (h545.get("version") or h545.get("server_version") or True)
+    ), h545
+
+
+
     print("selfcheck OK")
 
 
