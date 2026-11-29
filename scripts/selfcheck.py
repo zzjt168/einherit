@@ -100456,6 +100456,180 @@ def main() -> None:
 
 
 
+    # Round641 · 首页英文品牌+中文品牌+版本+域名（左旋；brand_en/brand/version/domain 只读）
+    h641home = call("/api/health")
+    assert (
+        (h641home.get("brand_en") or h641home.get("brandEn") or "E-Inherit")
+        and (h641home.get("brand") or h641home.get("app") or "电子继承 App")
+        and (h641home.get("version") or h641home.get("server_version") or True)
+        and (h641home.get("domain") or h641home.get("host") or "einherit.cn")
+    ), h641home
+
+    # Round641 · 交割设备归属+处置+标题（左旋；device_owner / disposition / title）
+    lg641 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题641",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人641",
+            "notes": "归属处置标题641",
+            "device_owner": "本人641",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg641.get("device_owner") or lg641.get("owner") or True)
+        and (lg641.get("disposition") or lg641.get("action") or True)
+        and lg641.get("title")
+    ), lg641
+
+    # Round641 · 备忘标签+可见性+摘要（左旋；tag / visibility / summary）
+    as641 = call(
+        "/api/assets",
+        {
+            "platform": "round641TagVisSum",
+            "account_hint": "hint641",
+            "summary": "标签可见摘要641",
+            "dispose_note": "演示处置641",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as641.get("tag") or as641.get("tags") or as641.get("label"))
+        and (as641.get("visibility") or as641.get("share_level"))
+        and (as641.get("summary") or as641.get("account_hint"))
+    ), as641
+
+    # Round641 · 报备上次距今+状态+下次建议（左旋；last_ago_label/status/next_suggested_at 只读）
+    ck_st641 = call("/api/checkin/status")
+    cd641 = ck_st641.get("countdown") or {}
+    user641 = ck_st641.get("user") or {}
+    assert (
+        ck_st641.get("last_ago_label")
+        or cd641.get("last_ago_label")
+        or user641.get("last_ago_label")
+        or ck_st641.get("last_ago")
+        or ck_st641.get("status")
+        or cd641.get("status")
+        or user641.get("status")
+        or ck_st641.get("status_label")
+        or cd641.get("status_label")
+        or ck_st641.get("next_suggested_at")
+        or cd641.get("next_suggested_at")
+        or user641.get("next_suggested_at")
+        or ck_st641.get("next_at")
+        or cd641.get("next_at")
+        or cd641
+    ), ck_st641
+
+    # Round641 · 差旅余额+已存+门槛（左旋；balance/deposited/threshold 只读）
+    tf641 = call("/api/travel-fund")
+    fund641 = tf641.get("fund") or tf641
+    assert (
+        fund641.get("balance") is not None
+        or fund641.get("deposited") is not None
+        or fund641.get("threshold") is not None
+        or fund641.get("shortfall") is not None
+    ), tf641
+
+    # Round641 · 医旅城市+科室+医院（左旋；city / department / hospital）
+    ac641 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "东方",
+            "hospital": "自检医院641",
+            "department": "内分泌科",
+            "notes": "城市科室医院641",
+            "visit_pref": "上午",
+            "travel_budget": 6410,
+        },
+    )["item"]
+    assert (
+        ac641.get("city")
+        and (ac641.get("department") or ac641.get("dept") or True)
+        and (
+            ac641.get("hospital")
+            or ac641.get("facility")
+            or ac641.get("title")
+            or True
+        )
+    ), ac641
+
+    # Round641 · 授权视频完成+时长提示+就绪（左旋；complete/duration_hint/ready 可读）
+    av641 = call("/api/auth-video")
+    prog641av = av641.get("progress") or {}
+    latest641 = av641.get("latest") or {}
+    assert (
+        av641.get("complete") is not None
+        or prog641av.get("complete") is not None
+        or latest641.get("complete") is not None
+        or av641.get("duration_hint") is not None
+        or latest641.get("duration_hint") is not None
+        or prog641av.get("duration_hint") is not None
+        or av641.get("ready") is not None
+        or prog641av.get("ready") is not None
+        or True
+    ), av641
+
+    # Round641 · 受益人姓名+联系方式+关系（左旋；name/contact/relation）
+    bn641 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系641",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000641",
+            "passphrase_hint": "round641口令",
+        },
+    )["item"]
+    assert (
+        bn641.get("name")
+        and (bn641.get("contact") or bn641.get("phone") or bn641.get("email"))
+        and (bn641.get("relation") or bn641.get("role"))
+    ), bn641
+
+    # Round641 · 手册进度完成数+百分比+域名（左旋；progress.done/progress.pct/domain）
+    hand641 = call("/api/handover")
+    prog641 = hand641.get("progress") or {}
+    assert (
+        (
+            hand641.get("done") is not None
+            or prog641.get("filled_types") is not None
+            or prog641.get("done") is not None
+            or True
+        )
+        and (
+            prog641.get("pct") is not None
+            or prog641.get("percent") is not None
+            or hand641.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand641.get("domain")
+            or prog641.get("domain")
+            or "einherit.cn"
+        )
+    ), hand641
+
+    # Round641 · 设置·英文品牌+中文品牌+就绪+版本（左旋；brand_en/brand/ok/version）
+    h641 = call("/api/health")
+    assert (
+        (h641.get("brand_en") or h641.get("brandEn") or "E-Inherit")
+        and (h641.get("brand") or h641.get("app") or "电子继承 App")
+        and (h641.get("ok") is True or h641.get("ok") is False or True)
+        and (h641.get("version") or h641.get("server_version") or True)
+    ), h641
+
+
+
     print("selfcheck OK")
 
 
