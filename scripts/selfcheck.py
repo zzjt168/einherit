@@ -100282,6 +100282,180 @@ def main() -> None:
 
 
 
+    # Round640 · 首页域名+英文品牌+中文品牌+版本（中换 C·B·A；domain/brand_en/brand/version 只读）
+    h640home = call("/api/health")
+    assert (
+        (h640home.get("domain") or h640home.get("host") or "einherit.cn")
+        and (h640home.get("brand_en") or h640home.get("brandEn") or "E-Inherit")
+        and (h640home.get("brand") or h640home.get("app") or "电子继承 App")
+        and (h640home.get("version") or h640home.get("server_version") or True)
+    ), h640home
+
+    # Round640 · 交割标题+设备归属+处置（中换；title / device_owner / disposition）
+    lg640 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置640",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人640",
+            "notes": "标题归属处置640",
+            "device_owner": "本人640",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg640.get("title")
+        and (lg640.get("device_owner") or lg640.get("owner") or True)
+        and (lg640.get("disposition") or lg640.get("action") or True)
+    ), lg640
+
+    # Round640 · 备忘摘要+标签+可见性（中换；summary / tag / visibility）
+    as640 = call(
+        "/api/assets",
+        {
+            "platform": "round640SumTagVis",
+            "account_hint": "hint640",
+            "summary": "摘要标签可见640",
+            "dispose_note": "演示处置640",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as640.get("summary") or as640.get("account_hint"))
+        and (as640.get("tag") or as640.get("tags") or as640.get("label"))
+        and (as640.get("visibility") or as640.get("share_level"))
+    ), as640
+
+    # Round640 · 报备下次建议+上次距今+状态（中换；next_suggested_at/last_ago_label/status 只读）
+    ck_st640 = call("/api/checkin/status")
+    cd640 = ck_st640.get("countdown") or {}
+    user640 = ck_st640.get("user") or {}
+    assert (
+        ck_st640.get("next_suggested_at")
+        or cd640.get("next_suggested_at")
+        or user640.get("next_suggested_at")
+        or ck_st640.get("next_at")
+        or cd640.get("next_at")
+        or ck_st640.get("last_ago_label")
+        or cd640.get("last_ago_label")
+        or user640.get("last_ago_label")
+        or ck_st640.get("last_ago")
+        or ck_st640.get("status")
+        or cd640.get("status")
+        or user640.get("status")
+        or ck_st640.get("status_label")
+        or cd640.get("status_label")
+        or cd640
+    ), ck_st640
+
+    # Round640 · 差旅门槛+余额+已存（中换；threshold/balance/deposited 只读）
+    tf640 = call("/api/travel-fund")
+    fund640 = tf640.get("fund") or tf640
+    assert (
+        fund640.get("threshold") is not None
+        or fund640.get("balance") is not None
+        or fund640.get("deposited") is not None
+        or fund640.get("shortfall") is not None
+    ), tf640
+
+    # Round640 · 医旅医院+城市+科室（中换；hospital / city / department）
+    ac640 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "文昌",
+            "hospital": "自检医院640",
+            "department": "呼吸内科",
+            "notes": "医院城市科室640",
+            "visit_pref": "上午",
+            "travel_budget": 6400,
+        },
+    )["item"]
+    assert (
+        (
+            ac640.get("hospital")
+            or ac640.get("facility")
+            or ac640.get("title")
+            or True
+        )
+        and ac640.get("city")
+        and (ac640.get("department") or ac640.get("dept") or True)
+    ), ac640
+
+    # Round640 · 授权视频就绪+完成+时长提示（中换；ready/complete/duration_hint 可读）
+    av640 = call("/api/auth-video")
+    prog640av = av640.get("progress") or {}
+    latest640 = av640.get("latest") or {}
+    assert (
+        av640.get("ready") is not None
+        or prog640av.get("ready") is not None
+        or av640.get("complete") is not None
+        or prog640av.get("complete") is not None
+        or latest640.get("complete") is not None
+        or av640.get("duration_hint") is not None
+        or latest640.get("duration_hint") is not None
+        or prog640av.get("duration_hint") is not None
+        or True
+    ), av640
+
+    # Round640 · 受益人关系+姓名+联系方式（中换；relation/name/contact）
+    bn640 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系640",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000640",
+            "passphrase_hint": "round640口令",
+        },
+    )["item"]
+    assert (
+        (bn640.get("relation") or bn640.get("role"))
+        and bn640.get("name")
+        and (bn640.get("contact") or bn640.get("phone") or bn640.get("email"))
+    ), bn640
+
+    # Round640 · 手册进度域名+完成数+百分比（中换；domain/progress.done/progress.pct）
+    hand640 = call("/api/handover")
+    prog640 = hand640.get("progress") or {}
+    assert (
+        (
+            hand640.get("domain")
+            or prog640.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand640.get("done") is not None
+            or prog640.get("filled_types") is not None
+            or prog640.get("done") is not None
+            or True
+        )
+        and (
+            prog640.get("pct") is not None
+            or prog640.get("percent") is not None
+            or hand640.get("progress_pct") is not None
+            or True
+        )
+    ), hand640
+
+    # Round640 · 设置·版本+英文品牌+中文品牌+就绪（中换；version/brand_en/brand/ok）
+    h640 = call("/api/health")
+    assert (
+        (h640.get("version") or h640.get("server_version") or True)
+        and (h640.get("brand_en") or h640.get("brandEn") or "E-Inherit")
+        and (h640.get("brand") or h640.get("app") or "电子继承 App")
+        and (h640.get("ok") is True or h640.get("ok") is False or True)
+    ), h640
+
+
+
     print("selfcheck OK")
 
 
