@@ -20873,3 +20873,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsVersionOkBrandEnBrandR595CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round596 左旋：版本·英文·中文·域名 / 标题处置归属 / 摘要可见标签 / 下次状态距今 / 门槛已存余额 —— */
+#homeVersionBrandEnBrandDomainCalmBarR596,
+#checkinNextSuggestedStatusLastAgoPlainR596CopyCard,
+#travelThresholdDepositedBalancePlainR596CopyCard,
+#avReadyDurationHintCompleteCopyR596Card,
+#handDomainProgressPctDoneCopyR596Card,
+#settingsOkBrandEnBrandVersionR596CopyCard {
+  letter-spacing: 0.01em;
+}
