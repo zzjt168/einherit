@@ -20909,3 +20909,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandEnBrandOkVersionR599CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round600 中换 C·B·A：英文·版本·中文·域名 / 处置标题归属 / 可见摘要标签 / 状态下次距今 / 已存门槛余额 —— */
+#homeBrandEnVersionBrandDomainCalmBarR600,
+#checkinStatusNextSuggestedLastAgoPlainR600CopyCard,
+#travelDepositedThresholdBalancePlainR600CopyCard,
+#avDurationHintReadyCompleteCopyR600Card,
+#handProgressPctDomainDoneCopyR600Card,
+#settingsBrandEnOkBrandVersionR600CopyCard {
+  letter-spacing: 0.01em;
+}

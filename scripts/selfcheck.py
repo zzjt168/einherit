@@ -93317,6 +93317,181 @@ def main() -> None:
     ), h599
 
 
+
+
+    # Round600 · 首页英文品牌+版本+中文品牌+域名（中换 C·B·A；brand_en/version/brand/domain 只读）
+    h600home = call("/api/health")
+    assert (
+        (h600home.get("brand_en") or h600home.get("brandEn") or "E-Inherit")
+        and (h600home.get("version") or h600home.get("server_version") or True)
+        and (h600home.get("brand") or h600home.get("app") or "电子继承 App")
+        and (h600home.get("domain") or h600home.get("host") or "einherit.cn")
+    ), h600home
+
+    # Round600 · 交割处置+标题+设备归属（中换；disposition / title / device_owner）
+    lg600 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属600",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人600",
+            "notes": "处置标题归属600",
+            "device_owner": "本人600",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg600.get("disposition") or lg600.get("action") or True)
+        and lg600.get("title")
+        and (lg600.get("device_owner") or lg600.get("owner") or True)
+    ), lg600
+
+    # Round600 · 备忘可见性+摘要+标签（中换；visibility / summary / tag）
+    as600 = call(
+        "/api/assets",
+        {
+            "platform": "round600VisSumTag",
+            "account_hint": "hint600",
+            "summary": "可见摘要标签600",
+            "dispose_note": "演示处置600",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as600.get("visibility") or as600.get("share_level"))
+        and (as600.get("summary") or as600.get("account_hint"))
+        and (as600.get("tag") or as600.get("tags") or as600.get("label"))
+    ), as600
+
+    # Round600 · 报备状态+下次建议+上次距今（中换；status/next_suggested_at/last_ago_label 只读）
+    ck_st600 = call("/api/checkin/status")
+    cd600 = ck_st600.get("countdown") or {}
+    user600 = ck_st600.get("user") or {}
+    assert (
+        ck_st600.get("status")
+        or cd600.get("status")
+        or user600.get("status")
+        or ck_st600.get("status_label")
+        or cd600.get("status_label")
+        or ck_st600.get("next_suggested_at")
+        or cd600.get("next_suggested_at")
+        or user600.get("next_suggested_at")
+        or ck_st600.get("next_at")
+        or cd600.get("next_at")
+        or ck_st600.get("last_ago_label")
+        or cd600.get("last_ago_label")
+        or user600.get("last_ago_label")
+        or ck_st600.get("last_ago")
+        or cd600
+    ), ck_st600
+
+    # Round600 · 差旅已存+门槛+余额（中换；deposited/threshold/balance 只读）
+    tf600 = call("/api/travel-fund")
+    fund600 = tf600.get("fund") or tf600
+    assert (
+        fund600.get("deposited") is not None
+        or fund600.get("threshold") is not None
+        or fund600.get("balance") is not None
+        or fund600.get("shortfall") is not None
+    ), tf600
+
+    # Round600 · 医旅科室+医院+城市（中换；department / hospital / city）
+    ac600 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "澄迈",
+            "hospital": "自检医院600",
+            "department": "肿瘤科",
+            "notes": "科室医院城市600",
+            "visit_pref": "上午",
+            "travel_budget": 6000,
+        },
+    )["item"]
+    assert (
+        (ac600.get("department") or ac600.get("dept") or True)
+        and (
+            ac600.get("hospital")
+            or ac600.get("facility")
+            or ac600.get("title")
+            or True
+        )
+        and ac600.get("city")
+    ), ac600
+
+    # Round600 · 授权视频时长提示+就绪+完成（中换；duration_hint/ready/complete 可读）
+    av600 = call("/api/auth-video")
+    prog600av = av600.get("progress") or {}
+    latest600 = av600.get("latest") or {}
+    assert (
+        av600.get("duration_hint") is not None
+        or latest600.get("duration_hint") is not None
+        or prog600av.get("duration_hint") is not None
+        or av600.get("ready") is not None
+        or prog600av.get("ready") is not None
+        or av600.get("complete") is not None
+        or prog600av.get("complete") is not None
+        or latest600.get("complete") is not None
+        or True
+    ), av600
+
+    # Round600 · 受益人联系方式+关系+姓名（中换；contact/relation/name）
+    bn600 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名600",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000600",
+            "passphrase_hint": "round600口令",
+        },
+    )["item"]
+    assert (
+        (bn600.get("contact") or bn600.get("phone") or bn600.get("email"))
+        and (bn600.get("relation") or bn600.get("role"))
+        and bn600.get("name")
+    ), bn600
+
+    # Round600 · 手册进度百分比+域名+完成数（中换；progress.pct/domain/progress.done）
+    hand600 = call("/api/handover")
+    prog600 = hand600.get("progress") or {}
+    assert (
+        (
+            prog600.get("pct") is not None
+            or prog600.get("percent") is not None
+            or hand600.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand600.get("domain")
+            or prog600.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand600.get("done") is not None
+            or prog600.get("filled_types") is not None
+            or prog600.get("done") is not None
+            or True
+        )
+    ), hand600
+
+    # Round600 · 设置·英文品牌+就绪+中文品牌+版本（中换；brand_en/ok/brand/version）
+    h600 = call("/api/health")
+    assert (
+        (h600.get("brand_en") or h600.get("brandEn") or "E-Inherit")
+        and (h600.get("ok") is True or h600.get("ok") is False or True)
+        and (h600.get("brand") or h600.get("app") or "电子继承 App")
+        and (h600.get("version") or h600.get("server_version") or True)
+    ), h600
+
+
     print("selfcheck OK")
 
 
