@@ -21184,3 +21184,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandEnOkBrandVersionR627CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round628 中换 B·A·C：版本·英文·中文·域名 / 归属标题处置 / 标签摘要可见 / 上次下次状态 / 余额门槛已存 —— */
+#homeVersionBrandEnBrandDomainCalmBarR628,
+#checkinLastAgoNextSuggestedStatusPlainR628CopyCard,
+#travelBalanceThresholdDepositedPlainR628CopyCard,
+#avCompleteReadyDurationHintCopyR628Card,
+#handDoneDomainProgressPctCopyR628Card,
+#settingsOkBrandEnBrandVersionR628CopyCard {
+  letter-spacing: 0.01em;
+}
