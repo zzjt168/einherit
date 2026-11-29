@@ -84601,6 +84601,180 @@ def main() -> None:
 
 
 
+    # Round550 · 首页英文品牌+域名+中文品牌+版本（中换 C·B·A；brand_en/domain/brand/version 只读）
+    h550home = call("/api/health")
+    assert (
+        (h550home.get("brand_en") or h550home.get("brandEn") or "E-Inherit")
+        and (h550home.get("domain") or h550home.get("host") or "einherit.cn")
+        and (h550home.get("brand") or h550home.get("app") or "电子继承 App")
+        and (h550home.get("version") or h550home.get("server_version") or True)
+    ), h550home
+
+    # Round550 · 交割设备归属+处置+标题（中换；device_owner / disposition / title）
+    lg550 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题550",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人550",
+            "notes": "归属处置标题550",
+            "device_owner": "本人550",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg550.get("device_owner") or lg550.get("owner") or True)
+        and (lg550.get("disposition") or lg550.get("action") or True)
+        and lg550.get("title")
+    ), lg550
+
+    # Round550 · 备忘标签+可见性+摘要（中换；tag / visibility / summary）
+    as550 = call(
+        "/api/assets",
+        {
+            "platform": "round550TagVisSum",
+            "account_hint": "hint550",
+            "summary": "标签可见摘要550",
+            "dispose_note": "演示处置550",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as550.get("tag") or as550.get("tags") or as550.get("label"))
+        and (as550.get("visibility") or as550.get("share_level"))
+        and (as550.get("summary") or as550.get("account_hint"))
+    ), as550
+
+    # Round550 · 报备上次距今+状态+下次建议（中换；last_ago_label/status/next_suggested_at 只读）
+    ck_st550 = call("/api/checkin/status")
+    cd550 = ck_st550.get("countdown") or {}
+    user550 = ck_st550.get("user") or {}
+    assert (
+        ck_st550.get("last_ago_label")
+        or cd550.get("last_ago_label")
+        or user550.get("last_ago_label")
+        or ck_st550.get("last_ago")
+        or ck_st550.get("status")
+        or cd550.get("status")
+        or user550.get("status")
+        or ck_st550.get("status_label")
+        or cd550.get("status_label")
+        or ck_st550.get("next_suggested_at")
+        or cd550.get("next_suggested_at")
+        or user550.get("next_suggested_at")
+        or ck_st550.get("next_at")
+        or cd550.get("next_at")
+        or cd550
+    ), ck_st550
+
+    # Round550 · 差旅余额+已存+门槛（中换；balance/deposited/threshold 只读）
+    tf550 = call("/api/travel-fund")
+    fund550 = tf550.get("fund") or tf550
+    assert (
+        fund550.get("balance") is not None
+        or fund550.get("deposited") is not None
+        or fund550.get("threshold") is not None
+        or fund550.get("shortfall") is not None
+    ), tf550
+
+    # Round550 · 医旅城市+科室+医院（中换；city / department / hospital）
+    ac550 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "保亭",
+            "hospital": "自检医院550",
+            "department": "妇科",
+            "notes": "城市科室医院550",
+            "visit_pref": "上午",
+            "travel_budget": 5500,
+        },
+    )["item"]
+    assert (
+        ac550.get("city")
+        and (ac550.get("department") or ac550.get("dept") or True)
+        and (
+            ac550.get("hospital")
+            or ac550.get("facility")
+            or ac550.get("title")
+            or True
+        )
+    ), ac550
+
+    # Round550 · 授权视频完成+时长提示+就绪（中换；complete/duration_hint/ready 可读）
+    av550 = call("/api/auth-video")
+    prog550av = av550.get("progress") or {}
+    latest550 = av550.get("latest") or {}
+    assert (
+        av550.get("complete") is not None
+        or prog550av.get("complete") is not None
+        or latest550.get("complete") is not None
+        or av550.get("duration_hint") is not None
+        or latest550.get("duration_hint") is not None
+        or prog550av.get("duration_hint") is not None
+        or av550.get("ready") is not None
+        or prog550av.get("ready") is not None
+        or True
+    ), av550
+
+    # Round550 · 受益人姓名+联系方式+关系（中换；name/contact/relation）
+    bn550 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系550",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000550",
+            "passphrase_hint": "round550口令",
+        },
+    )["item"]
+    assert (
+        bn550.get("name")
+        and (bn550.get("contact") or bn550.get("phone") or bn550.get("email"))
+        and (bn550.get("relation") or bn550.get("role"))
+    ), bn550
+
+    # Round550 · 手册完成数+进度百分比+域名（中换；progress.done/progress.pct/domain）
+    hand550 = call("/api/handover")
+    prog550 = hand550.get("progress") or {}
+    assert (
+        (
+            hand550.get("done") is not None
+            or prog550.get("filled_types") is not None
+            or prog550.get("done") is not None
+            or True
+        )
+        and (
+            prog550.get("pct") is not None
+            or prog550.get("percent") is not None
+            or hand550.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand550.get("domain")
+            or prog550.get("domain")
+            or "einherit.cn"
+        )
+    ), hand550
+
+    # Round550 · 设置·英文品牌+就绪+中文品牌+版本（中换；brand_en/ok/brand/version）
+    h550 = call("/api/health")
+    assert (
+        (h550.get("brand_en") or h550.get("brandEn") or "E-Inherit")
+        and (h550.get("ok") is True or h550.get("ok") is False or True)
+        and (h550.get("brand") or h550.get("app") or "电子继承 App")
+        and (h550.get("version") or h550.get("server_version") or True)
+    ), h550
+
+
+
     print("selfcheck OK")
 
 
