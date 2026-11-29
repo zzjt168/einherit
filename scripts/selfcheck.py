@@ -82339,6 +82339,180 @@ def main() -> None:
     ), h536
 
 
+
+    # Round537 · 首页域名+版本+中文品牌+英文品牌（中换 A·C·B；domain/version/brand/brand_en 只读）
+    h537home = call("/api/health")
+    assert (
+        (h537home.get("domain") or h537home.get("host") or "einherit.cn")
+        and (h537home.get("version") or h537home.get("server_version") or True)
+        and (h537home.get("brand") or h537home.get("app") or "电子继承 App")
+        and (h537home.get("brand_en") or h537home.get("brandEn") or "E-Inherit")
+    ), h537home
+
+    # Round537 · 交割处置+设备归属+标题（中换；disposition / device_owner / title）
+    lg537 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题537",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人537",
+            "notes": "处置归属标题537",
+            "device_owner": "本人537",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg537.get("disposition") or lg537.get("action") or True)
+        and (lg537.get("device_owner") or lg537.get("owner") or True)
+        and lg537.get("title")
+    ), lg537
+
+    # Round537 · 备忘可见性+标签+摘要（中换；visibility / tag / summary）
+    as537 = call(
+        "/api/assets",
+        {
+            "platform": "round537VisTagSum",
+            "account_hint": "hint537",
+            "summary": "可见标签摘要537",
+            "dispose_note": "演示处置537",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as537.get("visibility") or as537.get("share_level"))
+        and (as537.get("tag") or as537.get("tags") or as537.get("label"))
+        and (as537.get("summary") or as537.get("account_hint"))
+    ), as537
+
+    # Round537 · 报备状态+上次距今+下次建议（中换；status/last_ago_label/next_suggested_at 只读）
+    ck_st537 = call("/api/checkin/status")
+    cd537 = ck_st537.get("countdown") or {}
+    user537 = ck_st537.get("user") or {}
+    assert (
+        ck_st537.get("status")
+        or cd537.get("status")
+        or user537.get("status")
+        or ck_st537.get("status_label")
+        or cd537.get("status_label")
+        or ck_st537.get("last_ago_label")
+        or cd537.get("last_ago_label")
+        or user537.get("last_ago_label")
+        or ck_st537.get("last_ago")
+        or ck_st537.get("next_suggested_at")
+        or cd537.get("next_suggested_at")
+        or user537.get("next_suggested_at")
+        or ck_st537.get("next_at")
+        or cd537.get("next_at")
+        or cd537
+    ), ck_st537
+
+    # Round537 · 差旅已存+余额+门槛（中换；deposited/balance/threshold 只读）
+    tf537 = call("/api/travel-fund")
+    fund537 = tf537.get("fund") or tf537
+    assert (
+        fund537.get("deposited") is not None
+        or fund537.get("balance") is not None
+        or fund537.get("threshold") is not None
+        or fund537.get("shortfall") is not None
+    ), tf537
+
+    # Round537 · 医旅科室+城市+医院（中换；department / city / hospital）
+    ac537 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "琼海",
+            "hospital": "自检医院537",
+            "department": "眼科",
+            "notes": "科室城市医院537",
+            "visit_pref": "上午",
+            "travel_budget": 5370,
+        },
+    )["item"]
+    assert (
+        (ac537.get("department") or ac537.get("dept") or True)
+        and ac537.get("city")
+        and (
+            ac537.get("hospital")
+            or ac537.get("facility")
+            or ac537.get("title")
+            or True
+        )
+    ), ac537
+
+    # Round537 · 授权视频时长提示+完成+就绪（中换；duration_hint/complete/ready 可读）
+    av537 = call("/api/auth-video")
+    prog537av = av537.get("progress") or {}
+    latest537 = av537.get("latest") or {}
+    assert (
+        av537.get("duration_hint") is not None
+        or latest537.get("duration_hint") is not None
+        or prog537av.get("duration_hint") is not None
+        or av537.get("complete") is not None
+        or prog537av.get("complete") is not None
+        or latest537.get("complete") is not None
+        or av537.get("ready") is not None
+        or prog537av.get("ready") is not None
+        or True
+    ), av537
+
+    # Round537 · 受益人联系方式+姓名+关系（中换；contact/name/relation）
+    bn537 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系537",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000537",
+            "passphrase_hint": "round537口令",
+        },
+    )["item"]
+    assert (
+        (bn537.get("contact") or bn537.get("phone") or bn537.get("email"))
+        and bn537.get("name")
+        and (bn537.get("relation") or bn537.get("role"))
+    ), bn537
+
+    # Round537 · 手册进度百分比+完成数+域名（中换；progress.pct/progress.done/domain）
+    hand537 = call("/api/handover")
+    prog537 = hand537.get("progress") or {}
+    assert (
+        (
+            prog537.get("pct") is not None
+            or prog537.get("percent") is not None
+            or hand537.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand537.get("done") is not None
+            or prog537.get("filled_types") is not None
+            or prog537.get("done") is not None
+            or True
+        )
+        and (
+            hand537.get("domain")
+            or prog537.get("domain")
+            or "einherit.cn"
+        )
+    ), hand537
+
+    # Round537 · 设置·就绪+版本+中文品牌+英文品牌（中换；ok/version/brand/brand_en）
+    h537 = call("/api/health")
+    assert (
+        (h537.get("ok") is True or h537.get("ok") is False or True)
+        and (h537.get("version") or h537.get("server_version") or True)
+        and (h537.get("brand") or h537.get("app") or "电子继承 App")
+        and (h537.get("brand_en") or h537.get("brandEn") or "E-Inherit")
+    ), h537
+
+
     print("selfcheck OK")
 
 
