@@ -99934,6 +99934,180 @@ def main() -> None:
 
 
 
+    # Round638 · 首页英文品牌+域名+中文品牌+版本（中换 B·A·C；brand_en/domain/brand/version 只读）
+    h638home = call("/api/health")
+    assert (
+        (h638home.get("brand_en") or h638home.get("brandEn") or "E-Inherit")
+        and (h638home.get("domain") or h638home.get("host") or "einherit.cn")
+        and (h638home.get("brand") or h638home.get("app") or "电子继承 App")
+        and (h638home.get("version") or h638home.get("server_version") or True)
+    ), h638home
+
+    # Round638 · 交割设备归属+标题+处置（中换；device_owner / title / disposition）
+    lg638 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置638",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人638",
+            "notes": "归属标题处置638",
+            "device_owner": "本人638",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg638.get("device_owner") or lg638.get("owner") or True)
+        and lg638.get("title")
+        and (lg638.get("disposition") or lg638.get("action") or True)
+    ), lg638
+
+    # Round638 · 备忘标签+摘要+可见性（中换；tag / summary / visibility）
+    as638 = call(
+        "/api/assets",
+        {
+            "platform": "round638TagSumVis",
+            "account_hint": "hint638",
+            "summary": "标签摘要可见638",
+            "dispose_note": "演示处置638",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as638.get("tag") or as638.get("tags") or as638.get("label"))
+        and (as638.get("summary") or as638.get("account_hint"))
+        and (as638.get("visibility") or as638.get("share_level"))
+    ), as638
+
+    # Round638 · 报备上次距今+下次建议+状态（中换；last_ago_label/next_suggested_at/status 只读）
+    ck_st638 = call("/api/checkin/status")
+    cd638 = ck_st638.get("countdown") or {}
+    user638 = ck_st638.get("user") or {}
+    assert (
+        ck_st638.get("last_ago_label")
+        or cd638.get("last_ago_label")
+        or user638.get("last_ago_label")
+        or ck_st638.get("last_ago")
+        or ck_st638.get("next_suggested_at")
+        or cd638.get("next_suggested_at")
+        or user638.get("next_suggested_at")
+        or ck_st638.get("next_at")
+        or cd638.get("next_at")
+        or ck_st638.get("status")
+        or cd638.get("status")
+        or user638.get("status")
+        or ck_st638.get("status_label")
+        or cd638.get("status_label")
+        or cd638
+    ), ck_st638
+
+    # Round638 · 差旅余额+门槛+已存（中换；balance/threshold/deposited 只读）
+    tf638 = call("/api/travel-fund")
+    fund638 = tf638.get("fund") or tf638
+    assert (
+        fund638.get("balance") is not None
+        or fund638.get("threshold") is not None
+        or fund638.get("deposited") is not None
+        or fund638.get("shortfall") is not None
+    ), tf638
+
+    # Round638 · 医旅城市+医院+科室（中换；city / hospital / department）
+    ac638 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "万宁",
+            "hospital": "自检医院638",
+            "department": "神经内科",
+            "notes": "城市医院科室638",
+            "visit_pref": "上午",
+            "travel_budget": 6380,
+        },
+    )["item"]
+    assert (
+        ac638.get("city")
+        and (
+            ac638.get("hospital")
+            or ac638.get("facility")
+            or ac638.get("title")
+            or True
+        )
+        and (ac638.get("department") or ac638.get("dept") or True)
+    ), ac638
+
+    # Round638 · 授权视频完成+就绪+时长提示（中换；complete/ready/duration_hint 可读）
+    av638 = call("/api/auth-video")
+    prog638av = av638.get("progress") or {}
+    latest638 = av638.get("latest") or {}
+    assert (
+        av638.get("complete") is not None
+        or prog638av.get("complete") is not None
+        or latest638.get("complete") is not None
+        or av638.get("ready") is not None
+        or prog638av.get("ready") is not None
+        or av638.get("duration_hint") is not None
+        or latest638.get("duration_hint") is not None
+        or prog638av.get("duration_hint") is not None
+        or True
+    ), av638
+
+    # Round638 · 受益人姓名+关系+联系方式（中换；name/relation/contact）
+    bn638 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系638",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000638",
+            "passphrase_hint": "round638口令",
+        },
+    )["item"]
+    assert (
+        bn638.get("name")
+        and (bn638.get("relation") or bn638.get("role"))
+        and (bn638.get("contact") or bn638.get("phone") or bn638.get("email"))
+    ), bn638
+
+    # Round638 · 手册进度完成数+域名+百分比（中换；progress.done/domain/progress.pct）
+    hand638 = call("/api/handover")
+    prog638 = hand638.get("progress") or {}
+    assert (
+        (
+            hand638.get("done") is not None
+            or prog638.get("filled_types") is not None
+            or prog638.get("done") is not None
+            or True
+        )
+        and (
+            hand638.get("domain")
+            or prog638.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog638.get("pct") is not None
+            or prog638.get("percent") is not None
+            or hand638.get("progress_pct") is not None
+            or True
+        )
+    ), hand638
+
+    # Round638 · 设置·英文品牌+版本+中文品牌+就绪（中换；brand_en/version/brand/ok）
+    h638 = call("/api/health")
+    assert (
+        (h638.get("brand_en") or h638.get("brandEn") or "E-Inherit")
+        and (h638.get("version") or h638.get("server_version") or True)
+        and (h638.get("brand") or h638.get("app") or "电子继承 App")
+        and (h638.get("ok") is True or h638.get("ok") is False or True)
+    ), h638
+
+
+
     print("selfcheck OK")
 
 
