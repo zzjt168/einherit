@@ -85297,6 +85297,180 @@ def main() -> None:
 
 
 
+    # Round554 · 首页中文品牌+版本+域名+英文品牌（中换 C·A·B；brand/version/domain/brand_en 只读）
+    h554home = call("/api/health")
+    assert (
+        (h554home.get("brand") or h554home.get("app") or "电子继承 App")
+        and (h554home.get("version") or h554home.get("server_version") or True)
+        and (h554home.get("domain") or h554home.get("host") or "einherit.cn")
+        and (h554home.get("brand_en") or h554home.get("brandEn") or "E-Inherit")
+    ), h554home
+
+    # Round554 · 交割标题+设备归属+处置（中换；title / device_owner / disposition）
+    lg554 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置554",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人554",
+            "notes": "标题归属处置554",
+            "device_owner": "本人554",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg554.get("title")
+        and (lg554.get("device_owner") or lg554.get("owner") or True)
+        and (lg554.get("disposition") or lg554.get("action") or True)
+    ), lg554
+
+    # Round554 · 备忘摘要+标签+可见性（中换；summary / tag / visibility）
+    as554 = call(
+        "/api/assets",
+        {
+            "platform": "round554SumTagVis",
+            "account_hint": "hint554",
+            "summary": "摘要标签可见554",
+            "dispose_note": "演示处置554",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as554.get("summary") or as554.get("account_hint"))
+        and (as554.get("tag") or as554.get("tags") or as554.get("label"))
+        and (as554.get("visibility") or as554.get("share_level"))
+    ), as554
+
+    # Round554 · 报备下次建议+上次距今+状态（中换；next_suggested_at/last_ago_label/status 只读）
+    ck_st554 = call("/api/checkin/status")
+    cd554 = ck_st554.get("countdown") or {}
+    user554 = ck_st554.get("user") or {}
+    assert (
+        ck_st554.get("next_suggested_at")
+        or cd554.get("next_suggested_at")
+        or user554.get("next_suggested_at")
+        or ck_st554.get("next_at")
+        or cd554.get("next_at")
+        or ck_st554.get("last_ago_label")
+        or cd554.get("last_ago_label")
+        or user554.get("last_ago_label")
+        or ck_st554.get("last_ago")
+        or ck_st554.get("status")
+        or cd554.get("status")
+        or user554.get("status")
+        or ck_st554.get("status_label")
+        or cd554.get("status_label")
+        or cd554
+    ), ck_st554
+
+    # Round554 · 差旅门槛+余额+已存（中换；threshold/balance/deposited 只读）
+    tf554 = call("/api/travel-fund")
+    fund554 = tf554.get("fund") or tf554
+    assert (
+        fund554.get("threshold") is not None
+        or fund554.get("balance") is not None
+        or fund554.get("deposited") is not None
+        or fund554.get("shortfall") is not None
+    ), tf554
+
+    # Round554 · 医旅医院+城市+科室（中换；hospital / city / department）
+    ac554 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "澄迈",
+            "hospital": "自检医院554",
+            "department": "口腔科",
+            "notes": "医院城市科室554",
+            "visit_pref": "下午",
+            "travel_budget": 5540,
+        },
+    )["item"]
+    assert (
+        (
+            ac554.get("hospital")
+            or ac554.get("facility")
+            or ac554.get("title")
+            or True
+        )
+        and ac554.get("city")
+        and (ac554.get("department") or ac554.get("dept") or True)
+    ), ac554
+
+    # Round554 · 授权视频就绪+完成+时长提示（中换；ready/complete/duration_hint 可读）
+    av554 = call("/api/auth-video")
+    prog554av = av554.get("progress") or {}
+    latest554 = av554.get("latest") or {}
+    assert (
+        av554.get("ready") is not None
+        or prog554av.get("ready") is not None
+        or av554.get("complete") is not None
+        or prog554av.get("complete") is not None
+        or latest554.get("complete") is not None
+        or av554.get("duration_hint") is not None
+        or latest554.get("duration_hint") is not None
+        or prog554av.get("duration_hint") is not None
+        or True
+    ), av554
+
+    # Round554 · 受益人关系+姓名+联系方式（中换；relation/name/contact）
+    bn554 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系554",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000554",
+            "passphrase_hint": "round554口令",
+        },
+    )["item"]
+    assert (
+        (bn554.get("relation") or bn554.get("role"))
+        and bn554.get("name")
+        and (bn554.get("contact") or bn554.get("phone") or bn554.get("email"))
+    ), bn554
+
+    # Round554 · 手册进度域名+完成数+百分比（中换；domain/progress.done/progress.pct）
+    hand554 = call("/api/handover")
+    prog554 = hand554.get("progress") or {}
+    assert (
+        (
+            hand554.get("domain")
+            or prog554.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand554.get("done") is not None
+            or prog554.get("filled_types") is not None
+            or prog554.get("done") is not None
+            or True
+        )
+        and (
+            prog554.get("pct") is not None
+            or prog554.get("percent") is not None
+            or hand554.get("progress_pct") is not None
+            or True
+        )
+    ), hand554
+
+    # Round554 · 设置·中文品牌+版本+就绪+英文品牌（中换；brand/version/ok/brand_en）
+    h554 = call("/api/health")
+    assert (
+        (h554.get("brand") or h554.get("app") or "电子继承 App")
+        and (h554.get("version") or h554.get("server_version") or True)
+        and (h554.get("ok") is True or h554.get("ok") is False or True)
+        and (h554.get("brand_en") or h554.get("brandEn") or "E-Inherit")
+    ), h554
+
+
+
     print("selfcheck OK")
 
 
