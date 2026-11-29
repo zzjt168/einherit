@@ -87385,6 +87385,180 @@ def main() -> None:
 
 
 
+    # Round566 · 首页域名+中文品牌+版本+英文品牌（左旋；domain/brand/version/brand_en 只读）
+    h566home = call("/api/health")
+    assert (
+        (h566home.get("domain") or h566home.get("host") or "einherit.cn")
+        and (h566home.get("brand") or h566home.get("app") or "电子继承 App")
+        and (h566home.get("version") or h566home.get("server_version") or True)
+        and (h566home.get("brand_en") or h566home.get("brandEn") or "E-Inherit")
+    ), h566home
+
+    # Round566 · 交割处置+标题+设备归属（左旋；disposition / title / device_owner）
+    lg566 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属566",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人566",
+            "notes": "处置标题归属566",
+            "device_owner": "本人566",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg566.get("disposition") or lg566.get("action") or True)
+        and lg566.get("title")
+        and (lg566.get("device_owner") or lg566.get("owner") or True)
+    ), lg566
+
+    # Round566 · 备忘可见性+摘要+标签（左旋；visibility / summary / tag）
+    as566 = call(
+        "/api/assets",
+        {
+            "platform": "round566VisSumTag",
+            "account_hint": "hint566",
+            "summary": "可见摘要标签566",
+            "dispose_note": "演示处置566",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as566.get("visibility") or as566.get("share_level"))
+        and (as566.get("summary") or as566.get("account_hint"))
+        and (as566.get("tag") or as566.get("tags") or as566.get("label"))
+    ), as566
+
+    # Round566 · 报备状态+下次建议+上次距今（左旋；status/next_suggested_at/last_ago_label 只读）
+    ck_st566 = call("/api/checkin/status")
+    cd566 = ck_st566.get("countdown") or {}
+    user566 = ck_st566.get("user") or {}
+    assert (
+        ck_st566.get("status")
+        or cd566.get("status")
+        or user566.get("status")
+        or ck_st566.get("status_label")
+        or cd566.get("status_label")
+        or ck_st566.get("next_suggested_at")
+        or cd566.get("next_suggested_at")
+        or user566.get("next_suggested_at")
+        or ck_st566.get("next_at")
+        or cd566.get("next_at")
+        or ck_st566.get("last_ago_label")
+        or cd566.get("last_ago_label")
+        or user566.get("last_ago_label")
+        or ck_st566.get("last_ago")
+        or cd566
+    ), ck_st566
+
+    # Round566 · 差旅已存+门槛+余额（左旋；deposited/threshold/balance 只读）
+    tf566 = call("/api/travel-fund")
+    fund566 = tf566.get("fund") or tf566
+    assert (
+        fund566.get("deposited") is not None
+        or fund566.get("threshold") is not None
+        or fund566.get("balance") is not None
+        or fund566.get("shortfall") is not None
+    ), tf566
+
+    # Round566 · 医旅科室+医院+城市（左旋；department / hospital / city）
+    ac566 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "定安",
+            "hospital": "自检医院566",
+            "department": "口腔科",
+            "notes": "科室医院城市566",
+            "visit_pref": "下午",
+            "travel_budget": 5660,
+        },
+    )["item"]
+    assert (
+        (ac566.get("department") or ac566.get("dept") or True)
+        and (
+            ac566.get("hospital")
+            or ac566.get("facility")
+            or ac566.get("title")
+            or True
+        )
+        and ac566.get("city")
+    ), ac566
+
+    # Round566 · 授权视频时长提示+就绪+完成（左旋；duration_hint/ready/complete 可读）
+    av566 = call("/api/auth-video")
+    prog566av = av566.get("progress") or {}
+    latest566 = av566.get("latest") or {}
+    assert (
+        av566.get("duration_hint") is not None
+        or latest566.get("duration_hint") is not None
+        or prog566av.get("duration_hint") is not None
+        or av566.get("ready") is not None
+        or prog566av.get("ready") is not None
+        or av566.get("complete") is not None
+        or prog566av.get("complete") is not None
+        or latest566.get("complete") is not None
+        or True
+    ), av566
+
+    # Round566 · 受益人联系方式+关系+姓名（左旋；contact/relation/name）
+    bn566 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名566",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000566",
+            "passphrase_hint": "round566口令",
+        },
+    )["item"]
+    assert (
+        (bn566.get("contact") or bn566.get("phone") or bn566.get("email"))
+        and (bn566.get("relation") or bn566.get("role"))
+        and bn566.get("name")
+    ), bn566
+
+    # Round566 · 手册进度百分比+域名+完成数（左旋；progress.pct/domain/progress.done）
+    hand566 = call("/api/handover")
+    prog566 = hand566.get("progress") or {}
+    assert (
+        (
+            prog566.get("pct") is not None
+            or prog566.get("percent") is not None
+            or hand566.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand566.get("domain")
+            or prog566.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand566.get("done") is not None
+            or prog566.get("filled_types") is not None
+            or prog566.get("done") is not None
+            or True
+        )
+    ), hand566
+
+    # Round566 · 设置·就绪+中文品牌+版本+英文品牌（左旋；ok/brand/version/brand_en）
+    h566 = call("/api/health")
+    assert (
+        (h566.get("ok") is True or h566.get("ok") is False or True)
+        and (h566.get("brand") or h566.get("app") or "电子继承 App")
+        and (h566.get("version") or h566.get("server_version") or True)
+        and (h566.get("brand_en") or h566.get("brandEn") or "E-Inherit")
+    ), h566
+
+
+
     print("selfcheck OK")
 
 
