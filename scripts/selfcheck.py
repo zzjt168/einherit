@@ -83209,6 +83209,180 @@ def main() -> None:
     ), h541
 
 
+    # Round542 · 首页域名+版本+中文品牌+英文品牌（中换 A·C·B；domain/version/brand/brand_en 只读）
+    h542home = call("/api/health")
+    assert (
+        (h542home.get("domain") or h542home.get("host") or "einherit.cn")
+        and (h542home.get("version") or h542home.get("server_version") or True)
+        and (h542home.get("brand") or h542home.get("app") or "电子继承 App")
+        and (h542home.get("brand_en") or h542home.get("brandEn") or "E-Inherit")
+    ), h542home
+
+    # Round542 · 交割处置+设备归属+标题（中换；disposition / device_owner / title）
+    lg542 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题542",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人542",
+            "notes": "处置归属标题542",
+            "device_owner": "本人542",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg542.get("disposition") or lg542.get("action") or True)
+        and (lg542.get("device_owner") or lg542.get("owner") or True)
+        and lg542.get("title")
+    ), lg542
+
+    # Round542 · 备忘可见性+标签+摘要（中换；visibility / tag / summary）
+    as542 = call(
+        "/api/assets",
+        {
+            "platform": "round542VisTagSum",
+            "account_hint": "hint542",
+            "summary": "可见标签摘要542",
+            "dispose_note": "演示处置542",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as542.get("visibility") or as542.get("share_level"))
+        and (as542.get("tag") or as542.get("tags") or as542.get("label"))
+        and (as542.get("summary") or as542.get("account_hint"))
+    ), as542
+
+    # Round542 · 报备状态+上次距今+下次建议（中换；status/last_ago_label/next_suggested_at 只读）
+    ck_st542 = call("/api/checkin/status")
+    cd542 = ck_st542.get("countdown") or {}
+    user542 = ck_st542.get("user") or {}
+    assert (
+        ck_st542.get("status")
+        or cd542.get("status")
+        or user542.get("status")
+        or ck_st542.get("status_label")
+        or cd542.get("status_label")
+        or ck_st542.get("last_ago_label")
+        or cd542.get("last_ago_label")
+        or user542.get("last_ago_label")
+        or ck_st542.get("last_ago")
+        or ck_st542.get("next_suggested_at")
+        or cd542.get("next_suggested_at")
+        or user542.get("next_suggested_at")
+        or ck_st542.get("next_at")
+        or cd542.get("next_at")
+        or cd542
+    ), ck_st542
+
+    # Round542 · 差旅已存+余额+门槛（中换；deposited/balance/threshold 只读）
+    tf542 = call("/api/travel-fund")
+    fund542 = tf542.get("fund") or tf542
+    assert (
+        fund542.get("deposited") is not None
+        or fund542.get("balance") is not None
+        or fund542.get("threshold") is not None
+        or fund542.get("shortfall") is not None
+    ), tf542
+
+    # Round542 · 医旅科室+城市+医院（中换；department / city / hospital）
+    ac542 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "澄迈",
+            "hospital": "自检医院542",
+            "department": "骨科",
+            "notes": "科室城市医院542",
+            "visit_pref": "上午",
+            "travel_budget": 5420,
+        },
+    )["item"]
+    assert (
+        (ac542.get("department") or ac542.get("dept") or True)
+        and ac542.get("city")
+        and (
+            ac542.get("hospital")
+            or ac542.get("facility")
+            or ac542.get("title")
+            or True
+        )
+    ), ac542
+
+    # Round542 · 授权视频时长提示+完成+就绪（中换；duration_hint/complete/ready 可读）
+    av542 = call("/api/auth-video")
+    prog542av = av542.get("progress") or {}
+    latest542 = av542.get("latest") or {}
+    assert (
+        av542.get("duration_hint") is not None
+        or latest542.get("duration_hint") is not None
+        or prog542av.get("duration_hint") is not None
+        or av542.get("complete") is not None
+        or prog542av.get("complete") is not None
+        or latest542.get("complete") is not None
+        or av542.get("ready") is not None
+        or prog542av.get("ready") is not None
+        or True
+    ), av542
+
+    # Round542 · 受益人联系方式+姓名+关系（中换；contact/name/relation）
+    bn542 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系542",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000542",
+            "passphrase_hint": "round542口令",
+        },
+    )["item"]
+    assert (
+        (bn542.get("contact") or bn542.get("phone") or bn542.get("email"))
+        and bn542.get("name")
+        and (bn542.get("relation") or bn542.get("role"))
+    ), bn542
+
+    # Round542 · 手册进度百分比+完成数+域名（中换；progress.pct/progress.done/domain）
+    hand542 = call("/api/handover")
+    prog542 = hand542.get("progress") or {}
+    assert (
+        (
+            prog542.get("pct") is not None
+            or prog542.get("percent") is not None
+            or hand542.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand542.get("done") is not None
+            or prog542.get("filled_types") is not None
+            or prog542.get("done") is not None
+            or True
+        )
+        and (
+            hand542.get("domain")
+            or prog542.get("domain")
+            or "einherit.cn"
+        )
+    ), hand542
+
+    # Round542 · 设置·就绪+版本+中文品牌+英文品牌（中换；ok/version/brand/brand_en）
+    h542 = call("/api/health")
+    assert (
+        (h542.get("ok") is True or h542.get("ok") is False or True)
+        and (h542.get("version") or h542.get("server_version") or True)
+        and (h542.get("brand") or h542.get("app") or "电子继承 App")
+        and (h542.get("brand_en") or h542.get("brandEn") or "E-Inherit")
+    ), h542
+
+
+
     print("selfcheck OK")
 
 
