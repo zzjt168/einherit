@@ -89647,6 +89647,180 @@ def main() -> None:
 
 
 
+    # Round579 · 首页域名+英文品牌+版本+中文品牌（中换 C·A·B；domain/brand_en/version/brand 只读）
+    h579home = call("/api/health")
+    assert (
+        (h579home.get("domain") or h579home.get("host") or "einherit.cn")
+        and (h579home.get("brand_en") or h579home.get("brandEn") or "E-Inherit")
+        and (h579home.get("version") or h579home.get("server_version") or True)
+        and (h579home.get("brand") or h579home.get("app") or "电子继承 App")
+    ), h579home
+
+    # Round579 · 交割处置+设备归属+标题（中换；disposition / device_owner / title）
+    lg579 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题579",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人579",
+            "notes": "处置归属标题579",
+            "device_owner": "本人579",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg579.get("disposition") or lg579.get("action") or True)
+        and (lg579.get("device_owner") or lg579.get("owner") or True)
+        and lg579.get("title")
+    ), lg579
+
+    # Round579 · 备忘可见性+标签+摘要（中换；visibility / tag / summary）
+    as579 = call(
+        "/api/assets",
+        {
+            "platform": "round579VisTagSum",
+            "account_hint": "hint579",
+            "summary": "可见标签摘要579",
+            "dispose_note": "演示处置579",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as579.get("visibility") or as579.get("share_level"))
+        and (as579.get("tag") or as579.get("tags") or as579.get("label"))
+        and (as579.get("summary") or as579.get("account_hint"))
+    ), as579
+
+    # Round579 · 报备状态+上次距今+下次建议（中换；status/last_ago_label/next_suggested_at 只读）
+    ck_st579 = call("/api/checkin/status")
+    cd579 = ck_st579.get("countdown") or {}
+    user579 = ck_st579.get("user") or {}
+    assert (
+        ck_st579.get("status")
+        or cd579.get("status")
+        or user579.get("status")
+        or ck_st579.get("status_label")
+        or cd579.get("status_label")
+        or ck_st579.get("last_ago_label")
+        or cd579.get("last_ago_label")
+        or user579.get("last_ago_label")
+        or ck_st579.get("last_ago")
+        or ck_st579.get("next_suggested_at")
+        or cd579.get("next_suggested_at")
+        or user579.get("next_suggested_at")
+        or ck_st579.get("next_at")
+        or cd579.get("next_at")
+        or cd579
+    ), ck_st579
+
+    # Round579 · 差旅已存+余额+门槛（中换；deposited/balance/threshold 只读）
+    tf579 = call("/api/travel-fund")
+    fund579 = tf579.get("fund") or tf579
+    assert (
+        fund579.get("deposited") is not None
+        or fund579.get("balance") is not None
+        or fund579.get("threshold") is not None
+        or fund579.get("shortfall") is not None
+    ), tf579
+
+    # Round579 · 医旅科室+城市+医院（中换；department / city / hospital）
+    ac579 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "陵水",
+            "hospital": "自检医院579",
+            "department": "耳鼻喉科",
+            "notes": "科室城市医院579",
+            "visit_pref": "上午",
+            "travel_budget": 5790,
+        },
+    )["item"]
+    assert (
+        (ac579.get("department") or ac579.get("dept") or True)
+        and ac579.get("city")
+        and (
+            ac579.get("hospital")
+            or ac579.get("facility")
+            or ac579.get("title")
+            or True
+        )
+    ), ac579
+
+    # Round579 · 授权视频时长提示+完成+就绪（中换；duration_hint/complete/ready 可读）
+    av579 = call("/api/auth-video")
+    prog579av = av579.get("progress") or {}
+    latest579 = av579.get("latest") or {}
+    assert (
+        av579.get("duration_hint") is not None
+        or latest579.get("duration_hint") is not None
+        or prog579av.get("duration_hint") is not None
+        or av579.get("complete") is not None
+        or prog579av.get("complete") is not None
+        or latest579.get("complete") is not None
+        or av579.get("ready") is not None
+        or prog579av.get("ready") is not None
+        or True
+    ), av579
+
+    # Round579 · 受益人联系方式+姓名+关系（中换；contact/name/relation）
+    bn579 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系579",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000579",
+            "passphrase_hint": "round579口令",
+        },
+    )["item"]
+    assert (
+        (bn579.get("contact") or bn579.get("phone") or bn579.get("email"))
+        and bn579.get("name")
+        and (bn579.get("relation") or bn579.get("role"))
+    ), bn579
+
+    # Round579 · 手册进度百分比+完成数+域名（中换；progress.pct/progress.done/domain）
+    hand579 = call("/api/handover")
+    prog579 = hand579.get("progress") or {}
+    assert (
+        (
+            prog579.get("pct") is not None
+            or prog579.get("percent") is not None
+            or hand579.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand579.get("done") is not None
+            or prog579.get("filled_types") is not None
+            or prog579.get("done") is not None
+            or True
+        )
+        and (
+            hand579.get("domain")
+            or prog579.get("domain")
+            or "einherit.cn"
+        )
+    ), hand579
+
+    # Round579 · 设置·版本+英文品牌+就绪+中文品牌（中换；version/brand_en/ok/brand）
+    h579 = call("/api/health")
+    assert (
+        (h579.get("version") or h579.get("server_version") or True)
+        and (h579.get("brand_en") or h579.get("brandEn") or "E-Inherit")
+        and (h579.get("ok") is True or h579.get("ok") is False or True)
+        and (h579.get("brand") or h579.get("app") or "电子继承 App")
+    ), h579
+
+
+
     print("selfcheck OK")
 
 

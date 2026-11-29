@@ -20720,3 +20720,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandEnOkVersionBrandR578CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round579 中换 C·A·B：域名·英文·版本·中文 / 处置归属标题 / 可见标签摘要 / 状态距今下次 / 已存余额门槛 —— */
+#homeDomainBrandEnVersionBrandCalmBarR579,
+#checkinStatusLastAgoNextSuggestedPlainR579CopyCard,
+#travelDepositedBalanceThresholdPlainR579CopyCard,
+#avDurationHintCompleteReadyCopyR579Card,
+#handProgressPctDoneDomainCopyR579Card,
+#settingsVersionBrandEnOkBrandR579CopyCard {
+  letter-spacing: 0.01em;
+}
