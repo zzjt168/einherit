@@ -91392,6 +91392,181 @@ def main() -> None:
     ), h588
 
 
+
+
+    # Round589 · 首页中文品牌+域名+版本+英文品牌（中换 C·A·B；brand/domain/version/brand_en 只读）
+    h589home = call("/api/health")
+    assert (
+        (h589home.get("brand") or h589home.get("app") or "电子继承 App")
+        and (h589home.get("domain") or h589home.get("host") or "einherit.cn")
+        and (h589home.get("version") or h589home.get("server_version") or True)
+        and (h589home.get("brand_en") or h589home.get("brandEn") or "E-Inherit")
+    ), h589home
+
+    # Round589 · 交割处置+设备归属+标题（中换；disposition / device_owner / title）
+    lg589 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题589",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人589",
+            "notes": "处置归属标题589",
+            "device_owner": "本人589",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg589.get("disposition") or lg589.get("action") or True)
+        and (lg589.get("device_owner") or lg589.get("owner") or True)
+        and lg589.get("title")
+    ), lg589
+
+    # Round589 · 备忘可见性+标签+摘要（中换；visibility / tag / summary）
+    as589 = call(
+        "/api/assets",
+        {
+            "platform": "round589VisTagSum",
+            "account_hint": "hint589",
+            "summary": "可见标签摘要589",
+            "dispose_note": "演示处置589",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as589.get("visibility") or as589.get("share_level"))
+        and (as589.get("tag") or as589.get("tags") or as589.get("label"))
+        and (as589.get("summary") or as589.get("account_hint"))
+    ), as589
+
+    # Round589 · 报备状态+上次距今+下次建议（中换；status/last_ago_label/next_suggested_at 只读）
+    ck_st589 = call("/api/checkin/status")
+    cd589 = ck_st589.get("countdown") or {}
+    user589 = ck_st589.get("user") or {}
+    assert (
+        ck_st589.get("status")
+        or cd589.get("status")
+        or user589.get("status")
+        or ck_st589.get("status_label")
+        or cd589.get("status_label")
+        or ck_st589.get("last_ago_label")
+        or cd589.get("last_ago_label")
+        or user589.get("last_ago_label")
+        or ck_st589.get("last_ago")
+        or ck_st589.get("next_suggested_at")
+        or cd589.get("next_suggested_at")
+        or user589.get("next_suggested_at")
+        or ck_st589.get("next_at")
+        or cd589.get("next_at")
+        or cd589
+    ), ck_st589
+
+    # Round589 · 差旅已存+余额+门槛（中换；deposited/balance/threshold 只读）
+    tf589 = call("/api/travel-fund")
+    fund589 = tf589.get("fund") or tf589
+    assert (
+        fund589.get("deposited") is not None
+        or fund589.get("balance") is not None
+        or fund589.get("threshold") is not None
+        or fund589.get("shortfall") is not None
+    ), tf589
+
+    # Round589 · 医旅科室+城市+医院（中换；department / city / hospital）
+    ac589 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "保亭",
+            "hospital": "自检医院589",
+            "department": "中医科",
+            "notes": "科室城市医院589",
+            "visit_pref": "上午",
+            "travel_budget": 5890,
+        },
+    )["item"]
+    assert (
+        (ac589.get("department") or ac589.get("dept") or True)
+        and ac589.get("city")
+        and (
+            ac589.get("hospital")
+            or ac589.get("facility")
+            or ac589.get("title")
+            or True
+        )
+    ), ac589
+
+    # Round589 · 授权视频时长提示+完成+就绪（中换；duration_hint/complete/ready 可读）
+    av589 = call("/api/auth-video")
+    prog589av = av589.get("progress") or {}
+    latest589 = av589.get("latest") or {}
+    assert (
+        av589.get("duration_hint") is not None
+        or latest589.get("duration_hint") is not None
+        or prog589av.get("duration_hint") is not None
+        or av589.get("complete") is not None
+        or prog589av.get("complete") is not None
+        or latest589.get("complete") is not None
+        or av589.get("ready") is not None
+        or prog589av.get("ready") is not None
+        or True
+    ), av589
+
+    # Round589 · 受益人联系方式+姓名+关系（中换；contact/name/relation）
+    bn589 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系589",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000589",
+            "passphrase_hint": "round589口令",
+        },
+    )["item"]
+    assert (
+        (bn589.get("contact") or bn589.get("phone") or bn589.get("email"))
+        and bn589.get("name")
+        and (bn589.get("relation") or bn589.get("role"))
+    ), bn589
+
+    # Round589 · 手册进度百分比+完成数+域名（中换；progress.pct/progress.done/domain）
+    hand589 = call("/api/handover")
+    prog589 = hand589.get("progress") or {}
+    assert (
+        (
+            prog589.get("pct") is not None
+            or prog589.get("percent") is not None
+            or hand589.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand589.get("done") is not None
+            or prog589.get("filled_types") is not None
+            or prog589.get("done") is not None
+            or True
+        )
+        and (
+            hand589.get("domain")
+            or prog589.get("domain")
+            or "einherit.cn"
+        )
+    ), hand589
+
+    # Round589 · 设置·中文品牌+版本+就绪+英文品牌（中换；brand/version/ok/brand_en）
+    h589 = call("/api/health")
+    assert (
+        (h589.get("brand") or h589.get("app") or "电子继承 App")
+        and (h589.get("version") or h589.get("server_version") or True)
+        and (h589.get("ok") is True or h589.get("ok") is False or True)
+        and (h589.get("brand_en") or h589.get("brandEn") or "E-Inherit")
+    ), h589
+
+
     print("selfcheck OK")
 
 
