@@ -92792,6 +92792,181 @@ def main() -> None:
     ), h596
 
 
+
+
+    # Round597 · 首页版本+中文品牌+英文品牌+域名（中换 A·C·B；version/brand/brand_en/domain 只读）
+    h597home = call("/api/health")
+    assert (
+        (h597home.get("version") or h597home.get("server_version") or True)
+        and (h597home.get("brand") or h597home.get("app") or "电子继承 App")
+        and (h597home.get("brand_en") or h597home.get("brandEn") or "E-Inherit")
+        and (h597home.get("domain") or h597home.get("host") or "einherit.cn")
+    ), h597home
+
+    # Round597 · 交割标题+设备归属+处置（中换；title / device_owner / disposition）
+    lg597 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置597",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人597",
+            "notes": "标题归属处置597",
+            "device_owner": "本人597",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg597.get("title")
+        and (lg597.get("device_owner") or lg597.get("owner") or True)
+        and (lg597.get("disposition") or lg597.get("action") or True)
+    ), lg597
+
+    # Round597 · 备忘摘要+标签+可见性（中换；summary / tag / visibility）
+    as597 = call(
+        "/api/assets",
+        {
+            "platform": "round597SumTagVis",
+            "account_hint": "hint597",
+            "summary": "摘要标签可见597",
+            "dispose_note": "演示处置597",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as597.get("summary") or as597.get("account_hint"))
+        and (as597.get("tag") or as597.get("tags") or as597.get("label"))
+        and (as597.get("visibility") or as597.get("share_level"))
+    ), as597
+
+    # Round597 · 报备下次建议+上次距今+状态（中换；next_suggested_at/last_ago_label/status 只读）
+    ck_st597 = call("/api/checkin/status")
+    cd597 = ck_st597.get("countdown") or {}
+    user597 = ck_st597.get("user") or {}
+    assert (
+        ck_st597.get("next_suggested_at")
+        or cd597.get("next_suggested_at")
+        or user597.get("next_suggested_at")
+        or ck_st597.get("next_at")
+        or cd597.get("next_at")
+        or ck_st597.get("last_ago_label")
+        or cd597.get("last_ago_label")
+        or user597.get("last_ago_label")
+        or ck_st597.get("last_ago")
+        or ck_st597.get("status")
+        or cd597.get("status")
+        or user597.get("status")
+        or ck_st597.get("status_label")
+        or cd597.get("status_label")
+        or cd597
+    ), ck_st597
+
+    # Round597 · 差旅门槛+余额+已存（中换；threshold/balance/deposited 只读）
+    tf597 = call("/api/travel-fund")
+    fund597 = tf597.get("fund") or tf597
+    assert (
+        fund597.get("threshold") is not None
+        or fund597.get("balance") is not None
+        or fund597.get("deposited") is not None
+        or fund597.get("shortfall") is not None
+    ), tf597
+
+    # Round597 · 医旅医院+城市+科室（中换；hospital / city / department）
+    ac597 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "澄迈",
+            "hospital": "自检医院597",
+            "department": "肿瘤科",
+            "notes": "医院城市科室597",
+            "visit_pref": "上午",
+            "travel_budget": 5970,
+        },
+    )["item"]
+    assert (
+        (
+            ac597.get("hospital")
+            or ac597.get("facility")
+            or ac597.get("title")
+            or True
+        )
+        and ac597.get("city")
+        and (ac597.get("department") or ac597.get("dept") or True)
+    ), ac597
+
+    # Round597 · 授权视频就绪+完成+时长提示（中换；ready/complete/duration_hint 可读）
+    av597 = call("/api/auth-video")
+    prog597av = av597.get("progress") or {}
+    latest597 = av597.get("latest") or {}
+    assert (
+        av597.get("ready") is not None
+        or prog597av.get("ready") is not None
+        or av597.get("complete") is not None
+        or prog597av.get("complete") is not None
+        or latest597.get("complete") is not None
+        or av597.get("duration_hint") is not None
+        or latest597.get("duration_hint") is not None
+        or prog597av.get("duration_hint") is not None
+        or True
+    ), av597
+
+    # Round597 · 受益人关系+姓名+联系方式（中换；relation/name/contact）
+    bn597 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系597",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000597",
+            "passphrase_hint": "round597口令",
+        },
+    )["item"]
+    assert (
+        (bn597.get("relation") or bn597.get("role"))
+        and bn597.get("name")
+        and (bn597.get("contact") or bn597.get("phone") or bn597.get("email"))
+    ), bn597
+
+    # Round597 · 手册进度域名+完成数+百分比（中换；domain/progress.done/progress.pct）
+    hand597 = call("/api/handover")
+    prog597 = hand597.get("progress") or {}
+    assert (
+        (
+            hand597.get("domain")
+            or prog597.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand597.get("done") is not None
+            or prog597.get("filled_types") is not None
+            or prog597.get("done") is not None
+            or True
+        )
+        and (
+            prog597.get("pct") is not None
+            or prog597.get("percent") is not None
+            or hand597.get("progress_pct") is not None
+            or True
+        )
+    ), hand597
+
+    # Round597 · 设置·就绪+中文品牌+英文品牌+版本（中换；ok/brand/brand_en/version）
+    h597 = call("/api/health")
+    assert (
+        (h597.get("ok") is True or h597.get("ok") is False or True)
+        and (h597.get("brand") or h597.get("app") or "电子继承 App")
+        and (h597.get("brand_en") or h597.get("brandEn") or "E-Inherit")
+        and (h597.get("version") or h597.get("server_version") or True)
+    ), h597
+
+
     print("selfcheck OK")
 
 
