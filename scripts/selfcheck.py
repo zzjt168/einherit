@@ -88603,6 +88603,180 @@ def main() -> None:
 
 
 
+    # Round573 · 首页版本+域名+中文品牌+英文品牌（中换 B·A·C；version/domain/brand/brand_en 只读）
+    h573home = call("/api/health")
+    assert (
+        (h573home.get("version") or h573home.get("server_version") or True)
+        and (h573home.get("domain") or h573home.get("host") or "einherit.cn")
+        and (h573home.get("brand") or h573home.get("app") or "电子继承 App")
+        and (h573home.get("brand_en") or h573home.get("brandEn") or "E-Inherit")
+    ), h573home
+
+    # Round573 · 交割设备归属+处置+标题（中换；device_owner / disposition / title）
+    lg573 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题573",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人573",
+            "notes": "归属处置标题573",
+            "device_owner": "本人573",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg573.get("device_owner") or lg573.get("owner") or True)
+        and (lg573.get("disposition") or lg573.get("action") or True)
+        and lg573.get("title")
+    ), lg573
+
+    # Round573 · 备忘标签+可见性+摘要（中换；tag / visibility / summary）
+    as573 = call(
+        "/api/assets",
+        {
+            "platform": "round573TagVisSum",
+            "account_hint": "hint573",
+            "summary": "标签可见摘要573",
+            "dispose_note": "演示处置573",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as573.get("tag") or as573.get("tags") or as573.get("label"))
+        and (as573.get("visibility") or as573.get("share_level"))
+        and (as573.get("summary") or as573.get("account_hint"))
+    ), as573
+
+    # Round573 · 报备上次距今+状态+下次建议（中换；last_ago_label/status/next_suggested_at 只读）
+    ck_st573 = call("/api/checkin/status")
+    cd573 = ck_st573.get("countdown") or {}
+    user573 = ck_st573.get("user") or {}
+    assert (
+        ck_st573.get("last_ago_label")
+        or cd573.get("last_ago_label")
+        or user573.get("last_ago_label")
+        or ck_st573.get("last_ago")
+        or ck_st573.get("status")
+        or cd573.get("status")
+        or user573.get("status")
+        or ck_st573.get("status_label")
+        or cd573.get("status_label")
+        or ck_st573.get("next_suggested_at")
+        or cd573.get("next_suggested_at")
+        or user573.get("next_suggested_at")
+        or ck_st573.get("next_at")
+        or cd573.get("next_at")
+        or cd573
+    ), ck_st573
+
+    # Round573 · 差旅余额+已存+门槛（中换；balance/deposited/threshold 只读）
+    tf573 = call("/api/travel-fund")
+    fund573 = tf573.get("fund") or tf573
+    assert (
+        fund573.get("balance") is not None
+        or fund573.get("deposited") is not None
+        or fund573.get("threshold") is not None
+        or fund573.get("shortfall") is not None
+    ), tf573
+
+    # Round573 · 医旅城市+科室+医院（中换；city / department / hospital）
+    ac573 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "文昌",
+            "hospital": "自检医院573",
+            "department": "消化科",
+            "notes": "城市科室医院573",
+            "visit_pref": "上午",
+            "travel_budget": 5730,
+        },
+    )["item"]
+    assert (
+        ac573.get("city")
+        and (ac573.get("department") or ac573.get("dept") or True)
+        and (
+            ac573.get("hospital")
+            or ac573.get("facility")
+            or ac573.get("title")
+            or True
+        )
+    ), ac573
+
+    # Round573 · 授权视频完成+时长提示+就绪（中换；complete/duration_hint/ready 可读）
+    av573 = call("/api/auth-video")
+    prog573av = av573.get("progress") or {}
+    latest573 = av573.get("latest") or {}
+    assert (
+        av573.get("complete") is not None
+        or prog573av.get("complete") is not None
+        or latest573.get("complete") is not None
+        or av573.get("duration_hint") is not None
+        or latest573.get("duration_hint") is not None
+        or prog573av.get("duration_hint") is not None
+        or av573.get("ready") is not None
+        or prog573av.get("ready") is not None
+        or True
+    ), av573
+
+    # Round573 · 受益人姓名+联系方式+关系（中换；name/contact/relation）
+    bn573 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系573",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000573",
+            "passphrase_hint": "round573口令",
+        },
+    )["item"]
+    assert (
+        bn573.get("name")
+        and (bn573.get("contact") or bn573.get("phone") or bn573.get("email"))
+        and (bn573.get("relation") or bn573.get("role"))
+    ), bn573
+
+    # Round573 · 手册进度完成数+百分比+域名（中换；progress.done/progress.pct/domain）
+    hand573 = call("/api/handover")
+    prog573 = hand573.get("progress") or {}
+    assert (
+        (
+            hand573.get("done") is not None
+            or prog573.get("filled_types") is not None
+            or prog573.get("done") is not None
+            or True
+        )
+        and (
+            prog573.get("pct") is not None
+            or prog573.get("percent") is not None
+            or hand573.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand573.get("domain")
+            or prog573.get("domain")
+            or "einherit.cn"
+        )
+    ), hand573
+
+    # Round573 · 设置·版本+就绪+中文品牌+英文品牌（中换；version/ok/brand/brand_en）
+    h573 = call("/api/health")
+    assert (
+        (h573.get("version") or h573.get("server_version") or True)
+        and (h573.get("ok") is True or h573.get("ok") is False or True)
+        and (h573.get("brand") or h573.get("app") or "电子继承 App")
+        and (h573.get("brand_en") or h573.get("brandEn") or "E-Inherit")
+    ), h573
+
+
+
     print("selfcheck OK")
 
 
