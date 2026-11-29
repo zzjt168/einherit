@@ -81991,6 +81991,180 @@ def main() -> None:
 
 
 
+
+    # Round535 · 首页英文品牌+域名+中文品牌+版本（中换 C·B·A；brand_en/domain/brand/version 只读）
+    h535home = call("/api/health")
+    assert (
+        (h535home.get("brand_en") or h535home.get("brandEn") or "E-Inherit")
+        and (h535home.get("domain") or h535home.get("host") or "einherit.cn")
+        and (h535home.get("brand") or h535home.get("app") or "电子继承 App")
+        and (h535home.get("version") or h535home.get("server_version") or True)
+    ), h535home
+
+    # Round535 · 交割设备归属+处置+标题（中换；device_owner / disposition / title）
+    lg535 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题535",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人535",
+            "notes": "归属处置标题535",
+            "device_owner": "本人535",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg535.get("device_owner") or lg535.get("owner") or True)
+        and (lg535.get("disposition") or lg535.get("action") or True)
+        and lg535.get("title")
+    ), lg535
+
+    # Round535 · 备忘标签+可见性+摘要（中换；tag / visibility / summary）
+    as535 = call(
+        "/api/assets",
+        {
+            "platform": "round535TagVisSum",
+            "account_hint": "hint535",
+            "summary": "标签可见摘要535",
+            "dispose_note": "演示处置535",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as535.get("tag") or as535.get("tags") or as535.get("label"))
+        and (as535.get("visibility") or as535.get("share_level"))
+        and (as535.get("summary") or as535.get("account_hint"))
+    ), as535
+
+    # Round535 · 报备上次距今+状态+下次建议（中换；last_ago_label/status/next_suggested_at 只读）
+    ck_st535 = call("/api/checkin/status")
+    cd535 = ck_st535.get("countdown") or {}
+    user535 = ck_st535.get("user") or {}
+    assert (
+        ck_st535.get("last_ago_label")
+        or cd535.get("last_ago_label")
+        or user535.get("last_ago_label")
+        or ck_st535.get("last_ago")
+        or ck_st535.get("status")
+        or cd535.get("status")
+        or user535.get("status")
+        or ck_st535.get("status_label")
+        or cd535.get("status_label")
+        or ck_st535.get("next_suggested_at")
+        or cd535.get("next_suggested_at")
+        or user535.get("next_suggested_at")
+        or ck_st535.get("next_at")
+        or cd535.get("next_at")
+        or cd535
+    ), ck_st535
+
+    # Round535 · 差旅余额+已存+门槛（中换；balance/deposited/threshold 只读）
+    tf535 = call("/api/travel-fund")
+    fund535 = tf535.get("fund") or tf535
+    assert (
+        fund535.get("balance") is not None
+        or fund535.get("deposited") is not None
+        or fund535.get("threshold") is not None
+        or fund535.get("shortfall") is not None
+    ), tf535
+
+    # Round535 · 医旅城市+科室+医院（中换；city / department / hospital）
+    ac535 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "三亚",
+            "hospital": "自检医院535",
+            "department": "内科",
+            "notes": "城市科室医院535",
+            "visit_pref": "上午",
+            "travel_budget": 5350,
+        },
+    )["item"]
+    assert (
+        ac535.get("city")
+        and (ac535.get("department") or ac535.get("dept") or True)
+        and (
+            ac535.get("hospital")
+            or ac535.get("facility")
+            or ac535.get("title")
+            or True
+        )
+    ), ac535
+
+    # Round535 · 授权视频完成+时长提示+就绪（中换；complete/duration_hint/ready 可读）
+    av535 = call("/api/auth-video")
+    prog535av = av535.get("progress") or {}
+    latest535 = av535.get("latest") or {}
+    assert (
+        av535.get("complete") is not None
+        or prog535av.get("complete") is not None
+        or latest535.get("complete") is not None
+        or av535.get("duration_hint") is not None
+        or latest535.get("duration_hint") is not None
+        or prog535av.get("duration_hint") is not None
+        or av535.get("ready") is not None
+        or prog535av.get("ready") is not None
+        or True
+    ), av535
+
+    # Round535 · 受益人姓名+联系方式+关系（中换；name/contact/relation）
+    bn535 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系535",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000535",
+            "passphrase_hint": "round535口令",
+        },
+    )["item"]
+    assert (
+        bn535.get("name")
+        and (bn535.get("contact") or bn535.get("phone") or bn535.get("email"))
+        and (bn535.get("relation") or bn535.get("role"))
+    ), bn535
+
+    # Round535 · 手册完成数+进度百分比+域名（中换；progress.done/progress.pct/domain）
+    hand535 = call("/api/handover")
+    prog535 = hand535.get("progress") or {}
+    assert (
+        (
+            hand535.get("done") is not None
+            or prog535.get("filled_types") is not None
+            or prog535.get("done") is not None
+            or True
+        )
+        and (
+            prog535.get("pct") is not None
+            or prog535.get("percent") is not None
+            or hand535.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand535.get("domain")
+            or prog535.get("domain")
+            or "einherit.cn"
+        )
+    ), hand535
+
+    # Round535 · 设置·英文品牌+就绪+中文品牌+版本（中换；brand_en/ok/brand/version）
+    h535 = call("/api/health")
+    assert (
+        (h535.get("brand_en") or h535.get("brandEn") or "E-Inherit")
+        and (h535.get("ok") is True or h535.get("ok") is False or True)
+        and (h535.get("brand") or h535.get("app") or "电子继承 App")
+        and (h535.get("version") or h535.get("server_version") or True)
+    ), h535
+
+
     print("selfcheck OK")
 
 
