@@ -87,9 +87,9 @@
       bar.id = "homeVersionDomainBrandBrandEnCalmBarR635";
       bar.className = "home-domain-brand-en-version-brand-calm-r594";
       bar.setAttribute("role", "status");
-      const prev = $("#homeDomainVersionBrandBrandEnCalmBarR633");
-      const r338 = $("#homeVersionDomainBrandBrandEnCalmBarR632");
-      const r337 = $("#homeVersionBrandDomainBrandEnCalmBarR631");
+      const prev = $("#homeBrandDomainVersionBrandEnCalmBarR634");
+      const r338 = $("#homeDomainVersionBrandBrandEnCalmBarR633");
+      const r337 = $("#homeVersionDomainBrandBrandEnCalmBarR632");
       if (prev && prev.parentNode === home)
         prev.insertAdjacentElement("afterend", bar);
       else if (r338 && r338.parentNode === home)
@@ -229,13 +229,13 @@
       card.className =
         "checkin-last-ago-next-suggested-status-plain-r594-copy";
       const prevCk = $(
-        "#checkinNextSuggestedLastAgoStatusPlainR633CopyCard"
+        "#checkinStatusNextSuggestedLastAgoPlainR634CopyCard"
       );
       const prevCk2 = $(
-        "#checkinLastAgoNextSuggestedStatusPlainR632CopyCard"
+        "#checkinNextSuggestedLastAgoStatusPlainR633CopyCard"
       );
       const prevCk3 = $(
-        "#checkinLastAgoStatusNextSuggestedPlainR631CopyCard"
+        "#checkinLastAgoNextSuggestedStatusPlainR632CopyCard"
       );
       if (prevCk && prevCk.parentNode)
         prevCk.insertAdjacentElement("afterend", card);
@@ -312,13 +312,13 @@
       card.id = "travelBalanceThresholdDepositedPlainR635CopyCard";
       card.className = "travel-balance-threshold-deposited-plain-r594-copy";
       const prevTr = $(
-        "#travelThresholdBalanceDepositedPlainR633CopyCard"
+        "#travelDepositedThresholdBalancePlainR634CopyCard"
       );
       const prevTr2 = $(
-        "#travelBalanceThresholdDepositedPlainR632CopyCard"
+        "#travelThresholdBalanceDepositedPlainR633CopyCard"
       );
       const prevTr3 = $(
-        "#travelBalanceDepositedThresholdPlainR631CopyCard"
+        "#travelBalanceThresholdDepositedPlainR632CopyCard"
       );
       if (prevTr && prevTr.parentNode)
         prevTr.insertAdjacentElement("afterend", card);
@@ -425,9 +425,9 @@
       card = document.createElement("div");
       card.id = "avCompleteReadyDurationHintCopyR635Card";
       card.className = "av-complete-ready-duration-hint-copy-r594";
-      const prevAv = $("#avReadyCompleteDurationHintCopyR633Card");
-      const prevAv2 = $("#avCompleteReadyDurationHintCopyR632Card");
-      const prevAv3 = $("#avCompleteDurationHintReadyCopyR631Card");
+      const prevAv = $("#avDurationHintReadyCompleteCopyR634Card");
+      const prevAv2 = $("#avReadyCompleteDurationHintCopyR633Card");
+      const prevAv3 = $("#avCompleteReadyDurationHintCopyR632Card");
       if (prevAv && prevAv.parentNode)
         prevAv.insertAdjacentElement("afterend", card);
       else if (prevAv2 && prevAv2.parentNode)
@@ -534,9 +534,9 @@
       card = document.createElement("div");
       card.id = "handProgressDoneDomainPctCopyR635Card";
       card.className = "hand-done-domain-progress-pct-copy-r594";
-      const prevHand = $("#handDomainDoneProgressPctCopyR633Card");
-      const prevHand2 = $("#handDoneDomainProgressPctCopyR632Card");
-      const prevHand3 = $("#handDoneProgressPctDomainCopyR631Card");
+      const prevHand = $("#handProgressPctDomainDoneCopyR634Card");
+      const prevHand2 = $("#handDomainDoneProgressPctCopyR633Card");
+      const prevHand3 = $("#handDoneDomainProgressPctCopyR632Card");
       if (prevHand && prevHand.parentNode)
         prevHand.insertAdjacentElement("afterend", card);
       else if (prevHand2 && prevHand2.parentNode)
@@ -602,9 +602,9 @@
       card = document.createElement("div");
       card.id = "settingsOkVersionBrandBrandEnR635CopyCard";
       card.className = "card settings-version-brand-en-brand-ok-r594-copy-card";
-      const prevSet = $("#settingsVersionOkBrandBrandEnR633CopyCard");
-      const prevSet2 = $("#settingsOkVersionBrandBrandEnR632CopyCard");
-      const prevSet3 = $("#settingsOkBrandVersionBrandEnR631CopyCard");
+      const prevSet = $("#settingsBrandVersionOkBrandEnR634CopyCard");
+      const prevSet2 = $("#settingsVersionOkBrandBrandEnR633CopyCard");
+      const prevSet3 = $("#settingsOkVersionBrandBrandEnR632CopyCard");
       const roundList = $("#roundLayerListCard");
       if (prevSet && prevSet.parentNode)
         prevSet.insertAdjacentElement("beforebegin", card);
