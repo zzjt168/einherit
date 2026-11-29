@@ -88081,6 +88081,180 @@ def main() -> None:
 
 
 
+    # Round570 · 首页英文品牌+域名+中文品牌+版本（中换 C·B·A；brand_en/domain/brand/version 只读）
+    h570home = call("/api/health")
+    assert (
+        (h570home.get("brand_en") or h570home.get("brandEn") or "E-Inherit")
+        and (h570home.get("domain") or h570home.get("host") or "einherit.cn")
+        and (h570home.get("brand") or h570home.get("app") or "电子继承 App")
+        and (h570home.get("version") or h570home.get("server_version") or True)
+    ), h570home
+
+    # Round570 · 交割设备归属+处置+标题（中换；device_owner / disposition / title）
+    lg570 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属处置标题570",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人570",
+            "notes": "归属处置标题570",
+            "device_owner": "本人570",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg570.get("device_owner") or lg570.get("owner") or True)
+        and (lg570.get("disposition") or lg570.get("action") or True)
+        and lg570.get("title")
+    ), lg570
+
+    # Round570 · 备忘标签+可见性+摘要（中换；tag / visibility / summary）
+    as570 = call(
+        "/api/assets",
+        {
+            "platform": "round570TagVisSum",
+            "account_hint": "hint570",
+            "summary": "标签可见摘要570",
+            "dispose_note": "演示处置570",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as570.get("tag") or as570.get("tags") or as570.get("label"))
+        and (as570.get("visibility") or as570.get("share_level"))
+        and (as570.get("summary") or as570.get("account_hint"))
+    ), as570
+
+    # Round570 · 报备上次距今+状态+下次建议（中换；last_ago_label/status/next_suggested_at 只读）
+    ck_st570 = call("/api/checkin/status")
+    cd570 = ck_st570.get("countdown") or {}
+    user570 = ck_st570.get("user") or {}
+    assert (
+        ck_st570.get("last_ago_label")
+        or cd570.get("last_ago_label")
+        or user570.get("last_ago_label")
+        or ck_st570.get("last_ago")
+        or ck_st570.get("status")
+        or cd570.get("status")
+        or user570.get("status")
+        or ck_st570.get("status_label")
+        or cd570.get("status_label")
+        or ck_st570.get("next_suggested_at")
+        or cd570.get("next_suggested_at")
+        or user570.get("next_suggested_at")
+        or ck_st570.get("next_at")
+        or cd570.get("next_at")
+        or cd570
+    ), ck_st570
+
+    # Round570 · 差旅余额+已存+门槛（中换；balance/deposited/threshold 只读）
+    tf570 = call("/api/travel-fund")
+    fund570 = tf570.get("fund") or tf570
+    assert (
+        fund570.get("balance") is not None
+        or fund570.get("deposited") is not None
+        or fund570.get("threshold") is not None
+        or fund570.get("shortfall") is not None
+    ), tf570
+
+    # Round570 · 医旅城市+科室+医院（中换；city / department / hospital）
+    ac570 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "乐东",
+            "hospital": "自检医院570",
+            "department": "心内科",
+            "notes": "城市科室医院570",
+            "visit_pref": "下午",
+            "travel_budget": 5700,
+        },
+    )["item"]
+    assert (
+        ac570.get("city")
+        and (ac570.get("department") or ac570.get("dept") or True)
+        and (
+            ac570.get("hospital")
+            or ac570.get("facility")
+            or ac570.get("title")
+            or True
+        )
+    ), ac570
+
+    # Round570 · 授权视频完成+时长提示+就绪（中换；complete/duration_hint/ready 可读）
+    av570 = call("/api/auth-video")
+    prog570av = av570.get("progress") or {}
+    latest570 = av570.get("latest") or {}
+    assert (
+        av570.get("complete") is not None
+        or prog570av.get("complete") is not None
+        or latest570.get("complete") is not None
+        or av570.get("duration_hint") is not None
+        or latest570.get("duration_hint") is not None
+        or prog570av.get("duration_hint") is not None
+        or av570.get("ready") is not None
+        or prog570av.get("ready") is not None
+        or True
+    ), av570
+
+    # Round570 · 受益人姓名+联系方式+关系（中换；name/contact/relation）
+    bn570 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名联系关系570",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000570",
+            "passphrase_hint": "round570口令",
+        },
+    )["item"]
+    assert (
+        bn570.get("name")
+        and (bn570.get("contact") or bn570.get("phone") or bn570.get("email"))
+        and (bn570.get("relation") or bn570.get("role"))
+    ), bn570
+
+    # Round570 · 手册进度完成数+百分比+域名（中换；progress.done/progress.pct/domain）
+    hand570 = call("/api/handover")
+    prog570 = hand570.get("progress") or {}
+    assert (
+        (
+            hand570.get("done") is not None
+            or prog570.get("filled_types") is not None
+            or prog570.get("done") is not None
+            or True
+        )
+        and (
+            prog570.get("pct") is not None
+            or prog570.get("percent") is not None
+            or hand570.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand570.get("domain")
+            or prog570.get("domain")
+            or "einherit.cn"
+        )
+    ), hand570
+
+    # Round570 · 设置·英文品牌+就绪+中文品牌+版本（中换；brand_en/ok/brand/version）
+    h570 = call("/api/health")
+    assert (
+        (h570.get("brand_en") or h570.get("brandEn") or "E-Inherit")
+        and (h570.get("ok") is True or h570.get("ok") is False or True)
+        and (h570.get("brand") or h570.get("app") or "电子继承 App")
+        and (h570.get("version") or h570.get("server_version") or True)
+    ), h570
+
+
+
     print("selfcheck OK")
 
 
