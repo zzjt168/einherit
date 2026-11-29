@@ -21144,3 +21144,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandEnVersionBrandOkR623CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round624 中换 C·A·B：中文·英文·域名·版本 / 处置标题归属 / 可见摘要标签 / 状态下次上次 / 已存门槛余额 —— */
+#homeBrandBrandEnDomainVersionCalmBarR624,
+#checkinStatusNextSuggestedLastAgoPlainR624CopyCard,
+#travelDepositedThresholdBalancePlainR624CopyCard,
+#avDurationHintReadyCompleteCopyR624Card,
+#handProgressPctDomainDoneCopyR624Card,
+#settingsBrandBrandEnVersionOkR624CopyCard {
+  letter-spacing: 0.01em;
+}
