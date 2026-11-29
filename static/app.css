@@ -20392,3 +20392,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsVersionOkBrandBrandEnR543CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round544 中换 C·A·B：中文·版本·域名·英文 / 标题归属处置 / 摘要标签可见 / 下次距今状态 / 门槛余额已存 —— */
+#homeBrandVersionDomainBrandEnCalmBarR544,
+#checkinNextSuggestedLastAgoStatusPlainR544CopyCard,
+#travelThresholdBalanceDepositedPlainR544CopyCard,
+#avReadyCompleteDurationHintCopyR544Card,
+#handDomainDoneProgressPctCopyR544Card,
+#settingsBrandVersionOkBrandEnR544CopyCard {
+  letter-spacing: 0.01em;
+}

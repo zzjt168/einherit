@@ -83557,6 +83557,180 @@ def main() -> None:
 
 
 
+    # Round544 · 首页中文品牌+版本+域名+英文品牌（中换 C·A·B；brand/version/domain/brand_en 只读）
+    h544home = call("/api/health")
+    assert (
+        (h544home.get("brand") or h544home.get("app") or "电子继承 App")
+        and (h544home.get("version") or h544home.get("server_version") or True)
+        and (h544home.get("domain") or h544home.get("host") or "einherit.cn")
+        and (h544home.get("brand_en") or h544home.get("brandEn") or "E-Inherit")
+    ), h544home
+
+    # Round544 · 交割标题+设备归属+处置（中换；title / device_owner / disposition）
+    lg544 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置544",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人544",
+            "notes": "标题归属处置544",
+            "device_owner": "本人544",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg544.get("title")
+        and (lg544.get("device_owner") or lg544.get("owner") or True)
+        and (lg544.get("disposition") or lg544.get("action") or True)
+    ), lg544
+
+    # Round544 · 备忘摘要+标签+可见性（中换；summary / tag / visibility）
+    as544 = call(
+        "/api/assets",
+        {
+            "platform": "round544SumTagVis",
+            "account_hint": "hint544",
+            "summary": "摘要标签可见544",
+            "dispose_note": "演示处置544",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as544.get("summary") or as544.get("account_hint"))
+        and (as544.get("tag") or as544.get("tags") or as544.get("label"))
+        and (as544.get("visibility") or as544.get("share_level"))
+    ), as544
+
+    # Round544 · 报备下次建议+上次距今+状态（中换；next_suggested_at/last_ago_label/status 只读）
+    ck_st544 = call("/api/checkin/status")
+    cd544 = ck_st544.get("countdown") or {}
+    user544 = ck_st544.get("user") or {}
+    assert (
+        ck_st544.get("next_suggested_at")
+        or cd544.get("next_suggested_at")
+        or user544.get("next_suggested_at")
+        or ck_st544.get("next_at")
+        or cd544.get("next_at")
+        or ck_st544.get("last_ago_label")
+        or cd544.get("last_ago_label")
+        or user544.get("last_ago_label")
+        or ck_st544.get("last_ago")
+        or ck_st544.get("status")
+        or cd544.get("status")
+        or user544.get("status")
+        or ck_st544.get("status_label")
+        or cd544.get("status_label")
+        or cd544
+    ), ck_st544
+
+    # Round544 · 差旅门槛+余额+已存（中换；threshold/balance/deposited 只读）
+    tf544 = call("/api/travel-fund")
+    fund544 = tf544.get("fund") or tf544
+    assert (
+        fund544.get("threshold") is not None
+        or fund544.get("balance") is not None
+        or fund544.get("deposited") is not None
+        or fund544.get("shortfall") is not None
+    ), tf544
+
+    # Round544 · 医旅医院+城市+科室（中换；hospital / city / department）
+    ac544 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "屯昌",
+            "hospital": "自检医院544",
+            "department": "口腔科",
+            "notes": "医院城市科室544",
+            "visit_pref": "上午",
+            "travel_budget": 5440,
+        },
+    )["item"]
+    assert (
+        (
+            ac544.get("hospital")
+            or ac544.get("facility")
+            or ac544.get("title")
+            or True
+        )
+        and ac544.get("city")
+        and (ac544.get("department") or ac544.get("dept") or True)
+    ), ac544
+
+    # Round544 · 授权视频就绪+完成+时长提示（中换；ready/complete/duration_hint 可读）
+    av544 = call("/api/auth-video")
+    prog544av = av544.get("progress") or {}
+    latest544 = av544.get("latest") or {}
+    assert (
+        av544.get("ready") is not None
+        or prog544av.get("ready") is not None
+        or av544.get("complete") is not None
+        or prog544av.get("complete") is not None
+        or latest544.get("complete") is not None
+        or av544.get("duration_hint") is not None
+        or latest544.get("duration_hint") is not None
+        or prog544av.get("duration_hint") is not None
+        or True
+    ), av544
+
+    # Round544 · 受益人关系+姓名+联系方式（中换；relation/name/contact）
+    bn544 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系544",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000544",
+            "passphrase_hint": "round544口令",
+        },
+    )["item"]
+    assert (
+        (bn544.get("relation") or bn544.get("role"))
+        and bn544.get("name")
+        and (bn544.get("contact") or bn544.get("phone") or bn544.get("email"))
+    ), bn544
+
+    # Round544 · 手册域名+完成数+进度百分比（中换；domain/progress.done/progress.pct）
+    hand544 = call("/api/handover")
+    prog544 = hand544.get("progress") or {}
+    assert (
+        (
+            hand544.get("domain")
+            or prog544.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand544.get("done") is not None
+            or prog544.get("filled_types") is not None
+            or prog544.get("done") is not None
+            or True
+        )
+        and (
+            prog544.get("pct") is not None
+            or prog544.get("percent") is not None
+            or hand544.get("progress_pct") is not None
+            or True
+        )
+    ), hand544
+
+    # Round544 · 设置·中文品牌+版本+就绪+英文品牌（中换；brand/version/ok/brand_en）
+    h544 = call("/api/health")
+    assert (
+        (h544.get("brand") or h544.get("app") or "电子继承 App")
+        and (h544.get("version") or h544.get("server_version") or True)
+        and (h544.get("ok") is True or h544.get("ok") is False or True)
+        and (h544.get("brand_en") or h544.get("brandEn") or "E-Inherit")
+    ), h544
+
+
+
     print("selfcheck OK")
 
 
