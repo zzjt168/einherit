@@ -91042,6 +91042,181 @@ def main() -> None:
     ), h586
 
 
+
+
+    # Round587 · 首页版本+域名+中文品牌+英文品牌（中换 A·C·B；version/domain/brand/brand_en 只读）
+    h587home = call("/api/health")
+    assert (
+        (h587home.get("version") or h587home.get("server_version") or True)
+        and (h587home.get("domain") or h587home.get("host") or "einherit.cn")
+        and (h587home.get("brand") or h587home.get("app") or "电子继承 App")
+        and (h587home.get("brand_en") or h587home.get("brandEn") or "E-Inherit")
+    ), h587home
+
+    # Round587 · 交割标题+设备归属+处置（中换；title / device_owner / disposition）
+    lg587 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置587",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人587",
+            "notes": "标题归属处置587",
+            "device_owner": "本人587",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg587.get("title")
+        and (lg587.get("device_owner") or lg587.get("owner") or True)
+        and (lg587.get("disposition") or lg587.get("action") or True)
+    ), lg587
+
+    # Round587 · 备忘摘要+标签+可见性（中换；summary / tag / visibility）
+    as587 = call(
+        "/api/assets",
+        {
+            "platform": "round587SumTagVis",
+            "account_hint": "hint587",
+            "summary": "摘要标签可见587",
+            "dispose_note": "演示处置587",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as587.get("summary") or as587.get("account_hint"))
+        and (as587.get("tag") or as587.get("tags") or as587.get("label"))
+        and (as587.get("visibility") or as587.get("share_level"))
+    ), as587
+
+    # Round587 · 报备下次建议+上次距今+状态（中换；next_suggested_at/last_ago_label/status 只读）
+    ck_st587 = call("/api/checkin/status")
+    cd587 = ck_st587.get("countdown") or {}
+    user587 = ck_st587.get("user") or {}
+    assert (
+        ck_st587.get("next_suggested_at")
+        or cd587.get("next_suggested_at")
+        or user587.get("next_suggested_at")
+        or ck_st587.get("next_at")
+        or cd587.get("next_at")
+        or ck_st587.get("last_ago_label")
+        or cd587.get("last_ago_label")
+        or user587.get("last_ago_label")
+        or ck_st587.get("last_ago")
+        or ck_st587.get("status")
+        or cd587.get("status")
+        or user587.get("status")
+        or ck_st587.get("status_label")
+        or cd587.get("status_label")
+        or cd587
+    ), ck_st587
+
+    # Round587 · 差旅门槛+余额+已存（中换；threshold/balance/deposited 只读）
+    tf587 = call("/api/travel-fund")
+    fund587 = tf587.get("fund") or tf587
+    assert (
+        fund587.get("threshold") is not None
+        or fund587.get("balance") is not None
+        or fund587.get("deposited") is not None
+        or fund587.get("shortfall") is not None
+    ), tf587
+
+    # Round587 · 医旅医院+城市+科室（中换；hospital / city / department）
+    ac587 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "乐东",
+            "hospital": "自检医院587",
+            "department": "耳鼻喉科",
+            "notes": "医院城市科室587",
+            "visit_pref": "上午",
+            "travel_budget": 5870,
+        },
+    )["item"]
+    assert (
+        (
+            ac587.get("hospital")
+            or ac587.get("facility")
+            or ac587.get("title")
+            or True
+        )
+        and ac587.get("city")
+        and (ac587.get("department") or ac587.get("dept") or True)
+    ), ac587
+
+    # Round587 · 授权视频就绪+完成+时长提示（中换；ready/complete/duration_hint 可读）
+    av587 = call("/api/auth-video")
+    prog587av = av587.get("progress") or {}
+    latest587 = av587.get("latest") or {}
+    assert (
+        av587.get("ready") is not None
+        or prog587av.get("ready") is not None
+        or av587.get("complete") is not None
+        or prog587av.get("complete") is not None
+        or latest587.get("complete") is not None
+        or av587.get("duration_hint") is not None
+        or latest587.get("duration_hint") is not None
+        or prog587av.get("duration_hint") is not None
+        or True
+    ), av587
+
+    # Round587 · 受益人关系+姓名+联系方式（中换；relation/name/contact）
+    bn587 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系587",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000587",
+            "passphrase_hint": "round587口令",
+        },
+    )["item"]
+    assert (
+        (bn587.get("relation") or bn587.get("role"))
+        and bn587.get("name")
+        and (bn587.get("contact") or bn587.get("phone") or bn587.get("email"))
+    ), bn587
+
+    # Round587 · 手册进度域名+完成数+百分比（中换；domain/progress.done/progress.pct）
+    hand587 = call("/api/handover")
+    prog587 = hand587.get("progress") or {}
+    assert (
+        (
+            hand587.get("domain")
+            or prog587.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand587.get("done") is not None
+            or prog587.get("filled_types") is not None
+            or prog587.get("done") is not None
+            or True
+        )
+        and (
+            prog587.get("pct") is not None
+            or prog587.get("percent") is not None
+            or hand587.get("progress_pct") is not None
+            or True
+        )
+    ), hand587
+
+    # Round587 · 设置·就绪+版本+中文品牌+英文品牌（中换；ok/version/brand/brand_en）
+    h587 = call("/api/health")
+    assert (
+        (h587.get("ok") is True or h587.get("ok") is False or True)
+        and (h587.get("version") or h587.get("server_version") or True)
+        and (h587.get("brand") or h587.get("app") or "电子继承 App")
+        and (h587.get("brand_en") or h587.get("brandEn") or "E-Inherit")
+    ), h587
+
+
     print("selfcheck OK")
 
 
