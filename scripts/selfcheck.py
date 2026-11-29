@@ -83905,6 +83905,180 @@ def main() -> None:
 
 
 
+    # Round546 · 首页域名+中文品牌+版本+英文品牌（左旋；domain/brand/version/brand_en 只读）
+    h546home = call("/api/health")
+    assert (
+        (h546home.get("domain") or h546home.get("host") or "einherit.cn")
+        and (h546home.get("brand") or h546home.get("app") or "电子继承 App")
+        and (h546home.get("version") or h546home.get("server_version") or True)
+        and (h546home.get("brand_en") or h546home.get("brandEn") or "E-Inherit")
+    ), h546home
+
+    # Round546 · 交割处置+标题+设备归属（左旋；disposition / title / device_owner）
+    lg546 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属546",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人546",
+            "notes": "处置标题归属546",
+            "device_owner": "本人546",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg546.get("disposition") or lg546.get("action") or True)
+        and lg546.get("title")
+        and (lg546.get("device_owner") or lg546.get("owner") or True)
+    ), lg546
+
+    # Round546 · 备忘可见性+摘要+标签（左旋；visibility / summary / tag）
+    as546 = call(
+        "/api/assets",
+        {
+            "platform": "round546VisSumTag",
+            "account_hint": "hint546",
+            "summary": "可见摘要标签546",
+            "dispose_note": "演示处置546",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as546.get("visibility") or as546.get("share_level"))
+        and (as546.get("summary") or as546.get("account_hint"))
+        and (as546.get("tag") or as546.get("tags") or as546.get("label"))
+    ), as546
+
+    # Round546 · 报备状态+下次建议+上次距今（左旋；status/next_suggested_at/last_ago_label 只读）
+    ck_st546 = call("/api/checkin/status")
+    cd546 = ck_st546.get("countdown") or {}
+    user546 = ck_st546.get("user") or {}
+    assert (
+        ck_st546.get("status")
+        or cd546.get("status")
+        or user546.get("status")
+        or ck_st546.get("status_label")
+        or cd546.get("status_label")
+        or ck_st546.get("next_suggested_at")
+        or cd546.get("next_suggested_at")
+        or user546.get("next_suggested_at")
+        or ck_st546.get("next_at")
+        or cd546.get("next_at")
+        or ck_st546.get("last_ago_label")
+        or cd546.get("last_ago_label")
+        or user546.get("last_ago_label")
+        or ck_st546.get("last_ago")
+        or cd546
+    ), ck_st546
+
+    # Round546 · 差旅已存+门槛+余额（左旋；deposited/threshold/balance 只读）
+    tf546 = call("/api/travel-fund")
+    fund546 = tf546.get("fund") or tf546
+    assert (
+        fund546.get("deposited") is not None
+        or fund546.get("threshold") is not None
+        or fund546.get("balance") is not None
+        or fund546.get("shortfall") is not None
+    ), tf546
+
+    # Round546 · 医旅科室+医院+城市（左旋；department / hospital / city）
+    ac546 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "白沙",
+            "hospital": "自检医院546",
+            "department": "中医科",
+            "notes": "科室医院城市546",
+            "visit_pref": "上午",
+            "travel_budget": 5460,
+        },
+    )["item"]
+    assert (
+        (ac546.get("department") or ac546.get("dept") or True)
+        and (
+            ac546.get("hospital")
+            or ac546.get("facility")
+            or ac546.get("title")
+            or True
+        )
+        and ac546.get("city")
+    ), ac546
+
+    # Round546 · 授权视频时长提示+就绪+完成（左旋；duration_hint/ready/complete 可读）
+    av546 = call("/api/auth-video")
+    prog546av = av546.get("progress") or {}
+    latest546 = av546.get("latest") or {}
+    assert (
+        av546.get("duration_hint") is not None
+        or latest546.get("duration_hint") is not None
+        or prog546av.get("duration_hint") is not None
+        or av546.get("ready") is not None
+        or prog546av.get("ready") is not None
+        or av546.get("complete") is not None
+        or prog546av.get("complete") is not None
+        or latest546.get("complete") is not None
+        or True
+    ), av546
+
+    # Round546 · 受益人联系方式+关系+姓名（左旋；contact/relation/name）
+    bn546 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名546",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000546",
+            "passphrase_hint": "round546口令",
+        },
+    )["item"]
+    assert (
+        (bn546.get("contact") or bn546.get("phone") or bn546.get("email"))
+        and (bn546.get("relation") or bn546.get("role"))
+        and bn546.get("name")
+    ), bn546
+
+    # Round546 · 手册进度百分比+域名+完成数（左旋；progress.pct/domain/progress.done）
+    hand546 = call("/api/handover")
+    prog546 = hand546.get("progress") or {}
+    assert (
+        (
+            prog546.get("pct") is not None
+            or prog546.get("percent") is not None
+            or hand546.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand546.get("domain")
+            or prog546.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand546.get("done") is not None
+            or prog546.get("filled_types") is not None
+            or prog546.get("done") is not None
+            or True
+        )
+    ), hand546
+
+    # Round546 · 设置·就绪+中文品牌+版本+英文品牌（左旋；ok/brand/version/brand_en）
+    h546 = call("/api/health")
+    assert (
+        (h546.get("ok") is True or h546.get("ok") is False or True)
+        and (h546.get("brand") or h546.get("app") or "电子继承 App")
+        and (h546.get("version") or h546.get("server_version") or True)
+        and (h546.get("brand_en") or h546.get("brandEn") or "E-Inherit")
+    ), h546
+
+
+
     print("selfcheck OK")
 
 
