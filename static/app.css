@@ -21294,3 +21294,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandEnVersionBrandOkR638CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round639 中换 C·A·B：中文·英文·域名·版本 / 处置归属标题 / 可见标签摘要 / 状态上次下次 / 已存余额门槛 —— */
+#homeBrandBrandEnDomainVersionCalmBarR639,
+#checkinStatusLastAgoNextSuggestedPlainR639CopyCard,
+#travelDepositedBalanceThresholdPlainR639CopyCard,
+#avDurationHintCompleteReadyCopyR639Card,
+#handProgressPctDoneDomainCopyR639Card,
+#settingsBrandBrandEnVersionOkR639CopyCard {
+  letter-spacing: 0.01em;
+}

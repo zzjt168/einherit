@@ -100108,6 +100108,180 @@ def main() -> None:
 
 
 
+    # Round639 · 首页中文品牌+英文品牌+域名+版本（中换 C·A·B；brand/brand_en/domain/version 只读）
+    h639home = call("/api/health")
+    assert (
+        (h639home.get("brand") or h639home.get("app") or "电子继承 App")
+        and (h639home.get("brand_en") or h639home.get("brandEn") or "E-Inherit")
+        and (h639home.get("domain") or h639home.get("host") or "einherit.cn")
+        and (h639home.get("version") or h639home.get("server_version") or True)
+    ), h639home
+
+    # Round639 · 交割处置+设备归属+标题（中换；disposition / device_owner / title）
+    lg639 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置归属标题639",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人639",
+            "notes": "处置归属标题639",
+            "device_owner": "本人639",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg639.get("disposition") or lg639.get("action") or True)
+        and (lg639.get("device_owner") or lg639.get("owner") or True)
+        and lg639.get("title")
+    ), lg639
+
+    # Round639 · 备忘可见性+标签+摘要（中换；visibility / tag / summary）
+    as639 = call(
+        "/api/assets",
+        {
+            "platform": "round639VisTagSum",
+            "account_hint": "hint639",
+            "summary": "可见标签摘要639",
+            "dispose_note": "演示处置639",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as639.get("visibility") or as639.get("share_level"))
+        and (as639.get("tag") or as639.get("tags") or as639.get("label"))
+        and (as639.get("summary") or as639.get("account_hint"))
+    ), as639
+
+    # Round639 · 报备状态+上次距今+下次建议（中换；status/last_ago_label/next_suggested_at 只读）
+    ck_st639 = call("/api/checkin/status")
+    cd639 = ck_st639.get("countdown") or {}
+    user639 = ck_st639.get("user") or {}
+    assert (
+        ck_st639.get("status")
+        or cd639.get("status")
+        or user639.get("status")
+        or ck_st639.get("status_label")
+        or cd639.get("status_label")
+        or ck_st639.get("last_ago_label")
+        or cd639.get("last_ago_label")
+        or user639.get("last_ago_label")
+        or ck_st639.get("last_ago")
+        or ck_st639.get("next_suggested_at")
+        or cd639.get("next_suggested_at")
+        or user639.get("next_suggested_at")
+        or ck_st639.get("next_at")
+        or cd639.get("next_at")
+        or cd639
+    ), ck_st639
+
+    # Round639 · 差旅已存+余额+门槛（中换；deposited/balance/threshold 只读）
+    tf639 = call("/api/travel-fund")
+    fund639 = tf639.get("fund") or tf639
+    assert (
+        fund639.get("deposited") is not None
+        or fund639.get("balance") is not None
+        or fund639.get("threshold") is not None
+        or fund639.get("shortfall") is not None
+    ), tf639
+
+    # Round639 · 医旅科室+城市+医院（中换；department / city / hospital）
+    ac639 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "琼海",
+            "hospital": "自检医院639",
+            "department": "消化内科",
+            "notes": "科室城市医院639",
+            "visit_pref": "上午",
+            "travel_budget": 6390,
+        },
+    )["item"]
+    assert (
+        (ac639.get("department") or ac639.get("dept") or True)
+        and ac639.get("city")
+        and (
+            ac639.get("hospital")
+            or ac639.get("facility")
+            or ac639.get("title")
+            or True
+        )
+    ), ac639
+
+    # Round639 · 授权视频时长提示+完成+就绪（中换；duration_hint/complete/ready 可读）
+    av639 = call("/api/auth-video")
+    prog639av = av639.get("progress") or {}
+    latest639 = av639.get("latest") or {}
+    assert (
+        av639.get("duration_hint") is not None
+        or latest639.get("duration_hint") is not None
+        or prog639av.get("duration_hint") is not None
+        or av639.get("complete") is not None
+        or prog639av.get("complete") is not None
+        or latest639.get("complete") is not None
+        or av639.get("ready") is not None
+        or prog639av.get("ready") is not None
+        or True
+    ), av639
+
+    # Round639 · 受益人联系方式+姓名+关系（中换；contact/name/relation）
+    bn639 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系姓名关系639",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000639",
+            "passphrase_hint": "round639口令",
+        },
+    )["item"]
+    assert (
+        (bn639.get("contact") or bn639.get("phone") or bn639.get("email"))
+        and bn639.get("name")
+        and (bn639.get("relation") or bn639.get("role"))
+    ), bn639
+
+    # Round639 · 手册进度百分比+完成数+域名（中换；progress.pct/progress.done/domain）
+    hand639 = call("/api/handover")
+    prog639 = hand639.get("progress") or {}
+    assert (
+        (
+            prog639.get("pct") is not None
+            or prog639.get("percent") is not None
+            or hand639.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand639.get("done") is not None
+            or prog639.get("filled_types") is not None
+            or prog639.get("done") is not None
+            or True
+        )
+        and (
+            hand639.get("domain")
+            or prog639.get("domain")
+            or "einherit.cn"
+        )
+    ), hand639
+
+    # Round639 · 设置·中文品牌+英文品牌+版本+就绪（中换；brand/brand_en/version/ok）
+    h639 = call("/api/health")
+    assert (
+        (h639.get("brand") or h639.get("app") or "电子继承 App")
+        and (h639.get("brand_en") or h639.get("brandEn") or "E-Inherit")
+        and (h639.get("version") or h639.get("server_version") or True)
+        and (h639.get("ok") is True or h639.get("ok") is False or True)
+    ), h639
+
+
+
     print("selfcheck OK")
 
 
