@@ -20252,3 +20252,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandVersionOkBrandEnR529CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round530 中换 C·B·A：英文·域名·中文·版本 / 归属处置标题 / 标签可见摘要 / 距今状态下次 / 余额已存门槛 —— */
+#homeBrandEnDomainBrandVersionCalmBarR530,
+#checkinLastAgoStatusNextSuggestedPlainR530CopyCard,
+#travelBalanceDepositedThresholdPlainR530CopyCard,
+#avCompleteDurationHintReadyCopyR530Card,
+#handDoneProgressPctDomainCopyR530Card,
+#settingsBrandEnOkBrandVersionR530CopyCard {
+  letter-spacing: 0.01em;
+}
