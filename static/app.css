@@ -20918,3 +20918,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandEnOkBrandVersionR600CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round601 左旋：版本·中文·域名·英文 / 标题归属处置 / 摘要标签可见 / 下次距今状态 / 门槛余额已存 —— */
+#homeVersionBrandDomainBrandEnCalmBarR601,
+#checkinNextSuggestedLastAgoStatusPlainR601CopyCard,
+#travelThresholdBalanceDepositedPlainR601CopyCard,
+#avReadyCompleteDurationHintCopyR601Card,
+#handDomainDoneProgressPctCopyR601Card,
+#settingsOkBrandVersionBrandEnR601CopyCard {
+  letter-spacing: 0.01em;
+}
