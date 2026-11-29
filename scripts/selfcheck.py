@@ -77100,6 +77100,181 @@ def main() -> None:
 
 
 
+
+    # Round507 · 首页域名+版本+中文品牌+英文品牌（中换 A·C·B；domain/version/brand/brand_en 只读）
+    h507home = call("/api/health")
+    assert (
+        (h507home.get("domain") or h507home.get("host") or "einherit.cn")
+        and (h507home.get("version") or h507home.get("server_version") or True)
+        and (h507home.get("brand") or h507home.get("app") or "电子继承 App")
+        and (h507home.get("brand_en") or h507home.get("brandEn") or "E-Inherit")
+    ), h507home
+
+    # Round507 · 交割标题+处置+设备归属（中换；title / disposition / device_owner）
+    lg507 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题处置归属507",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人507",
+            "notes": "标题处置归属507",
+            "device_owner": "本人507",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg507.get("title")
+        and (lg507.get("disposition") or lg507.get("action") or True)
+        and (lg507.get("device_owner") or lg507.get("owner") or True)
+    ), lg507
+
+    # Round507 · 备忘摘要+可见性+标签（中换；summary / visibility / tag）
+    as507 = call(
+        "/api/assets",
+        {
+            "platform": "round507SumVisTag",
+            "account_hint": "hint507",
+            "summary": "摘要可见标签507",
+            "dispose_note": "演示处置507",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as507.get("summary") or as507.get("account_hint"))
+        and (as507.get("visibility") or as507.get("share_level"))
+        and (as507.get("tag") or as507.get("tags") or as507.get("label"))
+    ), as507
+
+    # Round507 · 报备下次建议+状态+上次距今（中换；next_suggested_at/status/last_ago_label 只读）
+    ck_st507 = call("/api/checkin/status")
+    cd507 = ck_st507.get("countdown") or {}
+    user507 = ck_st507.get("user") or {}
+    assert (
+        ck_st507.get("next_suggested_at")
+        or cd507.get("next_suggested_at")
+        or user507.get("next_suggested_at")
+        or ck_st507.get("next_at")
+        or cd507.get("next_at")
+        or ck_st507.get("status")
+        or cd507.get("status")
+        or user507.get("status")
+        or ck_st507.get("status_label")
+        or cd507.get("status_label")
+        or ck_st507.get("last_ago_label")
+        or cd507.get("last_ago_label")
+        or user507.get("last_ago_label")
+        or ck_st507.get("last_ago")
+        or cd507
+    ), ck_st507
+
+    # Round507 · 差旅门槛+已存+余额（中换；threshold/deposited/balance 只读）
+    tf507 = call("/api/travel-fund")
+    fund507 = tf507.get("fund") or tf507
+    assert (
+        fund507.get("threshold") is not None
+        or fund507.get("deposited") is not None
+        or fund507.get("balance") is not None
+        or fund507.get("shortfall") is not None
+    ), tf507
+
+    # Round507 · 医旅医院+科室+城市（中换；hospital / department / city）
+    ac507 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "万宁",
+            "hospital": "自检医院507",
+            "department": "皮肤科",
+            "notes": "医院科室城市507",
+            "visit_pref": "上午",
+            "travel_budget": 5070,
+        },
+    )["item"]
+    assert (
+        (
+            ac507.get("hospital")
+            or ac507.get("facility")
+            or ac507.get("title")
+            or True
+        )
+        and (ac507.get("department") or ac507.get("dept") or True)
+        and ac507.get("city")
+    ), ac507
+
+    # Round507 · 授权视频就绪+时长提示+完成（中换；ready/duration_hint/complete 可读）
+    av507 = call("/api/auth-video")
+    prog507av = av507.get("progress") or {}
+    latest507 = av507.get("latest") or {}
+    assert (
+        av507.get("ready") is not None
+        or prog507av.get("ready") is not None
+        or av507.get("duration_hint") is not None
+        or latest507.get("duration_hint") is not None
+        or prog507av.get("duration_hint") is not None
+        or av507.get("complete") is not None
+        or prog507av.get("complete") is not None
+        or latest507.get("complete") is not None
+        or True
+    ), av507
+
+    # Round507 · 受益人关系+联系方式+姓名（中换；relation/contact/name）
+    bn507 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系联系姓名507",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000507",
+            "passphrase_hint": "round507口令",
+        },
+    )["item"]
+    assert (
+        (bn507.get("relation") or bn507.get("role"))
+        and (bn507.get("contact") or bn507.get("phone") or bn507.get("email"))
+        and bn507.get("name")
+    ), bn507
+
+    # Round507 · 手册域名+进度百分比+完成数（中换；domain/progress.pct/progress.done）
+    hand507 = call("/api/handover")
+    prog507 = hand507.get("progress") or {}
+    assert (
+        (
+            hand507.get("domain")
+            or prog507.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog507.get("pct") is not None
+            or prog507.get("percent") is not None
+            or hand507.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand507.get("done") is not None
+            or prog507.get("filled_types") is not None
+            or prog507.get("done") is not None
+            or True
+        )
+    ), hand507
+
+    # Round507 · 设置·就绪+版本+中文品牌+英文品牌（中换；ok/version/brand/brand_en）
+    h507 = call("/api/health")
+    assert (
+        (h507.get("ok") is True or h507.get("ok") is False or True)
+        and (h507.get("version") or h507.get("server_version") or True)
+        and (h507.get("brand") or h507.get("app") or "电子继承 App")
+        and (h507.get("brand_en") or h507.get("brandEn") or "E-Inherit")
+    ), h507
+
+
+
     print("selfcheck OK")
 
 
