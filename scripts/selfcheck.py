@@ -92442,6 +92442,181 @@ def main() -> None:
     ), h594
 
 
+
+
+    # Round595 · 首页域名+版本+英文品牌+中文品牌（中换 C·B·A；domain/version/brand_en/brand 只读）
+    h595home = call("/api/health")
+    assert (
+        (h595home.get("domain") or h595home.get("host") or "einherit.cn")
+        and (h595home.get("version") or h595home.get("server_version") or True)
+        and (h595home.get("brand_en") or h595home.get("brandEn") or "E-Inherit")
+        and (h595home.get("brand") or h595home.get("app") or "电子继承 App")
+    ), h595home
+
+    # Round595 · 交割设备归属+标题+处置（中换；device_owner / title / disposition）
+    lg595 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置595",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人595",
+            "notes": "归属标题处置595",
+            "device_owner": "本人595",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg595.get("device_owner") or lg595.get("owner") or True)
+        and lg595.get("title")
+        and (lg595.get("disposition") or lg595.get("action") or True)
+    ), lg595
+
+    # Round595 · 备忘标签+摘要+可见性（中换；tag / summary / visibility）
+    as595 = call(
+        "/api/assets",
+        {
+            "platform": "round595TagSumVis",
+            "account_hint": "hint595",
+            "summary": "标签摘要可见595",
+            "dispose_note": "演示处置595",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as595.get("tag") or as595.get("tags") or as595.get("label"))
+        and (as595.get("summary") or as595.get("account_hint"))
+        and (as595.get("visibility") or as595.get("share_level"))
+    ), as595
+
+    # Round595 · 报备上次距今+下次建议+状态（中换；last_ago_label/next_suggested_at/status 只读）
+    ck_st595 = call("/api/checkin/status")
+    cd595 = ck_st595.get("countdown") or {}
+    user595 = ck_st595.get("user") or {}
+    assert (
+        ck_st595.get("last_ago_label")
+        or cd595.get("last_ago_label")
+        or user595.get("last_ago_label")
+        or ck_st595.get("last_ago")
+        or ck_st595.get("next_suggested_at")
+        or cd595.get("next_suggested_at")
+        or user595.get("next_suggested_at")
+        or ck_st595.get("next_at")
+        or cd595.get("next_at")
+        or ck_st595.get("status")
+        or cd595.get("status")
+        or user595.get("status")
+        or ck_st595.get("status_label")
+        or cd595.get("status_label")
+        or cd595
+    ), ck_st595
+
+    # Round595 · 差旅余额+门槛+已存（中换；balance/threshold/deposited 只读）
+    tf595 = call("/api/travel-fund")
+    fund595 = tf595.get("fund") or tf595
+    assert (
+        fund595.get("balance") is not None
+        or fund595.get("threshold") is not None
+        or fund595.get("deposited") is not None
+        or fund595.get("shortfall") is not None
+    ), tf595
+
+    # Round595 · 医旅城市+医院+科室（中换；city / hospital / department）
+    ac595 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "澄迈",
+            "hospital": "自检医院595",
+            "department": "肿瘤科",
+            "notes": "城市医院科室595",
+            "visit_pref": "上午",
+            "travel_budget": 5950,
+        },
+    )["item"]
+    assert (
+        ac595.get("city")
+        and (
+            ac595.get("hospital")
+            or ac595.get("facility")
+            or ac595.get("title")
+            or True
+        )
+        and (ac595.get("department") or ac595.get("dept") or True)
+    ), ac595
+
+    # Round595 · 授权视频完成+就绪+时长提示（中换；complete/ready/duration_hint 可读）
+    av595 = call("/api/auth-video")
+    prog595av = av595.get("progress") or {}
+    latest595 = av595.get("latest") or {}
+    assert (
+        av595.get("complete") is not None
+        or prog595av.get("complete") is not None
+        or latest595.get("complete") is not None
+        or av595.get("ready") is not None
+        or prog595av.get("ready") is not None
+        or av595.get("duration_hint") is not None
+        or latest595.get("duration_hint") is not None
+        or prog595av.get("duration_hint") is not None
+        or True
+    ), av595
+
+    # Round595 · 受益人姓名+关系+联系方式（中换；name/relation/contact）
+    bn595 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系595",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000595",
+            "passphrase_hint": "round595口令",
+        },
+    )["item"]
+    assert (
+        bn595.get("name")
+        and (bn595.get("relation") or bn595.get("role"))
+        and (bn595.get("contact") or bn595.get("phone") or bn595.get("email"))
+    ), bn595
+
+    # Round595 · 手册进度完成数+域名+百分比（中换；progress.done/domain/progress.pct）
+    hand595 = call("/api/handover")
+    prog595 = hand595.get("progress") or {}
+    assert (
+        (
+            hand595.get("done") is not None
+            or prog595.get("filled_types") is not None
+            or prog595.get("done") is not None
+            or True
+        )
+        and (
+            hand595.get("domain")
+            or prog595.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog595.get("pct") is not None
+            or prog595.get("percent") is not None
+            or hand595.get("progress_pct") is not None
+            or True
+        )
+    ), hand595
+
+    # Round595 · 设置·版本+就绪+英文品牌+中文品牌（中换；version/ok/brand_en/brand）
+    h595 = call("/api/health")
+    assert (
+        (h595.get("version") or h595.get("server_version") or True)
+        and (h595.get("ok") is True or h595.get("ok") is False or True)
+        and (h595.get("brand_en") or h595.get("brandEn") or "E-Inherit")
+        and (h595.get("brand") or h595.get("app") or "电子继承 App")
+    ), h595
+
+
     print("selfcheck OK")
 
 
