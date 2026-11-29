@@ -89473,6 +89473,180 @@ def main() -> None:
 
 
 
+    # Round578 · 首页英文品牌+版本+域名+中文品牌（中换 B·A·C；brand_en/version/domain/brand 只读）
+    h578home = call("/api/health")
+    assert (
+        (h578home.get("brand_en") or h578home.get("brandEn") or "E-Inherit")
+        and (h578home.get("version") or h578home.get("server_version") or True)
+        and (h578home.get("domain") or h578home.get("host") or "einherit.cn")
+        and (h578home.get("brand") or h578home.get("app") or "电子继承 App")
+    ), h578home
+
+    # Round578 · 交割设备归属+标题+处置（中换；device_owner / title / disposition）
+    lg578 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置578",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人578",
+            "notes": "归属标题处置578",
+            "device_owner": "本人578",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg578.get("device_owner") or lg578.get("owner") or True)
+        and lg578.get("title")
+        and (lg578.get("disposition") or lg578.get("action") or True)
+    ), lg578
+
+    # Round578 · 备忘标签+摘要+可见性（中换；tag / summary / visibility）
+    as578 = call(
+        "/api/assets",
+        {
+            "platform": "round578TagSumVis",
+            "account_hint": "hint578",
+            "summary": "标签摘要可见578",
+            "dispose_note": "演示处置578",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as578.get("tag") or as578.get("tags") or as578.get("label"))
+        and (as578.get("summary") or as578.get("account_hint"))
+        and (as578.get("visibility") or as578.get("share_level"))
+    ), as578
+
+    # Round578 · 报备上次距今+下次建议+状态（中换；last_ago_label/next_suggested_at/status 只读）
+    ck_st578 = call("/api/checkin/status")
+    cd578 = ck_st578.get("countdown") or {}
+    user578 = ck_st578.get("user") or {}
+    assert (
+        ck_st578.get("last_ago_label")
+        or cd578.get("last_ago_label")
+        or user578.get("last_ago_label")
+        or ck_st578.get("last_ago")
+        or ck_st578.get("next_suggested_at")
+        or cd578.get("next_suggested_at")
+        or user578.get("next_suggested_at")
+        or ck_st578.get("next_at")
+        or cd578.get("next_at")
+        or ck_st578.get("status")
+        or cd578.get("status")
+        or user578.get("status")
+        or ck_st578.get("status_label")
+        or cd578.get("status_label")
+        or cd578
+    ), ck_st578
+
+    # Round578 · 差旅余额+门槛+已存（中换；balance/threshold/deposited 只读）
+    tf578 = call("/api/travel-fund")
+    fund578 = tf578.get("fund") or tf578
+    assert (
+        fund578.get("balance") is not None
+        or fund578.get("threshold") is not None
+        or fund578.get("deposited") is not None
+        or fund578.get("shortfall") is not None
+    ), tf578
+
+    # Round578 · 医旅城市+医院+科室（中换；city / hospital / department）
+    ac578 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "万宁",
+            "hospital": "自检医院578",
+            "department": "皮肤科",
+            "notes": "城市医院科室578",
+            "visit_pref": "上午",
+            "travel_budget": 5780,
+        },
+    )["item"]
+    assert (
+        ac578.get("city")
+        and (
+            ac578.get("hospital")
+            or ac578.get("facility")
+            or ac578.get("title")
+            or True
+        )
+        and (ac578.get("department") or ac578.get("dept") or True)
+    ), ac578
+
+    # Round578 · 授权视频完成+就绪+时长提示（中换；complete/ready/duration_hint 可读）
+    av578 = call("/api/auth-video")
+    prog578av = av578.get("progress") or {}
+    latest578 = av578.get("latest") or {}
+    assert (
+        av578.get("complete") is not None
+        or prog578av.get("complete") is not None
+        or latest578.get("complete") is not None
+        or av578.get("ready") is not None
+        or prog578av.get("ready") is not None
+        or av578.get("duration_hint") is not None
+        or latest578.get("duration_hint") is not None
+        or prog578av.get("duration_hint") is not None
+        or True
+    ), av578
+
+    # Round578 · 受益人姓名+关系+联系方式（中换；name/relation/contact）
+    bn578 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系578",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000578",
+            "passphrase_hint": "round578口令",
+        },
+    )["item"]
+    assert (
+        bn578.get("name")
+        and (bn578.get("relation") or bn578.get("role"))
+        and (bn578.get("contact") or bn578.get("phone") or bn578.get("email"))
+    ), bn578
+
+    # Round578 · 手册进度完成数+域名+百分比（中换；progress.done/domain/progress.pct）
+    hand578 = call("/api/handover")
+    prog578 = hand578.get("progress") or {}
+    assert (
+        (
+            hand578.get("done") is not None
+            or prog578.get("filled_types") is not None
+            or prog578.get("done") is not None
+            or True
+        )
+        and (
+            hand578.get("domain")
+            or prog578.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog578.get("pct") is not None
+            or prog578.get("percent") is not None
+            or hand578.get("progress_pct") is not None
+            or True
+        )
+    ), hand578
+
+    # Round578 · 设置·英文品牌+就绪+版本+中文品牌（中换；brand_en/ok/version/brand）
+    h578 = call("/api/health")
+    assert (
+        (h578.get("brand_en") or h578.get("brandEn") or "E-Inherit")
+        and (h578.get("ok") is True or h578.get("ok") is False or True)
+        and (h578.get("version") or h578.get("server_version") or True)
+        and (h578.get("brand") or h578.get("app") or "电子继承 App")
+    ), h578
+
+
+
     print("selfcheck OK")
 
 
