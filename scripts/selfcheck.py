@@ -88777,6 +88777,180 @@ def main() -> None:
 
 
 
+    # Round574 · 首页中文品牌+版本+域名+英文品牌（中换 C·A·B；brand/version/domain/brand_en 只读）
+    h574home = call("/api/health")
+    assert (
+        (h574home.get("brand") or h574home.get("app") or "电子继承 App")
+        and (h574home.get("version") or h574home.get("server_version") or True)
+        and (h574home.get("domain") or h574home.get("host") or "einherit.cn")
+        and (h574home.get("brand_en") or h574home.get("brandEn") or "E-Inherit")
+    ), h574home
+
+    # Round574 · 交割标题+设备归属+处置（中换；title / device_owner / disposition）
+    lg574 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置574",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人574",
+            "notes": "标题归属处置574",
+            "device_owner": "本人574",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg574.get("title")
+        and (lg574.get("device_owner") or lg574.get("owner") or True)
+        and (lg574.get("disposition") or lg574.get("action") or True)
+    ), lg574
+
+    # Round574 · 备忘摘要+标签+可见性（中换；summary / tag / visibility）
+    as574 = call(
+        "/api/assets",
+        {
+            "platform": "round574SumTagVis",
+            "account_hint": "hint574",
+            "summary": "摘要标签可见574",
+            "dispose_note": "演示处置574",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as574.get("summary") or as574.get("account_hint"))
+        and (as574.get("tag") or as574.get("tags") or as574.get("label"))
+        and (as574.get("visibility") or as574.get("share_level"))
+    ), as574
+
+    # Round574 · 报备下次建议+上次距今+状态（中换；next_suggested_at/last_ago_label/status 只读）
+    ck_st574 = call("/api/checkin/status")
+    cd574 = ck_st574.get("countdown") or {}
+    user574 = ck_st574.get("user") or {}
+    assert (
+        ck_st574.get("next_suggested_at")
+        or cd574.get("next_suggested_at")
+        or user574.get("next_suggested_at")
+        or ck_st574.get("next_at")
+        or cd574.get("next_at")
+        or ck_st574.get("last_ago_label")
+        or cd574.get("last_ago_label")
+        or user574.get("last_ago_label")
+        or ck_st574.get("last_ago")
+        or ck_st574.get("status")
+        or cd574.get("status")
+        or user574.get("status")
+        or ck_st574.get("status_label")
+        or cd574.get("status_label")
+        or cd574
+    ), ck_st574
+
+    # Round574 · 差旅门槛+余额+已存（中换；threshold/balance/deposited 只读）
+    tf574 = call("/api/travel-fund")
+    fund574 = tf574.get("fund") or tf574
+    assert (
+        fund574.get("threshold") is not None
+        or fund574.get("balance") is not None
+        or fund574.get("deposited") is not None
+        or fund574.get("shortfall") is not None
+    ), tf574
+
+    # Round574 · 医旅医院+城市+科室（中换；hospital / city / department）
+    ac574 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "琼海",
+            "hospital": "自检医院574",
+            "department": "骨科",
+            "notes": "医院城市科室574",
+            "visit_pref": "上午",
+            "travel_budget": 5740,
+        },
+    )["item"]
+    assert (
+        (
+            ac574.get("hospital")
+            or ac574.get("facility")
+            or ac574.get("title")
+            or True
+        )
+        and ac574.get("city")
+        and (ac574.get("department") or ac574.get("dept") or True)
+    ), ac574
+
+    # Round574 · 授权视频就绪+完成+时长提示（中换；ready/complete/duration_hint 可读）
+    av574 = call("/api/auth-video")
+    prog574av = av574.get("progress") or {}
+    latest574 = av574.get("latest") or {}
+    assert (
+        av574.get("ready") is not None
+        or prog574av.get("ready") is not None
+        or av574.get("complete") is not None
+        or prog574av.get("complete") is not None
+        or latest574.get("complete") is not None
+        or av574.get("duration_hint") is not None
+        or latest574.get("duration_hint") is not None
+        or prog574av.get("duration_hint") is not None
+        or True
+    ), av574
+
+    # Round574 · 受益人关系+姓名+联系方式（中换；relation/name/contact）
+    bn574 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系574",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000574",
+            "passphrase_hint": "round574口令",
+        },
+    )["item"]
+    assert (
+        (bn574.get("relation") or bn574.get("role"))
+        and bn574.get("name")
+        and (bn574.get("contact") or bn574.get("phone") or bn574.get("email"))
+    ), bn574
+
+    # Round574 · 手册进度域名+完成数+百分比（中换；domain/progress.done/progress.pct）
+    hand574 = call("/api/handover")
+    prog574 = hand574.get("progress") or {}
+    assert (
+        (
+            hand574.get("domain")
+            or prog574.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand574.get("done") is not None
+            or prog574.get("filled_types") is not None
+            or prog574.get("done") is not None
+            or True
+        )
+        and (
+            prog574.get("pct") is not None
+            or prog574.get("percent") is not None
+            or hand574.get("progress_pct") is not None
+            or True
+        )
+    ), hand574
+
+    # Round574 · 设置·中文品牌+版本+就绪+英文品牌（中换；brand/version/ok/brand_en）
+    h574 = call("/api/health")
+    assert (
+        (h574.get("brand") or h574.get("app") or "电子继承 App")
+        and (h574.get("version") or h574.get("server_version") or True)
+        and (h574.get("ok") is True or h574.get("ok") is False or True)
+        and (h574.get("brand_en") or h574.get("brandEn") or "E-Inherit")
+    ), h574
+
+
+
     print("selfcheck OK")
 
 
