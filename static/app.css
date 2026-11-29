@@ -20462,3 +20462,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandEnOkBrandVersionR550CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round551 左旋：域名·中文·版本·英文 / 处置标题归属 / 可见摘要标签 / 状态下次距今 / 已存门槛余额 —— */
+#homeDomainBrandVersionBrandEnCalmBarR551,
+#checkinStatusNextSuggestedLastAgoPlainR551CopyCard,
+#travelDepositedThresholdBalancePlainR551CopyCard,
+#avDurationHintReadyCompleteCopyR551Card,
+#handProgressPctDomainDoneCopyR551Card,
+#settingsOkBrandVersionBrandEnR551CopyCard {
+  letter-spacing: 0.01em;
+}
