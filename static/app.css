@@ -20974,3 +20974,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsOkVersionBrandEnBrandR606CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round607 中换 A·C·B：版本·英文·域名·中文 / 标题归属处置 / 摘要标签可见 / 下次距今状态 / 门槛余额已存 —— */
+#homeVersionBrandEnDomainBrandCalmBarR607,
+#checkinNextSuggestedLastAgoStatusPlainR607CopyCard,
+#travelThresholdBalanceDepositedPlainR607CopyCard,
+#avReadyCompleteDurationHintCopyR607Card,
+#handDomainDoneProgressPctCopyR607Card,
+#settingsOkBrandEnVersionBrandR607CopyCard {
+  letter-spacing: 0.01em;
+}
