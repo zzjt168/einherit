@@ -20603,3 +20603,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandEnOkBrandVersionR565CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round566 左旋：域名·中文·版本·英文 / 处置标题归属 / 可见摘要标签 / 状态下次距今 / 已存门槛余额 —— */
+#homeDomainBrandVersionBrandEnCalmBarR566,
+#checkinStatusNextSuggestedLastAgoPlainR566CopyCard,
+#travelDepositedThresholdBalancePlainR566CopyCard,
+#avDurationHintReadyCompleteCopyR566Card,
+#handProgressPctDomainDoneCopyR566Card,
+#settingsOkBrandVersionBrandEnR566CopyCard {
+  letter-spacing: 0.01em;
+}
