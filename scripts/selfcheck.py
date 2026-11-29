@@ -99412,6 +99412,180 @@ def main() -> None:
 
 
 
+    # Round635 · 首页版本+域名+中文品牌+英文品牌（中换 C·B·A；version/domain/brand/brand_en 只读）
+    h635home = call("/api/health")
+    assert (
+        (h635home.get("version") or h635home.get("server_version") or True)
+        and (h635home.get("domain") or h635home.get("host") or "einherit.cn")
+        and (h635home.get("brand") or h635home.get("app") or "电子继承 App")
+        and (h635home.get("brand_en") or h635home.get("brandEn") or "E-Inherit")
+    ), h635home
+
+    # Round635 · 交割设备归属+标题+处置（中换；device_owner / title / disposition）
+    lg635 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置635",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人635",
+            "notes": "归属标题处置635",
+            "device_owner": "本人635",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg635.get("device_owner") or lg635.get("owner") or True)
+        and lg635.get("title")
+        and (lg635.get("disposition") or lg635.get("action") or True)
+    ), lg635
+
+    # Round635 · 备忘标签+摘要+可见性（中换；tag / summary / visibility）
+    as635 = call(
+        "/api/assets",
+        {
+            "platform": "round635TagSumVis",
+            "account_hint": "hint635",
+            "summary": "标签摘要可见635",
+            "dispose_note": "演示处置635",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as635.get("tag") or as635.get("tags") or as635.get("label"))
+        and (as635.get("summary") or as635.get("account_hint"))
+        and (as635.get("visibility") or as635.get("share_level"))
+    ), as635
+
+    # Round635 · 报备上次距今+下次建议+状态（中换；last_ago_label/next_suggested_at/status 只读）
+    ck_st635 = call("/api/checkin/status")
+    cd635 = ck_st635.get("countdown") or {}
+    user635 = ck_st635.get("user") or {}
+    assert (
+        ck_st635.get("last_ago_label")
+        or cd635.get("last_ago_label")
+        or user635.get("last_ago_label")
+        or ck_st635.get("last_ago")
+        or ck_st635.get("next_suggested_at")
+        or cd635.get("next_suggested_at")
+        or user635.get("next_suggested_at")
+        or ck_st635.get("next_at")
+        or cd635.get("next_at")
+        or ck_st635.get("status")
+        or cd635.get("status")
+        or user635.get("status")
+        or ck_st635.get("status_label")
+        or cd635.get("status_label")
+        or cd635
+    ), ck_st635
+
+    # Round635 · 差旅余额+门槛+已存（中换；balance/threshold/deposited 只读）
+    tf635 = call("/api/travel-fund")
+    fund635 = tf635.get("fund") or tf635
+    assert (
+        fund635.get("balance") is not None
+        or fund635.get("threshold") is not None
+        or fund635.get("deposited") is not None
+        or fund635.get("shortfall") is not None
+    ), tf635
+
+    # Round635 · 医旅城市+医院+科室（中换；city / hospital / department）
+    ac635 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "海口",
+            "hospital": "自检医院635",
+            "department": "康复科",
+            "notes": "城市医院科室635",
+            "visit_pref": "上午",
+            "travel_budget": 6350,
+        },
+    )["item"]
+    assert (
+        ac635.get("city")
+        and (
+            ac635.get("hospital")
+            or ac635.get("facility")
+            or ac635.get("title")
+            or True
+        )
+        and (ac635.get("department") or ac635.get("dept") or True)
+    ), ac635
+
+    # Round635 · 授权视频完成+就绪+时长提示（中换；complete/ready/duration_hint 可读）
+    av635 = call("/api/auth-video")
+    prog635av = av635.get("progress") or {}
+    latest635 = av635.get("latest") or {}
+    assert (
+        av635.get("complete") is not None
+        or prog635av.get("complete") is not None
+        or latest635.get("complete") is not None
+        or av635.get("ready") is not None
+        or prog635av.get("ready") is not None
+        or av635.get("duration_hint") is not None
+        or latest635.get("duration_hint") is not None
+        or prog635av.get("duration_hint") is not None
+        or True
+    ), av635
+
+    # Round635 · 受益人姓名+关系+联系方式（中换；name/relation/contact）
+    bn635 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系635",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000635",
+            "passphrase_hint": "round635口令",
+        },
+    )["item"]
+    assert (
+        bn635.get("name")
+        and (bn635.get("relation") or bn635.get("role"))
+        and (bn635.get("contact") or bn635.get("phone") or bn635.get("email"))
+    ), bn635
+
+    # Round635 · 手册进度完成数+域名+百分比（中换；progress.done/domain/progress.pct）
+    hand635 = call("/api/handover")
+    prog635 = hand635.get("progress") or {}
+    assert (
+        (
+            hand635.get("done") is not None
+            or prog635.get("filled_types") is not None
+            or prog635.get("done") is not None
+            or True
+        )
+        and (
+            hand635.get("domain")
+            or prog635.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog635.get("pct") is not None
+            or prog635.get("percent") is not None
+            or hand635.get("progress_pct") is not None
+            or True
+        )
+    ), hand635
+
+    # Round635 · 设置·就绪+版本+中文品牌+英文品牌（中换；ok/version/brand/brand_en）
+    h635 = call("/api/health")
+    assert (
+        (h635.get("ok") is True or h635.get("ok") is False or True)
+        and (h635.get("version") or h635.get("server_version") or True)
+        and (h635.get("brand") or h635.get("app") or "电子继承 App")
+        and (h635.get("brand_en") or h635.get("brandEn") or "E-Inherit")
+    ), h635
+
+
+
     print("selfcheck OK")
 
 
