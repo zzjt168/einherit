@@ -20684,3 +20684,12 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandVersionOkBrandEnR574CopyCard {
   letter-spacing: 0.01em;
 }
+/* —— Round575 中换 C·B·A：中文·版本·域名·英文 / 归属标题处置 / 标签摘要可见 / 距今下次状态 / 余额门槛已存 —— */
+#homeBrandVersionDomainBrandEnCalmBarR575,
+#checkinLastAgoNextSuggestedStatusPlainR575CopyCard,
+#travelBalanceThresholdDepositedPlainR575CopyCard,
+#avCompleteReadyDurationHintCopyR575Card,
+#handDoneDomainProgressPctCopyR575Card,
+#settingsBrandOkVersionBrandEnR575CopyCard {
+  letter-spacing: 0.01em;
+}

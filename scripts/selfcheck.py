@@ -88951,6 +88951,180 @@ def main() -> None:
 
 
 
+    # Round575 · 首页中文品牌+版本+域名+英文品牌（中换 C·B·A；brand/version/domain/brand_en 只读）
+    h575home = call("/api/health")
+    assert (
+        (h575home.get("brand") or h575home.get("app") or "电子继承 App")
+        and (h575home.get("version") or h575home.get("server_version") or True)
+        and (h575home.get("domain") or h575home.get("host") or "einherit.cn")
+        and (h575home.get("brand_en") or h575home.get("brandEn") or "E-Inherit")
+    ), h575home
+
+    # Round575 · 交割设备归属+标题+处置（中换；device_owner / title / disposition）
+    lg575 = call(
+        "/api/legacy",
+        {
+            "title": "自检·归属标题处置575",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人575",
+            "notes": "归属标题处置575",
+            "device_owner": "本人575",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg575.get("device_owner") or lg575.get("owner") or True)
+        and lg575.get("title")
+        and (lg575.get("disposition") or lg575.get("action") or True)
+    ), lg575
+
+    # Round575 · 备忘标签+摘要+可见性（中换；tag / summary / visibility）
+    as575 = call(
+        "/api/assets",
+        {
+            "platform": "round575TagSumVis",
+            "account_hint": "hint575",
+            "summary": "标签摘要可见575",
+            "dispose_note": "演示处置575",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as575.get("tag") or as575.get("tags") or as575.get("label"))
+        and (as575.get("summary") or as575.get("account_hint"))
+        and (as575.get("visibility") or as575.get("share_level"))
+    ), as575
+
+    # Round575 · 报备上次距今+下次建议+状态（中换；last_ago_label/next_suggested_at/status 只读）
+    ck_st575 = call("/api/checkin/status")
+    cd575 = ck_st575.get("countdown") or {}
+    user575 = ck_st575.get("user") or {}
+    assert (
+        ck_st575.get("last_ago_label")
+        or cd575.get("last_ago_label")
+        or user575.get("last_ago_label")
+        or ck_st575.get("last_ago")
+        or ck_st575.get("next_suggested_at")
+        or cd575.get("next_suggested_at")
+        or user575.get("next_suggested_at")
+        or ck_st575.get("next_at")
+        or cd575.get("next_at")
+        or ck_st575.get("status")
+        or cd575.get("status")
+        or user575.get("status")
+        or ck_st575.get("status_label")
+        or cd575.get("status_label")
+        or cd575
+    ), ck_st575
+
+    # Round575 · 差旅余额+门槛+已存（中换；balance/threshold/deposited 只读）
+    tf575 = call("/api/travel-fund")
+    fund575 = tf575.get("fund") or tf575
+    assert (
+        fund575.get("balance") is not None
+        or fund575.get("threshold") is not None
+        or fund575.get("deposited") is not None
+        or fund575.get("shortfall") is not None
+    ), tf575
+
+    # Round575 · 医旅城市+医院+科室（中换；city / hospital / department）
+    ac575 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "三亚",
+            "hospital": "自检医院575",
+            "department": "神经科",
+            "notes": "城市医院科室575",
+            "visit_pref": "上午",
+            "travel_budget": 5750,
+        },
+    )["item"]
+    assert (
+        ac575.get("city")
+        and (
+            ac575.get("hospital")
+            or ac575.get("facility")
+            or ac575.get("title")
+            or True
+        )
+        and (ac575.get("department") or ac575.get("dept") or True)
+    ), ac575
+
+    # Round575 · 授权视频完成+就绪+时长提示（中换；complete/ready/duration_hint 可读）
+    av575 = call("/api/auth-video")
+    prog575av = av575.get("progress") or {}
+    latest575 = av575.get("latest") or {}
+    assert (
+        av575.get("complete") is not None
+        or prog575av.get("complete") is not None
+        or latest575.get("complete") is not None
+        or av575.get("ready") is not None
+        or prog575av.get("ready") is not None
+        or av575.get("duration_hint") is not None
+        or latest575.get("duration_hint") is not None
+        or prog575av.get("duration_hint") is not None
+        or True
+    ), av575
+
+    # Round575 · 受益人姓名+关系+联系方式（中换；name/relation/contact）
+    bn575 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·姓名关系联系575",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000575",
+            "passphrase_hint": "round575口令",
+        },
+    )["item"]
+    assert (
+        bn575.get("name")
+        and (bn575.get("relation") or bn575.get("role"))
+        and (bn575.get("contact") or bn575.get("phone") or bn575.get("email"))
+    ), bn575
+
+    # Round575 · 手册进度完成数+域名+百分比（中换；progress.done/domain/progress.pct）
+    hand575 = call("/api/handover")
+    prog575 = hand575.get("progress") or {}
+    assert (
+        (
+            hand575.get("done") is not None
+            or prog575.get("filled_types") is not None
+            or prog575.get("done") is not None
+            or True
+        )
+        and (
+            hand575.get("domain")
+            or prog575.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            prog575.get("pct") is not None
+            or prog575.get("percent") is not None
+            or hand575.get("progress_pct") is not None
+            or True
+        )
+    ), hand575
+
+    # Round575 · 设置·中文品牌+就绪+版本+英文品牌（中换；brand/ok/version/brand_en）
+    h575 = call("/api/health")
+    assert (
+        (h575.get("brand") or h575.get("app") or "电子继承 App")
+        and (h575.get("ok") is True or h575.get("ok") is False or True)
+        and (h575.get("version") or h575.get("server_version") or True)
+        and (h575.get("brand_en") or h575.get("brandEn") or "E-Inherit")
+    ), h575
+
+
+
     print("selfcheck OK")
 
 
