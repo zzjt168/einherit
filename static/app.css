@@ -21054,3 +21054,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsBrandEnBrandOkVersionR614CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round615 中换 C·B·A：英文·版本·中文·域名 / 归属标题处置 / 标签摘要可见 / 上次距今下次状态 / 余额门槛已存 —— */
+#homeBrandEnVersionBrandDomainCalmBarR615,
+#checkinLastAgoNextSuggestedStatusPlainR615CopyCard,
+#travelBalanceThresholdDepositedPlainR615CopyCard,
+#avCompleteReadyDurationHintCopyR615Card,
+#handDoneDomainProgressPctCopyR615Card,
+#settingsBrandEnOkBrandVersionR615CopyCard {
+  letter-spacing: 0.01em;
+}
