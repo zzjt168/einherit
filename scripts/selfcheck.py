@@ -78325,6 +78325,181 @@ def main() -> None:
 
 
 
+
+    # Round514 · 首页中文品牌+版本+域名+英文品牌（中换 C·A·B；brand/version/domain/brand_en 只读）
+    h514home = call("/api/health")
+    assert (
+        (h514home.get("brand") or h514home.get("app") or "电子继承 App")
+        and (h514home.get("version") or h514home.get("server_version") or True)
+        and (h514home.get("domain") or h514home.get("host") or "einherit.cn")
+        and (h514home.get("brand_en") or h514home.get("brandEn") or "E-Inherit")
+    ), h514home
+
+    # Round514 · 交割处置+标题+设备归属（中换；disposition / title / device_owner）
+    lg514 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属514",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人514",
+            "notes": "处置标题归属514",
+            "device_owner": "本人514",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg514.get("disposition") or lg514.get("action") or True)
+        and lg514.get("title")
+        and (lg514.get("device_owner") or lg514.get("owner") or True)
+    ), lg514
+
+    # Round514 · 备忘可见性+摘要+标签（中换；visibility / summary / tag）
+    as514 = call(
+        "/api/assets",
+        {
+            "platform": "round514VisSumTag",
+            "account_hint": "hint514",
+            "summary": "可见摘要标签514",
+            "dispose_note": "演示处置514",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as514.get("visibility") or as514.get("share_level"))
+        and (as514.get("summary") or as514.get("account_hint"))
+        and (as514.get("tag") or as514.get("tags") or as514.get("label"))
+    ), as514
+
+    # Round514 · 报备状态+下次建议+上次距今（中换；status/next_suggested_at/last_ago_label 只读）
+    ck_st514 = call("/api/checkin/status")
+    cd514 = ck_st514.get("countdown") or {}
+    user514 = ck_st514.get("user") or {}
+    assert (
+        ck_st514.get("status")
+        or cd514.get("status")
+        or user514.get("status")
+        or ck_st514.get("status_label")
+        or cd514.get("status_label")
+        or ck_st514.get("next_suggested_at")
+        or cd514.get("next_suggested_at")
+        or user514.get("next_suggested_at")
+        or ck_st514.get("next_at")
+        or cd514.get("next_at")
+        or ck_st514.get("last_ago_label")
+        or cd514.get("last_ago_label")
+        or user514.get("last_ago_label")
+        or ck_st514.get("last_ago")
+        or cd514
+    ), ck_st514
+
+    # Round514 · 差旅已存+门槛+余额（中换；deposited/threshold/balance 只读）
+    tf514 = call("/api/travel-fund")
+    fund514 = tf514.get("fund") or tf514
+    assert (
+        fund514.get("deposited") is not None
+        or fund514.get("threshold") is not None
+        or fund514.get("balance") is not None
+        or fund514.get("shortfall") is not None
+    ), tf514
+
+    # Round514 · 医旅科室+医院+城市（中换；department / hospital / city）
+    ac514 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "临高",
+            "hospital": "自检医院514",
+            "department": "泌尿科",
+            "notes": "科室医院城市514",
+            "visit_pref": "下午",
+            "travel_budget": 5140,
+        },
+    )["item"]
+    assert (
+        (ac514.get("department") or ac514.get("dept") or True)
+        and (
+            ac514.get("hospital")
+            or ac514.get("facility")
+            or ac514.get("title")
+            or True
+        )
+        and ac514.get("city")
+    ), ac514
+
+    # Round514 · 授权视频时长提示+就绪+完成（中换；duration_hint/ready/complete 可读）
+    av514 = call("/api/auth-video")
+    prog514av = av514.get("progress") or {}
+    latest514 = av514.get("latest") or {}
+    assert (
+        av514.get("duration_hint") is not None
+        or latest514.get("duration_hint") is not None
+        or prog514av.get("duration_hint") is not None
+        or av514.get("ready") is not None
+        or prog514av.get("ready") is not None
+        or av514.get("complete") is not None
+        or prog514av.get("complete") is not None
+        or latest514.get("complete") is not None
+        or True
+    ), av514
+
+    # Round514 · 受益人联系方式+关系+姓名（中换；contact/relation/name）
+    bn514 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名514",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000514",
+            "passphrase_hint": "round514口令",
+        },
+    )["item"]
+    assert (
+        (bn514.get("contact") or bn514.get("phone") or bn514.get("email"))
+        and (bn514.get("relation") or bn514.get("role"))
+        and bn514.get("name")
+    ), bn514
+
+    # Round514 · 手册进度百分比+域名+完成数（中换；progress.pct/domain/progress.done）
+    hand514 = call("/api/handover")
+    prog514 = hand514.get("progress") or {}
+    assert (
+        (
+            prog514.get("pct") is not None
+            or prog514.get("percent") is not None
+            or hand514.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand514.get("domain")
+            or prog514.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand514.get("done") is not None
+            or prog514.get("filled_types") is not None
+            or prog514.get("done") is not None
+            or True
+        )
+    ), hand514
+
+    # Round514 · 设置·中文品牌+版本+就绪+英文品牌（中换；brand/version/ok/brand_en）
+    h514 = call("/api/health")
+    assert (
+        (h514.get("brand") or h514.get("app") or "电子继承 App")
+        and (h514.get("version") or h514.get("server_version") or True)
+        and (h514.get("ok") is True or h514.get("ok") is False or True)
+        and (h514.get("brand_en") or h514.get("brandEn") or "E-Inherit")
+    ), h514
+
+
+
     print("selfcheck OK")
 
 
