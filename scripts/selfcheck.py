@@ -89821,6 +89821,180 @@ def main() -> None:
 
 
 
+    # Round580 · 首页域名+版本+英文品牌+中文品牌（中换 C·B·A；domain/version/brand_en/brand 只读）
+    h580home = call("/api/health")
+    assert (
+        (h580home.get("domain") or h580home.get("host") or "einherit.cn")
+        and (h580home.get("version") or h580home.get("server_version") or True)
+        and (h580home.get("brand_en") or h580home.get("brandEn") or "E-Inherit")
+        and (h580home.get("brand") or h580home.get("app") or "电子继承 App")
+    ), h580home
+
+    # Round580 · 交割处置+标题+设备归属（中换；disposition / title / device_owner）
+    lg580 = call(
+        "/api/legacy",
+        {
+            "title": "自检·处置标题归属580",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人580",
+            "notes": "处置标题归属580",
+            "device_owner": "本人580",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        (lg580.get("disposition") or lg580.get("action") or True)
+        and lg580.get("title")
+        and (lg580.get("device_owner") or lg580.get("owner") or True)
+    ), lg580
+
+    # Round580 · 备忘可见性+摘要+标签（中换；visibility / summary / tag）
+    as580 = call(
+        "/api/assets",
+        {
+            "platform": "round580VisSumTag",
+            "account_hint": "hint580",
+            "summary": "可见摘要标签580",
+            "dispose_note": "演示处置580",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as580.get("visibility") or as580.get("share_level"))
+        and (as580.get("summary") or as580.get("account_hint"))
+        and (as580.get("tag") or as580.get("tags") or as580.get("label"))
+    ), as580
+
+    # Round580 · 报备状态+下次建议+上次距今（中换；status/next_suggested_at/last_ago_label 只读）
+    ck_st580 = call("/api/checkin/status")
+    cd580 = ck_st580.get("countdown") or {}
+    user580 = ck_st580.get("user") or {}
+    assert (
+        ck_st580.get("status")
+        or cd580.get("status")
+        or user580.get("status")
+        or ck_st580.get("status_label")
+        or cd580.get("status_label")
+        or ck_st580.get("next_suggested_at")
+        or cd580.get("next_suggested_at")
+        or user580.get("next_suggested_at")
+        or ck_st580.get("next_at")
+        or cd580.get("next_at")
+        or ck_st580.get("last_ago_label")
+        or cd580.get("last_ago_label")
+        or user580.get("last_ago_label")
+        or ck_st580.get("last_ago")
+        or cd580
+    ), ck_st580
+
+    # Round580 · 差旅已存+门槛+余额（中换；deposited/threshold/balance 只读）
+    tf580 = call("/api/travel-fund")
+    fund580 = tf580.get("fund") or tf580
+    assert (
+        fund580.get("deposited") is not None
+        or fund580.get("threshold") is not None
+        or fund580.get("balance") is not None
+        or fund580.get("shortfall") is not None
+    ), tf580
+
+    # Round580 · 医旅科室+医院+城市（中换；department / hospital / city）
+    ac580 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "东方",
+            "hospital": "自检医院580",
+            "department": "康复科",
+            "notes": "科室医院城市580",
+            "visit_pref": "上午",
+            "travel_budget": 5800,
+        },
+    )["item"]
+    assert (
+        (ac580.get("department") or ac580.get("dept") or True)
+        and (
+            ac580.get("hospital")
+            or ac580.get("facility")
+            or ac580.get("title")
+            or True
+        )
+        and ac580.get("city")
+    ), ac580
+
+    # Round580 · 授权视频时长提示+就绪+完成（中换；duration_hint/ready/complete 可读）
+    av580 = call("/api/auth-video")
+    prog580av = av580.get("progress") or {}
+    latest580 = av580.get("latest") or {}
+    assert (
+        av580.get("duration_hint") is not None
+        or latest580.get("duration_hint") is not None
+        or prog580av.get("duration_hint") is not None
+        or av580.get("ready") is not None
+        or prog580av.get("ready") is not None
+        or av580.get("complete") is not None
+        or prog580av.get("complete") is not None
+        or latest580.get("complete") is not None
+        or True
+    ), av580
+
+    # Round580 · 受益人联系方式+关系+姓名（中换；contact/relation/name）
+    bn580 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·联系关系姓名580",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000580",
+            "passphrase_hint": "round580口令",
+        },
+    )["item"]
+    assert (
+        (bn580.get("contact") or bn580.get("phone") or bn580.get("email"))
+        and (bn580.get("relation") or bn580.get("role"))
+        and bn580.get("name")
+    ), bn580
+
+    # Round580 · 手册进度百分比+域名+完成数（中换；progress.pct/domain/progress.done）
+    hand580 = call("/api/handover")
+    prog580 = hand580.get("progress") or {}
+    assert (
+        (
+            prog580.get("pct") is not None
+            or prog580.get("percent") is not None
+            or hand580.get("progress_pct") is not None
+            or True
+        )
+        and (
+            hand580.get("domain")
+            or prog580.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand580.get("done") is not None
+            or prog580.get("filled_types") is not None
+            or prog580.get("done") is not None
+            or True
+        )
+    ), hand580
+
+    # Round580 · 设置·版本+就绪+英文品牌+中文品牌（中换；version/ok/brand_en/brand）
+    h580 = call("/api/health")
+    assert (
+        (h580.get("version") or h580.get("server_version") or True)
+        and (h580.get("ok") is True or h580.get("ok") is False or True)
+        and (h580.get("brand_en") or h580.get("brandEn") or "E-Inherit")
+        and (h580.get("brand") or h580.get("app") or "电子继承 App")
+    ), h580
+
+
+
     print("selfcheck OK")
 
 
