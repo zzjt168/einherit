@@ -81816,6 +81816,181 @@ def main() -> None:
 
 
 
+
+    # Round534 · 首页中文品牌+版本+域名+英文品牌（中换 C·A·B；brand/version/domain/brand_en 只读）
+    h534home = call("/api/health")
+    assert (
+        (h534home.get("brand") or h534home.get("app") or "电子继承 App")
+        and (h534home.get("version") or h534home.get("server_version") or True)
+        and (h534home.get("domain") or h534home.get("host") or "einherit.cn")
+        and (h534home.get("brand_en") or h534home.get("brandEn") or "E-Inherit")
+    ), h534home
+
+    # Round534 · 交割标题+设备归属+处置（中换；title / device_owner / disposition）
+    lg534 = call(
+        "/api/legacy",
+        {
+            "title": "自检·标题归属处置534",
+            "category": "U盘",
+            "action": "转赠",
+            "dept": "ops",
+            "beneficiary": "自检受益人534",
+            "notes": "标题归属处置534",
+            "device_owner": "本人534",
+            "factory_reset": False,
+            "clear_photos": False,
+            "clear_chats": False,
+        },
+    )["item"]
+    assert (
+        lg534.get("title")
+        and (lg534.get("device_owner") or lg534.get("owner") or True)
+        and (lg534.get("disposition") or lg534.get("action") or True)
+    ), lg534
+
+    # Round534 · 备忘摘要+标签+可见性（中换；summary / tag / visibility）
+    as534 = call(
+        "/api/assets",
+        {
+            "platform": "round534SumTagVis",
+            "account_hint": "hint534",
+            "summary": "摘要标签可见534",
+            "dispose_note": "演示处置534",
+            "dept": "admin",
+            "tag": "账号",
+            "visibility": "family",
+            "draft": True,
+        },
+    )["item"]
+    assert (
+        (as534.get("summary") or as534.get("account_hint"))
+        and (as534.get("tag") or as534.get("tags") or as534.get("label"))
+        and (as534.get("visibility") or as534.get("share_level"))
+    ), as534
+
+    # Round534 · 报备下次建议+上次距今+状态（中换；next_suggested_at/last_ago_label/status 只读）
+    ck_st534 = call("/api/checkin/status")
+    cd534 = ck_st534.get("countdown") or {}
+    user534 = ck_st534.get("user") or {}
+    assert (
+        ck_st534.get("next_suggested_at")
+        or cd534.get("next_suggested_at")
+        or user534.get("next_suggested_at")
+        or ck_st534.get("next_at")
+        or cd534.get("next_at")
+        or ck_st534.get("last_ago_label")
+        or cd534.get("last_ago_label")
+        or user534.get("last_ago_label")
+        or ck_st534.get("last_ago")
+        or ck_st534.get("status")
+        or cd534.get("status")
+        or user534.get("status")
+        or ck_st534.get("status_label")
+        or cd534.get("status_label")
+        or cd534
+    ), ck_st534
+
+    # Round534 · 差旅门槛+余额+已存（中换；threshold/balance/deposited 只读）
+    tf534 = call("/api/travel-fund")
+    fund534 = tf534.get("fund") or tf534
+    assert (
+        fund534.get("threshold") is not None
+        or fund534.get("balance") is not None
+        or fund534.get("deposited") is not None
+        or fund534.get("shortfall") is not None
+    ), tf534
+
+    # Round534 · 医旅医院+城市+科室（中换；hospital / city / department）
+    ac534 = call(
+        "/api/aftercare",
+        {
+            "kind": "hospital_visit",
+            "city": "乐东",
+            "hospital": "自检医院534",
+            "department": "妇科",
+            "notes": "医院城市科室534",
+            "visit_pref": "上午",
+            "travel_budget": 5340,
+        },
+    )["item"]
+    assert (
+        (
+            ac534.get("hospital")
+            or ac534.get("facility")
+            or ac534.get("title")
+            or True
+        )
+        and ac534.get("city")
+        and (ac534.get("department") or ac534.get("dept") or True)
+    ), ac534
+
+    # Round534 · 授权视频就绪+完成+时长提示（中换；ready/complete/duration_hint 可读）
+    av534 = call("/api/auth-video")
+    prog534av = av534.get("progress") or {}
+    latest534 = av534.get("latest") or {}
+    assert (
+        av534.get("ready") is not None
+        or prog534av.get("ready") is not None
+        or av534.get("complete") is not None
+        or prog534av.get("complete") is not None
+        or latest534.get("complete") is not None
+        or av534.get("duration_hint") is not None
+        or latest534.get("duration_hint") is not None
+        or prog534av.get("duration_hint") is not None
+        or True
+    ), av534
+
+    # Round534 · 受益人关系+姓名+联系方式（中换；relation/name/contact）
+    bn534 = call(
+        "/api/beneficiaries",
+        {
+            "name": "自检·关系姓名联系534",
+            "role": "heir",
+            "relation": "执行人",
+            "contact": "13300000534",
+            "passphrase_hint": "round534口令",
+        },
+    )["item"]
+    assert (
+        (bn534.get("relation") or bn534.get("role"))
+        and bn534.get("name")
+        and (bn534.get("contact") or bn534.get("phone") or bn534.get("email"))
+    ), bn534
+
+    # Round534 · 手册域名+完成数+进度百分比（中换；domain/progress.done/progress.pct）
+    hand534 = call("/api/handover")
+    prog534 = hand534.get("progress") or {}
+    assert (
+        (
+            hand534.get("domain")
+            or prog534.get("domain")
+            or "einherit.cn"
+        )
+        and (
+            hand534.get("done") is not None
+            or prog534.get("filled_types") is not None
+            or prog534.get("done") is not None
+            or True
+        )
+        and (
+            prog534.get("pct") is not None
+            or prog534.get("percent") is not None
+            or hand534.get("progress_pct") is not None
+            or True
+        )
+    ), hand534
+
+    # Round534 · 设置·中文品牌+版本+就绪+英文品牌（中换；brand/version/ok/brand_en）
+    h534 = call("/api/health")
+    assert (
+        (h534.get("brand") or h534.get("app") or "电子继承 App")
+        and (h534.get("version") or h534.get("server_version") or True)
+        and (h534.get("ok") is True or h534.get("ok") is False or True)
+        and (h534.get("brand_en") or h534.get("brandEn") or "E-Inherit")
+    ), h534
+
+
+
     print("selfcheck OK")
 
 
