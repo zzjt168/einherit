@@ -20442,3 +20442,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsVersionOkBrandBrandEnR548CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round549 中换 C·A·B：中文·版本·域名·英文 / 标题归属处置 / 摘要标签可见 / 下次距今状态 / 门槛余额已存 —— */
+#homeBrandVersionDomainBrandEnCalmBarR549,
+#checkinNextSuggestedLastAgoStatusPlainR549CopyCard,
+#travelThresholdBalanceDepositedPlainR549CopyCard,
+#avReadyCompleteDurationHintCopyR549Card,
+#handDomainDoneProgressPctCopyR549Card,
+#settingsBrandVersionOkBrandEnR549CopyCard {
+  letter-spacing: 0.01em;
+}
