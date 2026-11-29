@@ -21224,3 +21224,13 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #settingsOkBrandVersionBrandEnR631CopyCard {
   letter-spacing: 0.01em;
 }
+
+/* —— Round632 中换 A·C·B：版本·域名·中文·英文 / 归属标题处置 / 标签摘要可见 / 上次下次状态 / 余额门槛已存 —— */
+#homeVersionDomainBrandBrandEnCalmBarR632,
+#checkinLastAgoNextSuggestedStatusPlainR632CopyCard,
+#travelBalanceThresholdDepositedPlainR632CopyCard,
+#avCompleteReadyDurationHintCopyR632Card,
+#handDoneDomainProgressPctCopyR632Card,
+#settingsOkVersionBrandBrandEnR632CopyCard {
+  letter-spacing: 0.01em;
+}
