@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script>
+    /* 正式入口 einherit.cn 用 /；临时镜像 /einherit/ 路径保留兼容 */
+    document.write('<base href="' + (location.pathname.indexOf('/einherit') === 0 ? '/einherit/' : '/') + '"/>');
+  </script>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#5B7F6E"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-title" content="电子继承"/>
+  <meta name="description" content="电子继承 App E-Inherit · einherit.cn · 个人公司化生命资产盘点与交割手册"/>
+  <title>电子继承 App · E-Inherit</title>
+  <link rel="icon" href="favicon.svg"/>
+  <link rel="stylesheet" href="app.css?v=20261125r640"/>
+  <link rel="manifest" href="manifest.webmanifest"/>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="ok soft-banner" style="margin:10px 18px 0">完整历史壳（含全部 round 叠加层）。日常演示请回 <a href="index.html">精简主入口</a>。</div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">继</div>
+      <div class="brand-text">
+        <strong>电子继承</strong>
+        <span>E-Inherit · einherit.cn</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn ghost sm" type="button" data-go="settings" title="设置">设置</button>
+      <div id="memberPill" class="pill guest">未开通会员</div>
+    </div>
+  </header>
+
+  <section class="panel active" id="home">
+    <div class="hero">
+      <h1>入口有温度，交割要冷静。</h1>
+      <p>把人生当成一家公司来盘点。Inherit：给执行人一份冷清晰的资产交割待办。</p>
+    </div>
+    <div class="today-checkin" id="todayCheckin" aria-live="polite">
+      <div class="today-checkin-body">
+        <div class="today-label">今日报备</div>
+        <div class="today-title" id="todayTitle">加载中…</div>
+        <p class="today-detail" id="todayDetail"></p>
+      </div>
+      <div class="today-actions">
+        <button class="btn sm" type="button" id="todayCheckinBtn">我已安全</button>
+        <button class="btn ghost sm" type="button" data-go="checkin">详情</button>
+      </div>
+    </div>
+    <div class="onboard" id="onboardGuide" hidden></div>
+    <div class="hint" id="homeHint">加载中…</div>
+
+    <div class="today-todos" id="todayTodos" aria-live="polite">
+      <div class="today-todos-label">今日待办</div>
+      <div class="today-todos-list" id="todayTodosList">
+        <p class="muted">加载中…</p>
+      </div>
+    </div>
+
+    <div class="hubs">
+      <article class="hub hub-brain">
+        <button class="hub-main" data-go="brain" type="button">
+          <div class="hub-ico">图</div>
+          <div>
+            <h2>大脑图谱</h2>
+            <p>总导航 · 点关系与资产节点进入模块</p>
+          </div>
+          <span class="hub-arrow">→</span>
+        </button>
+      </article>
+
+      <article class="hub hub-drive open" data-hub="input">
+        <button class="hub-toggle" type="button" aria-expanded="true">
+          <div class="hub-ico drive">盘</div>
+          <div>
+            <h2>1 · 信息输入</h2>
+            <p>像硬盘一样：文件夹 → 内容 → 备忘</p>
+          </div>
+          <span class="hub-chevron">▾</span>
+        </button>
+        <div class="drive-tree">
+          <div class="drive-root">
+            <span class="drive-label">生命资产盘 · E-Inherit</span>
+          </div>
+          <details class="folder" open>
+            <summary>📁 个人公司化（五部门）</summary>
+            <div class="folder-body">
+              <button data-go="company" type="button">打开公司盘点</button>
+              <div class="folder-chips">
+                <span>生产部/个人产出类</span>
+                <span>财务部/资金与负债类</span>
+                <span>知识产权部/精神文化类</span>
+                <span>行政部/实体钥匙类</span>
+                <span>董事会/决策触发类</span>
+              </div>
+            </div>
+          </details>
+          <details class="folder">
+            <summary>📁 资产与账号</summary>
+            <div class="folder-body">
+              <button data-go="assets" type="button">资产备忘</button>
+            </div>
+          </details>
+          <details class="folder">
+            <summary>📁 人与授权关系</summary>
+            <div class="folder-body">
+              <button data-go="heirs" type="button">受益人与紧急取用</button>
+              <button data-go="authvideo" type="button">授权说明视频</button>
+            </div>
+          </details>
+          <details class="folder">
+            <summary>📁 生存状态</summary>
+            <div class="folder-body">
+              <button data-go="checkin" type="button">今日报备</button>
+            </div>
+          </details>
+          <details class="folder">
+            <summary>📁 自保模板</summary>
+            <div class="folder-body">
+              <button data-go="guard" type="button">七宗罪自保建议</button>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="hub hub-action open" data-hub="action">
+        <button class="hub-toggle" type="button" aria-expanded="true">
+          <div class="hub-ico act">出</div>
+          <div>
+            <h2>2 · 处置思路</h2>
+            <p>输出动作：清册 · 交割 · 善后 · 手册</p>
+          </div>
+          <span class="hub-chevron">▾</span>
+        </button>
+        <div class="hub-links">
+          <button class="tile" data-go="icu" type="button"><div class="ico">急</div><h3>急症前清册</h3><p>进ICU前清相册·聊天·出厂</p></button>
+          <button class="tile" data-go="legacy" type="button"><div class="ico">交</div><h3>电子继承交割</h3><p>销毁·变现·转赠·出厂重置</p></button>
+          <button class="tile" data-go="aftercare" type="button"><div class="ico">善</div><h3>善后工单</h3><p>须先交授权视频再开单</p></button>
+          <button class="tile" data-go="handover" type="button"><div class="ico">冊</div><h3>交割手册</h3><p>执行人冷待办清单</p></button>
+        </div>
+      </article>
+
+      <article class="hub hub-svc" data-hub="svc">
+        <button class="hub-toggle" type="button" aria-expanded="false">
+          <div class="hub-ico svc">服</div>
+          <div>
+            <h2>3 · 其它服务</h2>
+            <p>会员 · 差旅 · 医旅 · 执行人加盟</p>
+          </div>
+          <span class="hub-chevron">▸</span>
+        </button>
+        <div class="hub-links">
+          <button class="tile gold" data-go="member" type="button"><div class="ico">¥</div><h3>会员中心</h3><p>¥365/年 · 一天一块钱</p></button>
+          <button class="tile" data-go="travel" type="button"><div class="ico">旅</div><h3>差旅预存</h3><p>≥¥2000 · 断缴原路退</p></button>
+          <button class="tile" data-go="med" type="button"><div class="ico">醫</div><h3>医旅医院</h3><p>国内外筛选推荐</p></button>
+          <button class="tile" data-go="executor" type="button"><div class="ico">盟</div><h3>执行人加盟</h3><p>区域善后执行意向</p></button>
+          <button class="tile" data-go="about" type="button"><div class="ico">界</div><h3>隐私与边界</h3><p>旁路托管 · 审计时间线</p></button>
+          <button class="tile" data-go="appAbout" type="button"><div class="ico">关</div><h3>关于与自检</h3><p>版本 · 健康检查</p></button>
+        </div>
+      </article>
+    </div>
+
+    <div class="card export-strip" id="exportStrip">
+      <h3>交割手册导出</h3>
+      <p class="muted" id="exportMeta">加载生成时间与条目数…</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+        <a class="btn" id="exportHandLink" href="/export/handover.html" target="_blank" rel="noopener">打开可打印手册</a>
+        <button class="btn ghost" data-go="handover" type="button">去交割页</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="brain">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>大脑图谱</h2></div>
+    <div class="brain-hub card">
+      <div class="brain-pin-head">
+        <div>
+          <h3>总导航</h3>
+          <p class="muted">主人居中 · 关系放射 · 长子承接密钥与公司。点任一圈进入对应模块。</p>
+        </div>
+      </div>
+      <div id="brainMapFull" class="brain-canvas brain-canvas-lg" aria-label="大脑图谱总导航"></div>
+      <div class="brain-legend muted">
+        <span>父/母/兄/女/朋友 → 受益人</span>
+        <span>事务 → 善后</span>
+        <span>密钥 → 资产备忘</span>
+        <span>公司/部门 → 个人公司化</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>改节点名称</h3>
+      <p class="muted" id="brainNote">可按手绘改名；结构默认与纸上一致。</p>
+      <div id="brainEditList" class="brain-edit-list"></div>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button class="btn" id="brainSave">保存图谱</button>
+        <button class="btn ghost" id="brainReset">恢复手绘默认</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="checkin">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>生存报备</h2></div>
+    <div id="checkinBox"></div>
+  </section>
+
+  <section class="panel" id="legacy">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>电子继承 · 交割</h2></div>
+    <div class="card export-strip">
+      <h3>导出交割手册</h3>
+      <p class="muted" id="legacyExportMeta">生成时间与条目数将显示在这里。</p>
+      <a class="btn" id="legacyExportLink" href="/export/handover.html" target="_blank" rel="noopener">打开 /export/handover.html</a>
+    <div class="card filter-card">
+      <h3>搜索与筛选</h3>
+      <label class="field">关键词<input id="lgFilterQ" placeholder="名称 / 接收人 / 备注"/></label>
+      <label class="field">处置类型
+        <select id="lgFilterAction">
+          <option value="">全部</option>
+          <option>销毁</option>
+          <option>销售变现</option>
+          <option>销毁数据后转赠</option>
+          <option>清除密码/照片</option>
+        </select>
+      </label>
+      <button class="btn ghost block" id="lgFilterApply" type="button">筛选列表</button>
+    </div>
+    <div class="calm-tip" id="legacyCalmTip" hidden role="status"></div>
+    <div class="card">
+      <h3>新增交割安排</h3>
+      <p class="muted">写清设备归谁、是否出厂重置、照片与聊天是否清除——给执行人一份冷静清单。</p>
+      <label class="field">名称<input id="lgTitle" placeholder="例如：iPad / 某社交账号"/></label>
+      <label class="field">类别
+        <select id="lgCat">
+          <option>电子设备</option>
+          <option>社交账号</option>
+          <option>虚拟资产</option>
+          <option>云盘相册</option>
+          <option>密码与痕迹</option>
+          <option>其他</option>
+        </select>
+      </label>
+      <label class="field">归属部门
+        <select id="lgDept">
+          <option value="admin">行政部/实体钥匙类(手机平板 证件 恢复码)</option>
+          <option value="finance">财务部/资金与负债类(银行卡 保险 贷款)</option>
+          <option value="ip">知识产权部/精神文化类(云盘 日记 游戏号)</option>
+          <option value="production">生产部/个人产出类(工资 兼职 股票)</option>
+          <option value="board">董事会/决策触发类(执行人 分配 报备)</option>
+        </select>
+      </label>
+      <label class="field">处置方式
+        <select id="lgAction">
+          <option>销毁</option>
+          <option>销售变现</option>
+          <option>销毁数据后转赠</option>
+          <option>清除密码/照片</option>
+        </select>
+      </label>
+      <label class="field">设备归谁 / 接收人
+        <input id="lgBene" list="lgBeneList" placeholder="从名册选择或手写家人"/>
+        <datalist id="lgBeneList"></datalist>
+      </label>
+      <div class="device-flags">
+        <p class="muted" style="margin:0 0 6px">设备处置勾选（结构化，可给执行人一眼看清）</p>
+        <div class="checks">
+          <label><input type="checkbox" id="lgReset"/> 出厂重置</label>
+          <label><input type="checkbox" id="lgPhotos"/> 清除照片</label>
+          <label><input type="checkbox" id="lgChats"/> 清除聊天</label>
+        </div>
+      <label class="field">交给哪位受益人
+        <select id="lgBenePick">
+          <option value="">不指定（或下方手写）</option>
+        </select>
+      </label>
+      <label class="field">手写接收人（可选）<input id="lgBene" placeholder="未建档时可手写家人"/></label>
+      <div class="checks">
+        <label><input type="checkbox" id="lgReset"/> 恢复出厂设置</label>
+        <label><input type="checkbox" id="lgPhotos"/> 消除照片</label>
+        <label><input type="checkbox" id="lgChats"/> 消除聊天记录</label>
+      </div>
+      <label class="field">执行备注<textarea id="lgNotes" rows="2" placeholder="给执行人的操作说明"></textarea></label>
+      <button class="btn block" id="lgAdd">写入交割手册</button>
+    </div>
+    <div class="list" id="lgList"></div>
+  </section>
+
+  <section class="panel" id="company">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>个人公司化</h2></div>
+    <div id="companyBox"></div>
+  </section>
+
+  <section class="panel" id="guard">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>自保建议</h2></div>
+    <div class="card"><p class="muted">七宗罪按危害程度排序：色欲 → 暴食 → 贪婪 → 懒惰 → 暴怒 → 嫉妒 → 傲慢。勾选表示已纳入个人自保动作。</p></div>
+    <div id="guardReview"></div>
+    <div class="card" id="guardSummary"></div>
+    <div class="list" id="guardList"></div>
+  </section>
+
+  <section class="panel" id="assets">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>电子资产备忘</h2></div>
+    <div class="card">
+      <h3>记一笔资产</h3>
+      <label class="field">平台<input id="asPlatform" placeholder="微信 / 网盘 / 交易所…"/></label>
+      <label class="field">账号提示（可脱敏）<input id="asHint" placeholder="尾号或昵称"/></label>
+      <label class="field">资产概要<input id="asSummary" placeholder="勿写完整密码/私钥"/></label>
+      <label class="field">分类标签
+        <select id="asTag">
+          <option>账号</option>
+          <option>设备</option>
+          <option>虚拟资产</option>
+          <option selected>其他</option>
+        </select>
+      </label>
+      <label class="field">部门
+        <select id="asDept">
+          <option value="finance">财务部/资金与负债类(银行卡 保险 贷款)</option>
+          <option value="production">生产部/个人产出类(工资 兼职 股票)</option>
+          <option value="ip">知识产权部/精神文化类(云盘 日记 游戏号)</option>
+          <option value="admin">行政部/实体钥匙类(手机平板 证件 恢复码)</option>
+          <option value="board">董事会/决策触发类(执行人 分配 报备)</option>
+        </select>
+      </label>
+      <label class="field">处置指引
+        <select id="asDispose">
+          <option value="">请选择…</option>
+          <option value="销毁">销毁</option>
+          <option value="转赠">转赠</option>
+          <option value="变现">变现</option>
+        </select>
+      </label>
+      <label class="field">补充说明（可选）<textarea id="asNote" rows="2" placeholder="例如：出厂后交给配偶；私钥位置只写指引"></textarea></label>
+      <button class="btn block" id="asAdd">保存备忘</button>
+    </div>
+    <div class="chip-row" id="asTagFilter" role="group" aria-label="按标签筛选">
+      <button type="button" class="chip active" data-tag="">全部</button>
+      <button type="button" class="chip" data-tag="账号">账号</button>
+      <button type="button" class="chip" data-tag="设备">设备</button>
+      <button type="button" class="chip" data-tag="虚拟资产">虚拟资产</button>
+      <button type="button" class="chip" data-tag="其他">其他</button>
+    </div>
+    <div class="list" id="asList"></div>
+  </section>
+
+  <section class="panel" id="med">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>医旅医院</h2></div>
+    <div class="card">
+      <p class="muted">国内外医院筛选（信息中介，不做疗效承诺）。</p>
+      <div class="chip-row" id="medRegionChips" role="group" aria-label="国家快捷筛选">
+        <button type="button" class="chip active" data-region="">全部</button>
+        <button type="button" class="chip" data-region="国内">国内</button>
+        <button type="button" class="chip" data-region="国外">国外</button>
+      </div>
+      <label class="field">关键词<input id="medQ" placeholder="城市 / 科室 / 医院名"/></label>
+      <label class="field">国家/地区
+        <select id="medCountry">
+          <option value="">全部</option>
+          <option>中国</option>
+          <option>美国</option>
+          <option>日本</option>
+          <option>新加坡</option>
+        </select>
+      </label>
+      <label class="field">意向备注（提交时带上）<input id="medNote" placeholder="希望顾问协助评估就医路径"/></label>
+      <button class="btn block" id="medSearch">筛选医院</button>
+    </div>
+    <div class="card" id="medIntentsBox">
+      <h3>我的就医意向</h3>
+      <div class="list" id="medIntents"></div>
+    <div class="card">
+      <h3>我的就医意向</h3>
+      <p class="muted">可查看详情、可撤回。空着也没关系，想好再留一条。</p>
+      <div id="medIntentDetail" class="intent-detail" hidden></div>
+      <div class="list" id="medIntentList"></div>
+    </div>
+    <div class="list" id="medList"></div>
+  </section>
+
+  <section class="panel" id="medDetail">
+    <div class="panel-head"><button class="back" data-go="med">←</button><h2>医院详情</h2></div>
+    <div id="medDetailBox"></div>
+  </section>
+
+  <section class="panel" id="member">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>会员中心</h2></div>
+    <div id="memberBox"></div>
+  </section>
+
+  <section class="panel" id="travel">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>差旅费预存</h2></div>
+    <div id="travelBox"></div>
+  </section>
+
+  <section class="panel" id="handover">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>交割手册</h2></div>
+    <div class="card calm-note">
+      <p class="muted">冷手册：给执行人的客观待办清单（打印/快照）。区域加盟意向请走「执行人加盟」，勿与此页混淆。</p>
+    </div>
+    <div id="handoverBox"></div>
+  </section>
+
+  <section class="panel" id="heirs">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>受益人 · 紧急取用</h2></div>
+    <div class="card">
+      <h3>受益人 / 继承人名册</h3>
+      <p class="muted">可增删改。交割页能看到「给谁」；关系写清，便于执行人核对。</p>
+      <input type="hidden" id="bnEditId" value=""/>
+      <label class="field">姓名<input id="bnName" placeholder="受益人姓名"/></label>
+      <label class="field">关系<input id="bnRelation" placeholder="如：配偶 / 子女 / 好友"/></label>
+      <label class="field">角色
+        <select id="bnRole">
+          <option value="heir">继承人</option>
+          <option value="trustee">受托人</option>
+          <option value="executor">执行人</option>
+          <option value="family">家属</option>
+        </select>
+      </label>
+      <label class="field">联系方式<input id="bnContact" placeholder="手机 / 微信"/></label>
+      <label class="field">紧急取用短码提示（非密码）
+        <input id="bnHint" placeholder="例如：家人知道的生日后四位提示"/>
+      </label>
+      <label class="field">备注<input id="bnNote" placeholder="可选"/></label>
+      <button class="btn block" id="bnAdd">保存到名册</button>
+      <button class="btn ghost block" id="bnCancelEdit" type="button" hidden>取消编辑</button>
+    </div>
+    <div class="card calm-note">
+      <h3>紧急取用 · 短码说明</h3>
+      <p class="muted">演示级登记：只写「如何想起短码」的提示，不明文堆密码。紧急联系人申请后进入等待期，本人可拒绝；到期未拒绝才温和放行只读交割。</p>
+    </div>
+    <div class="card">
+      <h3>发起紧急取用申请</h3>
+      <label class="field">受益人<select id="emBene"></select></label>
+      <label class="field">等待天数<input id="emWait" type="number" min="1" max="90" value="7"/></label>
+      <label class="field">事由<input id="emReason" placeholder="例如：需临时查阅交割手册"/></label>
+      <button class="btn block" id="emReq">提交申请（进入等待期）</button>
+    </div>
+    <div id="heirsBox"></div>
+  </section>
+
+  <section class="panel" id="icu">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>急症前清册</h2></div>
+    <div class="card">
+      <h3>进 ICU / 入院前一键写入</h3>
+      <p class="muted">对标真实病友场景：先清相册与聊天，再写设备出厂与虚拟资产处置。写入后可打开冷静摘要带走打印。</p>
+      <label class="field">指定接收人（可选）<input id="icuBene" placeholder="家人 / 执行人"/></label>
+      <p class="muted" id="icuCheckHint">可先勾选已完成项，勾选会保存并回显；确认后再写入交割手册。</p>
+      <button class="btn block" id="icuApply">生成急症前清册（4条）</button>
+      <div id="icuExport" class="icu-export"></div>
+    </div>
+    <div class="list" id="icuPreview"></div>
+  </section>
+
+  <section class="panel" id="authvideo">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>授权说明视频</h2></div>
+    <div class="card" id="avUploadCard">
+      <h3>善后前置门槛（对标案例逐帧要点）</h3>
+      <p class="muted">王洋律师案例：启动处置前，用户须先提交一段说明视频。视频须同时覆盖下面三段，作为对我司执行的留证。</p>
+      <ol class="auth-script" id="authScript"></ol>
+      <label class="field">选择视频文件
+        <input type="file" id="avFile" accept="video/*,.mp4,.mov,.webm"/>
+      </label>
+      <div class="checks" id="avChecks">
+        <label><input type="checkbox" id="avGreet"/> 我已在视频中问候大家</label>
+        <label><input type="checkbox" id="avAuth"/> 我已明确授权我司处置</label>
+        <label><input type="checkbox" id="avPlan"/> 我已说明处置思路</label>
+      </div>
+      <label class="field">补充说明（可选）<textarea id="avNote" rows="2" placeholder="例如：优先清相册，手机出厂后交给长子"></textarea></label>
+      <button class="btn block" id="avUpload">上传授权视频</button>
+      <p class="muted" id="avStatus">加载中…</p>
+    </div>
+    <div class="card">
+      <h3>历史视频</h3>
+      <p class="muted">查看三勾状态；需要更新时可重新上传，最新通过门槛的一条生效。</p>
+      <div class="list" id="avList"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="aftercare">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>电子数据善后</h2></div>
+    <div class="card" id="acAuthGate"></div>
+    <div class="card" id="aftercarePlaybook"></div>
+    <div class="card">
+      <h3>新建善后工单</h3>
+      <p class="muted">删数据 · 变卖电子资产 · 上门执行。差旅从预存扣（演示记账）。客户失联走报备升级，不擅自执行。</p>
+      <div class="budget-tip" id="acBudgetTip" aria-live="polite">加载差旅余额…</div>
+      <label class="field">服务类型
+        <select id="acType">
+          <option value="delete_data">删除电子数据</option>
+          <option value="sell_asset">变卖电子资产</option>
+          <option value="field_visit">上门执行（含差旅）</option>
+          <option value="legal_consult">合规/法律顾问协办</option>
+        </select>
+      </label>
+      <label class="field">工单标题<input id="acTitle" placeholder="例如：清理旧手机相册并出厂"/></label>
+      <label class="field">城市<input id="acCity" placeholder="上门城市"/></label>
+      <label class="field">上门偏好（匹配备注）
+        <select id="acPref">
+          <option value="">不限</option>
+          <option value="同性别优先">同性别优先</option>
+          <option value="仅远程指导">仅远程指导</option>
+          <option value="需家属在场">需家属在场</option>
+        </select>
+      </label>
+      <label class="field">联系窗口 / 上门时段
+        <select id="acWindow">
+          <option value="">待约定</option>
+          <option value="工作日上午">工作日上午</option>
+          <option value="工作日下午">工作日下午</option>
+          <option value="周末白天">周末白天</option>
+          <option value="晚间电话先联系">晚间电话先联系</option>
+        </select>
+      </label>
+      <label class="field">差旅预算（元）<input id="acTravel" type="number" min="0" step="100" placeholder="建议≥2000"/></label>
+      <label class="field">客户配合
+        <select id="acCoop">
+          <option value="pending">待确认</option>
+          <option value="cooperative">客户配合中</option>
+          <option value="unreachable">客户失联→转报备升级</option>
+        </select>
+      </label>
+      <label class="field">备注<textarea id="acNotes" rows="2" placeholder="授权范围、上门注意事项（温和说明即可）"></textarea></label>
+      <button class="btn block" id="acAdd">提交善后工单</button>
+    </div>
+    <div class="list" id="acList"></div>
+  </section>
+
+  <section class="panel" id="settings">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>设置总控</h2></div>
+    <div id="settingsBox"></div>
+  </section>
+
+  <section class="panel" id="executor">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>执行人加盟</h2></div>
+    <div class="card">
+      <h3>区域善后 · 热意向登记</h3>
+      <p class="muted">本地想参与上门善后？留下意向即可，我们再人工审核培训与合规。交割冷手册请走「交割手册」入口。</p>
+      <h3>区域善后执行意向</h3>
+      <p class="muted">评论区常见「本地需要人吗」——先收意向，再人工审核培训与合规。省市与区域必填，便于就近匹配。</p>
+      <input type="hidden" id="exEditId" value=""/>
+      <label class="field">姓名<input id="exName" placeholder="真实姓名"/></label>
+      <label class="field">省份 / 直辖市<input id="exProvince" placeholder="例如：湖北省"/></label>
+      <label class="field">城市<input id="exCity" placeholder="例如：武汉市"/></label>
+      <label class="field">区域（区/县）<input id="exRegion" placeholder="例如：武昌区"/></label>
+      <label class="field">联系方式<input id="exPhone" placeholder="手机号"/></label>
+      <label class="field">说明<textarea id="exNote" rows="2" placeholder="从业背景 / 可服务时段"></textarea></label>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button class="btn block" id="exAdd" style="flex:1">提交加盟意向</button>
+        <button class="btn ghost" id="exReset" type="button" hidden>取消编辑</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>已登记意向</h3>
+      <div class="list" id="exList"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="about">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>隐私与数据边界</h2></div>
+    <div class="card calm-note">
+      <h3>旁路托管，不恐吓</h3>
+      <p class="muted">电子继承做旁路托管与交割备忘：帮助您盘点与安排，不制造焦虑、不恐吓逾期。敏感口令只写提示，不明文堆密码。</p>
+      <a class="btn" href="privacy.html" target="_blank" rel="noopener">打开 privacy.html</a>
+    </div>
+    <div class="card">
+      <h3>操作时间线（只读）</h3>
+      <p class="muted">报备、交割变更、工单、授权视频等关键动作，温和可追溯。</p>
+      <div class="timeline" id="auditTimeline"></div>
+    </div>
+    <div class="list" id="exList"></div>
+  </section>
+
+  <footer class="env-footer" id="envFooter" aria-label="运行环境">
+    <span id="envBadge">环境检测中…</span>
+  </footer>
+  <section class="panel" id="appAbout">
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>关于与自检</h2></div>
+    <div class="card" id="appAboutBox">
+      <h3>电子继承 App · E-Inherit</h3>
+      <p class="muted">海南润邦电子有限公司 · einherit.cn</p>
+      <div class="stat" style="margin-top:12px">
+        <div class="box"><span class="muted">App 版本</span><b id="aboutAppVer" style="font-size:15px">—</b></div>
+        <div class="box"><span class="muted">服务标识</span><b id="aboutSrvVer" style="font-size:15px">—</b></div>
+      </div>
+      <button class="btn block" id="aboutHealthBtn" type="button" style="margin-top:12px">运行健康检查</button>
+      <p class="muted" id="aboutHealthResult" style="margin-top:10px">可随时点一下，确认服务是否就绪。</p>
+    </div>
+  </section>
+</div>
+
+<dialog class="confirm-dialog" id="confirmDialog">
+  <form method="dialog" class="confirm-sheet">
+    <h3 id="confirmTitle">确认操作</h3>
+    <p class="muted" id="confirmBody">是否继续？</p>
+    <div class="row" style="gap:8px;margin-top:14px">
+      <button class="btn ghost" value="cancel" type="submit">先留着</button>
+      <button class="btn" id="confirmOk" value="ok" type="submit">确认</button>
+    </div>
+  </form>
+</dialog>
+
+<nav class="tabbar">
+  <button class="active" data-go="home"><span>⌂</span>首页</button>
+  <button data-go="checkin"><span>◎</span>报备</button>
+  <button data-go="company"><span>司</span>盘点</button>
+  <button data-go="member"><span>¥</span>会员</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+<script src="app.js?v=20261125r640"></script>
+  <script src="round6.js?v=20261125r640"></script>
+  <script src="round7.js?v=20261125r640"></script>
+  <script src="round8.js?v=20261125r640"></script>
+  <script src="round9.js?v=20261125r640"></script>
+  <script src="round10.js?v=20261125r640"></script>
+  <script src="round11.js?v=20261125r640"></script>
+  <script src="round12.js?v=20261125r640"></script>
+  <script src="round13.js?v=20261125r640"></script>
+  <script src="round14.js?v=20261125r640"></script>
+  <script src="round15.js?v=20261125r640"></script>
+  <script src="round16.js?v=20261125r640"></script>
+  <script src="round17.js?v=20261125r640"></script>
+  <script src="round18.js?v=20261125r640"></script>
+  <script src="round19.js?v=20261125r640"></script>
+  <script src="round20.js?v=20261125r640"></script>
+  <script src="round21.js?v=20261125r640"></script>
+  <script src="round22.js?v=20261125r640"></script>
+  <script src="round23.js?v=20261125r640"></script>
+  <script src="round24.js?v=20261125r640"></script>
+  <script src="round25.js?v=20261125r640"></script>
+  <script src="round26.js?v=20261125r640"></script>
+  <script src="round27.js?v=20261125r640"></script>
+  <script src="round28.js?v=20261125r640"></script>
+  <script src="round29.js?v=20261125r640"></script>
+  <script src="round30.js?v=20261125r640"></script>
+  <script src="round31.js?v=20261125r640"></script>
+  <script src="round32.js?v=20261125r640"></script>
+  <script src="round33.js?v=20261125r640"></script>
+  <script src="round34.js?v=20261125r640"></script>
+  <script src="round35.js?v=20261125r640"></script>
+  <script src="round36.js?v=20261125r640"></script>
+  <script src="round37.js?v=20261125r640"></script>
+  <script src="round38.js?v=20261125r640"></script>
+  <script src="round39.js?v=20261125r640"></script>
+  <script src="round40.js?v=20261125r640"></script>
+  <script src="round41.js?v=20261125r640"></script>
+  <script src="round42.js?v=20261125r640"></script>
+  <script src="round43.js?v=20261125r640"></script>
+  <script src="round44.js?v=20261125r640"></script>
+  <script src="round45.js?v=20261125r640"></script>
+  <script src="round46.js?v=20261125r640"></script>
+  <script src="round47.js?v=20261125r640"></script>
+  <script src="round48.js?v=20261125r640"></script>
+  <script src="round49.js?v=20261125r640"></script>
+  <script src="round50.js?v=20261125r640"></script>
+  <script src="round51.js?v=20261125r640"></script>
+  <script src="round52.js?v=20261125r640"></script>
+  <script src="round53.js?v=20261125r640"></script>
+  <script src="round54.js?v=20261125r640"></script>
+  <script src="round55.js?v=20261125r640"></script>
+  <script src="round56.js?v=20261125r640"></script>
+  <script src="round57.js?v=20261125r640"></script>
+  <script src="round58.js?v=20261125r640"></script>
+  <script src="round59.js?v=20261125r640"></script>
+  <script src="round60.js?v=20261125r640"></script>
+  <script src="round61.js?v=20261125r640"></script>
+  <script src="round62.js?v=20261125r640"></script>
+  <script src="round63.js?v=20261125r640"></script>
+  <script src="round64.js?v=20261125r640"></script>
+  <script src="round65.js?v=20261125r640"></script>
+  <script src="round66.js?v=20261125r640"></script>
+  <script src="round67.js?v=20261125r640"></script>
+  <script src="round68.js?v=20261125r640"></script>
+  <script src="round69.js?v=20261125r640"></script>
+  <script src="round70.js?v=20261125r640"></script>
+  <script src="round71.js?v=20261125r640"></script>
+  <script src="round72.js?v=20261125r640"></script>
+  <script src="round73.js?v=20261125r640"></script>
+  <script src="round74.js?v=20261125r640"></script>
+  <script src="round75.js?v=20261125r640"></script>
+  <script src="round76.js?v=20261125r640"></script>
+  <script src="round77.js?v=20261125r640"></script>
+  <script src="round78.js?v=20261125r640"></script>
+  <script src="round79.js?v=20261125r640"></script>
+  <script src="round80.js?v=20261125r640"></script>
+  <script src="round81.js?v=20261125r640"></script>
+  <script src="round82.js?v=20261125r640"></script>
+  <script src="round83.js?v=20261125r640"></script>
+  <script src="round84.js?v=20261125r640"></script>
+  <script src="round85.js?v=20261125r640"></script>
+  <script src="round86.js?v=20261125r640"></script>
+  <script src="round87.js?v=20261125r640"></script>
+  <script src="round88.js?v=20261125r640"></script>
+  <script src="round89.js?v=20261125r640"></script>
+  <script src="round90.js?v=20261125r640"></script>
+  <script src="round91.js?v=20261125r640"></script>
+  <script src="round92.js?v=20261125r640"></script>
+  <script src="round93.js?v=20261125r640"></script>
+  <script src="round94.js?v=20261125r640"></script>
+  <script src="round95.js?v=20261125r640"></script>
+  <script src="round96.js?v=20261125r640"></script>
+  <script src="round97.js?v=20261125r640"></script>
+  <script src="round98.js?v=20261125r640"></script>
+  <script src="round99.js?v=20261125r640"></script>
+  <script src="round100.js?v=20261125r640"></script>
+  <script src="round101.js?v=20261125r640"></script>
+  <script src="round102.js?v=20261125r640"></script>
+  <script src="round103.js?v=20261125r640"></script>
+  <script src="round104.js?v=20261125r640"></script>
+  <script src="round105.js?v=20261125r640"></script>
+  <script src="round106.js?v=20261125r640"></script>
+  <script src="round107.js?v=20261125r640"></script>
+  <script src="round108.js?v=20261125r640"></script>
+  <script src="round109.js?v=20261125r640"></script>
+  <script src="round110.js?v=20261125r640"></script>
+  <script src="round111.js?v=20261125r640"></script>
+  <script src="round112.js?v=20261125r640"></script>
+  <script src="round113.js?v=20261125r640"></script>
+  <script src="round114.js?v=20261125r640"></script>
+  <script src="round115.js?v=20261125r640"></script>
+  <script src="round116.js?v=20261125r640"></script>
+  <script src="round117.js?v=20261125r640"></script>
+  <script src="round118.js?v=20261125r640"></script>
+  <script src="round119.js?v=20261125r640"></script>
+  <script src="round120.js?v=20261125r640"></script>
+  <script src="round121.js?v=20261125r640"></script>
+  <script src="round122.js?v=20261125r640"></script>
+  <script src="round123.js?v=20261125r640"></script>
+  <script src="round124.js?v=20261125r640"></script>
+  <script src="round125.js?v=20261125r640"></script>
+  <script src="round126.js?v=20261125r640"></script>
+  <script src="round127.js?v=20261125r640"></script>
+  <script src="round128.js?v=20261125r640"></script>
+  <script src="round129.js?v=20261125r640"></script>
+  <script src="round130.js?v=20261125r640"></script>
+  <script src="round131.js?v=20261125r640"></script>
+  <script src="round132.js?v=20261125r640"></script>
+  <script src="round133.js?v=20261125r640"></script>
+  <script src="round134.js?v=20261125r640"></script>
+  <script src="round135.js?v=20261125r640"></script>
+  <script src="round136.js?v=20261125r640"></script>
+  <script src="round137.js?v=20261125r640"></script>
+  <script src="round138.js?v=20261125r640"></script>
+  <script src="round139.js?v=20261125r640"></script>
+  <script src="round140.js?v=20261125r640"></script>
+  <script src="round141.js?v=20261125r640"></script>
+  <script src="round142.js?v=20261125r640"></script>
+  <script src="round143.js?v=20261125r640"></script>
+  <script src="round144.js?v=20261125r640"></script>
+  <script src="round145.js?v=20261125r640"></script>
+  <script src="round146.js?v=20261125r640"></script>
+  <script src="round147.js?v=20261125r640"></script>
+  <script src="round148.js?v=20261125r640"></script>
+  <script src="round149.js?v=20261125r640"></script>
+  <script src="round150.js?v=20261125r640"></script>
+  <script src="round151.js?v=20261125r640"></script>
+  <script src="round152.js?v=20261125r640"></script>
+  <script src="round153.js?v=20261125r640"></script>
+  <script src="round154.js?v=20261125r640"></script>
+  <script src="round155.js?v=20261125r640"></script>
+  <script src="round156.js?v=20261125r640"></script>
+  <script src="round157.js?v=20261125r640"></script>
+  <script src="round158.js?v=20261125r640"></script>
+  <script src="round159.js?v=20261125r640"></script>
+  <script src="round160.js?v=20261125r640"></script>
+  <script src="round161.js?v=20261125r640"></script>
+  <script src="round162.js?v=20261125r640"></script>
+  <script src="round163.js?v=20261125r640"></script>
+  <script src="round164.js?v=20261125r640"></script>
+  <script src="round165.js?v=20261125r640"></script>
+  <script src="round166.js?v=20261125r640"></script>
+  <script src="round167.js?v=20261125r640"></script>
+  <script src="round168.js?v=20261125r640"></script>
+  <script src="round169.js?v=20261125r640"></script>
+  <script src="round170.js?v=20261125r640"></script>
+  <script src="round171.js?v=20261125r640"></script>
+  <script src="round172.js?v=20261125r640"></script>
+  <script src="round173.js?v=20261125r640"></script>
+  <script src="round174.js?v=20261125r640"></script>
+  <script src="round175.js?v=20261125r640"></script>
+  <script src="round176.js?v=20261125r640"></script>
+  <script src="round177.js?v=20261125r640"></script>
+  <script src="round178.js?v=20261125r640"></script>
+  <script src="round179.js?v=20261125r640"></script>
+  <script src="round180.js?v=20261125r640"></script>
+  <script src="round181.js?v=20261125r640"></script>
+  <script src="round182.js?v=20261125r640"></script>
+  <script src="round183.js?v=20261125r640"></script>
+  <script src="round184.js?v=20261125r640"></script>
+  <script src="round185.js?v=20261125r640"></script>
+  <script src="round186.js?v=20261125r640"></script>
+  <script src="round187.js?v=20261125r640"></script>
+  <script src="round188.js?v=20261125r640"></script>
+  <script src="round189.js?v=20261125r640"></script>
+  <script src="round190.js?v=20261125r640"></script>
+  <script src="round191.js?v=20261125r640"></script>
+  <script src="round192.js?v=20261125r640"></script>
+  <script src="round193.js?v=20261125r640"></script>
+  <script src="round194.js?v=20261125r640"></script>
+  <script src="round195.js?v=20261125r640"></script>
+  <script src="round196.js?v=20261125r640"></script>
+  <script src="round197.js?v=20261125r640"></script>
+  <script src="round198.js?v=20261125r640"></script>
+  <script src="round199.js?v=20261125r640"></script>
+  <script src="round200.js?v=20261125r640"></script>
+  <script src="round201.js?v=20261125r640"></script>
+  <script src="round202.js?v=20261125r640"></script>
+  <script src="round203.js?v=20261125r640"></script>
+  <script src="round204.js?v=20261125r640"></script>
+  <script src="round205.js?v=20261125r640"></script>
+  <script src="round206.js?v=20261125r640"></script>
+  <script src="round207.js?v=20261125r640"></script>
+  <script src="round208.js?v=20261125r640"></script>
+  <script src="round209.js?v=20261125r640"></script>
+  <script src="round210.js?v=20261125r640"></script>
+  <script src="round211.js?v=20261125r640"></script>
+  <script src="round212.js?v=20261125r640"></script>
+  <script src="round213.js?v=20261125r640"></script>
+  <script src="round214.js?v=20261125r640"></script>
+  <script src="round215.js?v=20261125r640"></script>
+  <script src="round216.js?v=20261125r640"></script>
+  <script src="round217.js?v=20261125r640"></script>
+  <script src="round218.js?v=20261125r640"></script>
+  <script src="round219.js?v=20261125r640"></script>
+  <script src="round220.js?v=20261125r640"></script>
+  <script src="round221.js?v=20261125r640"></script>
+  <script src="round222.js?v=20261125r640"></script>
+  <script src="round223.js?v=20261125r640"></script>
+  <script src="round224.js?v=20261125r640"></script>
+  <script src="round225.js?v=20261125r640"></script>
+  <script src="round226.js?v=20261125r640"></script>
+  <script src="round227.js?v=20261125r640"></script>
+  <script src="round228.js?v=20261125r640"></script>
+  <script src="round229.js?v=20261125r640"></script>
+  <script src="round230.js?v=20261125r640"></script>
+  <script src="round231.js?v=20261125r640"></script>
+  <script src="round232.js?v=20261125r640"></script>
+  <script src="round233.js?v=20261125r640"></script>
+  <script src="round234.js?v=20261125r640"></script>
+  <script src="round235.js?v=20261125r640"></script>
+  <script src="round236.js?v=20261125r640"></script>
+  <script src="round237.js?v=20261125r640"></script>
+  <script src="round238.js?v=20261125r640"></script>
+  <script src="round239.js?v=20261125r640"></script>
+  <script src="round240.js?v=20261125r640"></script>
+  <script src="round241.js?v=20261125r640"></script>
+  <script src="round242.js?v=20261125r640"></script>
+  <script src="round243.js?v=20261125r640"></script>
+  <script src="round244.js?v=20261125r640"></script>
+  <script src="round245.js?v=20261125r640"></script>
+  <script src="round246.js?v=20261125r640"></script>
+  <script src="round247.js?v=20261125r640"></script>
+  <script src="round248.js?v=20261125r640"></script>
+  <script src="round249.js?v=20261125r640"></script>
+  <script src="round250.js?v=20261125r640"></script>
+  <script src="round251.js?v=20261125r640"></script>
+  <script src="round252.js?v=20261125r640"></script>
+  <script src="round253.js?v=20261125r640"></script>
+  <script src="round254.js?v=20261125r640"></script>
+  <script src="round255.js?v=20261125r640"></script>
+  <script src="round256.js?v=20261125r640"></script>
+  <script src="round257.js?v=20261125r640"></script>
+  <script src="round258.js?v=20261125r640"></script>
+  <script src="round259.js?v=20261125r640"></script>
+  <script src="round260.js?v=20261125r640"></script>
+  <script src="round261.js?v=20261125r640"></script>
+  <script src="round262.js?v=20261125r640"></script>
+  <script src="round263.js?v=20261125r640"></script>
+  <script src="round264.js?v=20261125r640"></script>
+  <script src="round265.js?v=20261125r640"></script>
+  <script src="round266.js?v=20261125r640"></script>
+  <script src="round267.js?v=20261125r640"></script>
+  <script src="round268.js?v=20261125r640"></script>
+  <script src="round269.js?v=20261125r640"></script>
+  <script src="round270.js?v=20261125r640"></script>
+  <script src="round271.js?v=20261125r640"></script>
+  <script src="round272.js?v=20261125r640"></script>
+  <script src="round273.js?v=20261125r640"></script>
+  <script src="round274.js?v=20261125r640"></script>
+  <script src="round275.js?v=20261125r640"></script>
+  <script src="round276.js?v=20261125r640"></script>
+  <script src="round277.js?v=20261125r640"></script>
+  <script src="round278.js?v=20261125r640"></script>
+  <script src="round279.js?v=20261125r640"></script>
+  <script src="round280.js?v=20261125r640"></script>
+  <script src="round281.js?v=20261125r640"></script>
+  <script src="round282.js?v=20261125r640"></script>
+  <script src="round283.js?v=20261125r640"></script>
+  <script src="round284.js?v=20261125r640"></script>
+  <script src="round285.js?v=20261125r640"></script>
+  <script src="round286.js?v=20261125r640"></script>
+  <script src="round287.js?v=20261125r640"></script>
+  <script src="round288.js?v=20261125r640"></script>
+  <script src="round289.js?v=20261125r640"></script>
+  <script src="round290.js?v=20261125r640"></script>
+  <script src="round291.js?v=20261125r640"></script>
+  <script src="round292.js?v=20261125r640"></script>
+  <script src="round293.js?v=20261125r640"></script>
+  <script src="round294.js?v=20261125r640"></script>
+  <script src="round295.js?v=20261125r640"></script>
+  <script src="round296.js?v=20261125r640"></script>
+  <script src="round297.js?v=20261125r640"></script>
+  <script src="round298.js?v=20261125r640"></script>
+  <script src="round299.js?v=20261125r640"></script>
+  <script src="round300.js?v=20261125r640"></script>
+  <script src="round301.js?v=20261125r640"></script>
+  <script src="round302.js?v=20261125r640"></script>
+  <script src="round303.js?v=20261125r640"></script>
+  <script src="round304.js?v=20261125r640"></script>
+  <script src="round305.js?v=20261125r640"></script>
+  <script src="round306.js?v=20261125r640"></script>
+  <script src="round307.js?v=20261125r640"></script>
+  <script src="round308.js?v=20261125r640"></script>
+  <script src="round309.js?v=20261125r640"></script>
+  <script src="round310.js?v=20261125r640"></script>
+  <script src="round311.js?v=20261125r640"></script>
+  <script src="round312.js?v=20261125r640"></script>
+  <script src="round313.js?v=20261125r640"></script>
+  <script src="round314.js?v=20261125r640"></script>
+  <script src="round315.js?v=20261125r640"></script>
+  <script src="round316.js?v=20261125r640"></script>
+  <script src="round317.js?v=20261125r640"></script>
+  <script src="round318.js?v=20261125r640"></script>
+  <script src="round319.js?v=20261125r640"></script>
+  <script src="round320.js?v=20261125r640"></script>
+  <script src="round321.js?v=20261125r640"></script>
+  <script src="round322.js?v=20261125r640"></script>
+  <script src="round323.js?v=20261125r640"></script>
+  <script src="round324.js?v=20261125r640"></script>
+  <script src="round325.js?v=20261125r640"></script>
+  <script src="round326.js?v=20261125r640"></script>
+  <script src="round327.js?v=20261125r640"></script>
+  <script src="round328.js?v=20261125r640"></script>
+  <script src="round329.js?v=20261125r640"></script>
+  <script src="round330.js?v=20261125r640"></script>
+  <script src="round331.js?v=20261125r640"></script>
+  <script src="round332.js?v=20261125r640"></script>
+  <script src="round333.js?v=20261125r640"></script>
+  <script src="round334.js?v=20261125r640"></script>
+  <script src="round335.js?v=20261125r640"></script>
+  <script src="round336.js?v=20261125r640"></script>
+  <script src="round337.js?v=20261125r640"></script>
+  <script src="round338.js?v=20261125r640"></script>
+  <script src="round339.js?v=20261125r640"></script>
+  <script src="round340.js?v=20261125r640"></script>
+  <script src="round341.js?v=20261125r640"></script>
+  <script src="round342.js?v=20261125r640"></script>
+  <script src="round343.js?v=20261125r640"></script>
+  <script src="round344.js?v=20261125r640"></script>
+  <script src="round345.js?v=20261125r640"></script>
+  <script src="round346.js?v=20261125r640"></script>
+  <script src="round347.js?v=20261125r640"></script>
+  <script src="round348.js?v=20261125r640"></script>
+  <script src="round349.js?v=20261125r640"></script>
+  <script src="round350.js?v=20261125r640"></script>
+  <script src="round351.js?v=20261125r640"></script>
+  <script src="round352.js?v=20261125r640"></script>
+  <script src="round353.js?v=20261125r640"></script>
+  <script src="round354.js?v=20261125r640"></script>
+  <script src="round355.js?v=20261125r640"></script>
+  <script src="round356.js?v=20261125r640"></script>
+  <script src="round357.js?v=20261125r640"></script>
+  <script src="round358.js?v=20261125r640"></script>
+  <script src="round359.js?v=20261125r640"></script>
+  <script src="round360.js?v=20261125r640"></script>
+  <script src="round361.js?v=20261125r640"></script>
+  <script src="round362.js?v=20261125r640"></script>
+  <script src="round363.js?v=20261125r640"></script>
+  <script src="round364.js?v=20261125r640"></script>
+  <script src="round365.js?v=20261125r640"></script>
+  <script src="round366.js?v=20261125r640"></script>
+  <script src="round367.js?v=20261125r640"></script>
+  <script src="round368.js?v=20261125r640"></script>
+  <script src="round369.js?v=20261125r640"></script>
+  <script src="round370.js?v=20261125r640"></script>
+  <script src="round371.js?v=20261125r640"></script>
+  <script src="round372.js?v=20261125r640"></script>
+  <script src="round373.js?v=20261125r640"></script>
+  <script src="round374.js?v=20261125r640"></script>
+  <script src="round375.js?v=20261125r640"></script>
+  <script src="round376.js?v=20261125r640"></script>
+  <script src="round377.js?v=20261125r640"></script>
+  <script src="round378.js?v=20261125r640"></script>
+  <script src="round379.js?v=20261125r640"></script>
+  <script src="round380.js?v=20261125r640"></script>
+  <script src="round381.js?v=20261125r640"></script>
+  <script src="round382.js?v=20261125r640"></script>
+  <script src="round383.js?v=20261125r640"></script>
+  <script src="round384.js?v=20261125r640"></script>
+  <script src="round385.js?v=20261125r640"></script>
+  <script src="round386.js?v=20261125r640"></script>
+  <script src="round387.js?v=20261125r640"></script>
+  <script src="round388.js?v=20261125r640"></script>
+  <script src="round389.js?v=20261125r640"></script>
+  <script src="round390.js?v=20261125r640"></script>
+  <script src="round391.js?v=20261125r640"></script>
+  <script src="round392.js?v=20261125r640"></script>
+  <script src="round393.js?v=20261125r640"></script>
+  <script src="round394.js?v=20261125r640"></script>
+  <script src="round395.js?v=20261125r640"></script>
+  <script src="round396.js?v=20261125r640"></script>
+  <script src="round397.js?v=20261125r640"></script>
+  <script src="round398.js?v=20261125r640"></script>
+  <script src="round399.js?v=20261125r640"></script>
+  <script src="round400.js?v=20261125r640"></script>
+  <script src="round401.js?v=20261125r640"></script>
+  <script src="round402.js?v=20261125r640"></script>
+  <script src="round403.js?v=20261125r640"></script>
+  <script src="round404.js?v=20261125r640"></script>
+  <script src="round405.js?v=20261125r640"></script>
+  <script src="round406.js?v=20261125r640"></script>
+  <script src="round407.js?v=20261125r640"></script>
+  <script src="round408.js?v=20261125r640"></script>
+  <script src="round409.js?v=20261125r640"></script>
+  <script src="round410.js?v=20261125r640"></script>
+  <script src="round411.js?v=20261125r640"></script>
+  <script src="round412.js?v=20261125r640"></script>
+  <script src="round413.js?v=20261125r640"></script>
+  <script src="round414.js?v=20261125r640"></script>
+  <script src="round415.js?v=20261125r640"></script>
+  <script src="round416.js?v=20261125r640"></script>
+  <script src="round417.js?v=20261125r640"></script>
+  <script src="round418.js?v=20261125r640"></script>
+  <script src="round419.js?v=20261125r640"></script>
+  <script src="round420.js?v=20261125r640"></script>
+  <script src="round421.js?v=20261125r640"></script>
+  <script src="round422.js?v=20261125r640"></script>
+  <script src="round423.js?v=20261125r640"></script>
+  <script src="round424.js?v=20261125r640"></script>
+  <script src="round425.js?v=20261125r640"></script>
+  <script src="round426.js?v=20261125r640"></script>
+  <script src="round427.js?v=20261125r640"></script>
+  <script src="round428.js?v=20261125r640"></script>
+  <script src="round429.js?v=20261125r640"></script>
+  <script src="round430.js?v=20261125r640"></script>
+  <script src="round431.js?v=20261125r640"></script>
+  <script src="round432.js?v=20261125r640"></script>
+  <script src="round433.js?v=20261125r640"></script>
+  <script src="round434.js?v=20261125r640"></script>
+  <script src="round435.js?v=20261125r640"></script>
+  <script src="round436.js?v=20261125r640"></script>
+  <script src="round437.js?v=20261125r640"></script>
+  <script src="round438.js?v=20261125r640"></script>
+  <script src="round439.js?v=20261125r640"></script>
+  <script src="round440.js?v=20261125r640"></script>
+  <script src="round441.js?v=20261125r640"></script>
+  <script src="round442.js?v=20261125r640"></script>
+  <script src="round443.js?v=20261125r640"></script>
+  <script src="round444.js?v=20261125r640"></script>
+  <script src="round445.js?v=20261125r640"></script>
+  <script src="round446.js?v=20261125r640"></script>
+  <script src="round447.js?v=20261125r640"></script>
+  <script src="round448.js?v=20261125r640"></script>
+  <script src="round449.js?v=20261125r640"></script>
+  <script src="round450.js?v=20261125r640"></script>
+  <script src="round451.js?v=20261125r640"></script>
+  <script src="round452.js?v=20261125r640"></script>
+  <script src="round453.js?v=20261125r640"></script>
+  <script src="round454.js?v=20261125r640"></script>
+  <script src="round455.js?v=20261125r640"></script>
+  <script src="round456.js?v=20261125r640"></script>
+  <script src="round457.js?v=20261125r640"></script>
+  <script src="round458.js?v=20261125r640"></script>
+  <script src="round459.js?v=20261125r640"></script>
+  <script src="round460.js?v=20261125r640"></script>
+  <script src="round461.js?v=20261125r640"></script>
+  <script src="round462.js?v=20261125r640"></script>
+  <script src="round463.js?v=20261125r640"></script>
+  <script src="round464.js?v=20261125r640"></script>
+  <script src="round465.js?v=20261125r640"></script>
+  <script src="round466.js?v=20261125r640"></script>
+  <script src="round467.js?v=20261125r640"></script>
+  <script src="round468.js?v=20261125r640"></script>
+  <script src="round469.js?v=20261125r640"></script>
+  <script src="round470.js?v=20261125r640"></script>
+  <script src="round471.js?v=20261125r640"></script>
+  <script src="round472.js?v=20261125r640"></script>
+  <script src="round473.js?v=20261125r640"></script>
+  <script src="round474.js?v=20261125r640"></script>
+  <script src="round475.js?v=20261125r640"></script>
+  <script src="round476.js?v=20261125r640"></script>
+  <script src="round477.js?v=20261125r640"></script>
+  <script src="round478.js?v=20261125r640"></script>
+  <script src="round479.js?v=20261125r640"></script>
+  <script src="round480.js?v=20261125r640"></script>
+  <script src="round481.js?v=20261125r640"></script>
+  <script src="round482.js?v=20261125r640"></script>
+  <script src="round483.js?v=20261125r640"></script>
+  <script src="round484.js?v=20261125r640"></script>
+  <script src="round485.js?v=20261125r640"></script>
+  <script src="round486.js?v=20261125r640"></script>
+  <script src="round487.js?v=20261125r640"></script>
+  <script src="round488.js?v=20261125r640"></script>
+  <script src="round489.js?v=20261125r640"></script>
+  <script src="round490.js?v=20261125r640"></script>
+  <script src="round491.js?v=20261125r640"></script>
+  <script src="round492.js?v=20261125r640"></script>
+  <script src="round493.js?v=20261125r640"></script>
+  <script src="round494.js?v=20261125r640"></script>
+  <script src="round495.js?v=20261125r640"></script>
+  <script src="round496.js?v=20261125r640"></script>
+  <script src="round497.js?v=20261125r640"></script>
+  <script src="round498.js?v=20261125r640"></script>
+  <script src="round499.js?v=20261125r640"></script>
+  <script src="round500.js?v=20261125r640"></script>
+  <script src="round501.js?v=20261125r640"></script>
+  <script src="round502.js?v=20261125r640"></script>
+  <script src="round503.js?v=20261125r640"></script>
+  <script src="round504.js?v=20261125r640"></script>
+  <script src="round505.js?v=20261125r640"></script>
+  <script src="round506.js?v=20261125r640"></script>
+  <script src="round507.js?v=20261125r640"></script>
+  <script src="round508.js?v=20261125r640"></script>
+  <script src="round509.js?v=20261125r640"></script>
+  <script src="round510.js?v=20261125r640"></script>
+  <script src="round511.js?v=20261125r640"></script>
+  <script src="round512.js?v=20261125r640"></script>
+  <script src="round513.js?v=20261125r640"></script>
+  <script src="round514.js?v=20261125r640"></script>
+  <script src="round515.js?v=20261125r640"></script>
+  <script src="round516.js?v=20261125r640"></script>
+  <script src="round517.js?v=20261125r640"></script>
+  <script src="round518.js?v=20261125r640"></script>
+  <script src="round519.js?v=20261125r640"></script>
+  <script src="round520.js?v=20261125r640"></script>
+  <script src="round521.js?v=20261125r640"></script>
+  <script src="round522.js?v=20261125r640"></script>
+  <script src="round523.js?v=20261125r640"></script>
+  <script src="round524.js?v=20261125r640"></script>
+  <script src="round525.js?v=20261125r640"></script>
+  <script src="round526.js?v=20261125r640"></script>
+  <script src="round527.js?v=20261125r640"></script>
+  <script src="round528.js?v=20261125r640"></script>
+  <script src="round529.js?v=20261125r640"></script>
+  <script src="round530.js?v=20261125r640"></script>
+  <script src="round531.js?v=20261125r640"></script>
+  <script src="round532.js?v=20261125r640"></script>
+  <script src="round533.js?v=20261125r640"></script>
+  <script src="round534.js?v=20261125r640"></script>
+  <script src="round535.js?v=20261125r640"></script>
+  <script src="round536.js?v=20261125r640"></script>
+  <script src="round537.js?v=20261125r640"></script>
+  <script src="round538.js?v=20261125r640"></script>
+  <script src="round539.js?v=20261125r640"></script>
+  <script src="round540.js?v=20261125r640"></script>
+  <script src="round541.js?v=20261125r640"></script>
+  <script src="round542.js?v=20261125r640"></script>
+  <script src="round543.js?v=20261125r640"></script>
+  <script src="round544.js?v=20261125r640"></script>
+  <script src="round545.js?v=20261125r640"></script>
+  <script src="round546.js?v=20261125r640"></script>
+  <script src="round547.js?v=20261125r640"></script>
+  <script src="round548.js?v=20261125r640"></script>
+  <script src="round549.js?v=20261125r640"></script>
+  <script src="round550.js?v=20261125r640"></script>
+  <script src="round551.js?v=20261125r640"></script>
+  <script src="round552.js?v=20261125r640"></script>
+  <script src="round553.js?v=20261125r640"></script>
+  <script src="round554.js?v=20261125r640"></script>
+  <script src="round555.js?v=20261125r640"></script>
+  <script src="round556.js?v=20261125r640"></script>
+  <script src="round557.js?v=20261125r640"></script>
+  <script src="round558.js?v=20261125r640"></script>
+  <script src="round559.js?v=20261125r640"></script>
+  <script src="round560.js?v=20261125r640"></script>
+  <script src="round561.js?v=20261125r640"></script>
+  <script src="round562.js?v=20261125r640"></script>
+  <script src="round563.js?v=20261125r640"></script>
+  <script src="round564.js?v=20261125r640"></script>
+  <script src="round565.js?v=20261125r640"></script>
+  <script src="round566.js?v=20261125r640"></script>
+  <script src="round567.js?v=20261125r640"></script>
+  <script src="round568.js?v=20261125r640"></script>
+  <script src="round569.js?v=20261125r640"></script>
+  <script src="round570.js?v=20261125r640"></script>
+  <script src="round571.js?v=20261125r640"></script>
+  <script src="round572.js?v=20261125r640"></script>
+  <script src="round573.js?v=20261125r640"></script>
+  <script src="round574.js?v=20261125r640"></script>
+  <script src="round575.js?v=20261125r640"></script>
+  <script src="round576.js?v=20261125r640"></script>
+  <script src="round577.js?v=20261125r640"></script>
+  <script src="round578.js?v=20261125r640"></script>
+  <script src="round579.js?v=20261125r640"></script>
+  <script src="round580.js?v=20261125r640"></script>
+  <script src="round581.js?v=20261125r640"></script>
+  <script src="round582.js?v=20261125r640"></script>
+  <script src="round583.js?v=20261125r640"></script>
+  <script src="round584.js?v=20261125r640"></script>
+  <script src="round585.js?v=20261125r640"></script>
+  <script src="round586.js?v=20261125r640"></script>
+  <script src="round587.js?v=20261125r640"></script>
+  <script src="round588.js?v=20261125r640"></script>
+  <script src="round589.js?v=20261125r640"></script>
+  <script src="round590.js?v=20261125r640"></script>
+  <script src="round591.js?v=20261125r640"></script>
+  <script src="round592.js?v=20261125r640"></script>
+  <script src="round593.js?v=20261125r640"></script>
+  <script src="round594.js?v=20261125r640"></script>
+  <script src="round595.js?v=20261125r640"></script>
+  <script src="round596.js?v=20261125r640"></script>
+  <script src="round597.js?v=20261125r640"></script>
+  <script src="round598.js?v=20261125r640"></script>
+  <script src="round599.js?v=20261125r640"></script>
+  <script src="round600.js?v=20261125r640"></script>
+  <script src="round601.js?v=20261125r640"></script>
+  <script src="round602.js?v=20261125r640"></script>
+  <script src="round603.js?v=20261125r640"></script>
+  <script src="round604.js?v=20261125r640"></script>
+  <script src="round605.js?v=20261125r640"></script>
+  <script src="round606.js?v=20261125r640"></script>
+  <script src="round607.js?v=20261125r640"></script>
+  <script src="round608.js?v=20261125r640"></script>
+  <script src="round609.js?v=20261125r640"></script>
+  <script src="round610.js?v=20261125r640"></script>
+  <script src="round611.js?v=20261125r640"></script>
+  <script src="round612.js?v=20261125r640"></script>
+  <script src="round613.js?v=20261125r640"></script>
+  <script src="round614.js?v=20261125r640"></script>
+  <script src="round615.js?v=20261125r640"></script>
+  <script src="round616.js?v=20261125r640"></script>
+  <script src="round617.js?v=20261125r640"></script>
+  <script src="round618.js?v=20261125r640"></script>
+  <script src="round619.js?v=20261125r640"></script>
+  <script src="round620.js?v=20261125r640"></script>
+  <script src="round621.js?v=20261125r640"></script>
+  <script src="round622.js?v=20261125r640"></script>
+  <script src="round623.js?v=20261125r640"></script>
+  <script src="round624.js?v=20261125r640"></script>
+  <script src="round625.js?v=20261125r640"></script>
+  <script src="round626.js?v=20261125r640"></script>
+  <script src="round627.js?v=20261125r640"></script>
+  <script src="round628.js?v=20261125r640"></script>
+  <script src="round629.js?v=20261125r640"></script>
+  <script src="round630.js?v=20261125r640"></script>
+  <script src="round631.js?v=20261125r640"></script>
+  <script src="round632.js?v=20261125r640"></script>
+  <script src="round633.js?v=20261125r640"></script>
+  <script src="round634.js?v=20261125r640"></script>
+  <script src="round635.js?v=20261125r640"></script>
+  <script src="round636.js?v=20261125r640"></script>
+  <script src="round637.js?v=20261125r640"></script>
+  <script src="round638.js?v=20261125r640"></script>
+  <script src="round639.js?v=20261125r640"></script>
+  <script src="round640.js?v=20261125r640"></script>
+</body>
+</html>
