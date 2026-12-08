@@ -71,8 +71,10 @@
     <div class="card export-strip" id="exportStrip">
       <h3>导出手册</h3>
       <p class="muted" id="exportMeta">加载生成时间与条目数…</p>
+      <p class="muted export-hint">单文件离线可打开；可用浏览器「保存 / 打印 / 转发」。不含明文密码。</p>
       <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
         <a class="btn" id="exportHandLink" href="/export/handover.html" target="_blank" rel="noopener">打开交割待办</a>
+        <button class="btn ghost" type="button" id="exportOfflineBtn">保存单文件</button>
         <button class="btn ghost" data-go="handover" type="button">手册详情</button>
       </div>
     </div>
@@ -89,7 +91,7 @@
           <div class="hub-ico svc">多</div>
           <div>
             <h2>更多</h2>
-            <p>大脑图谱 · 七宗罪 · 医旅 · 差旅 · 加盟 · 公司化等</p>
+            <p>大脑图谱 · 七宗罪 · 医旅 · 上门服务 · 加盟 · 公司化等</p>
           </div>
           <span class="hub-chevron">▸</span>
         </button>
@@ -104,10 +106,10 @@
           <button class="tile" data-go="aftercare" type="button"><div class="ico">办</div><h3>协助工单</h3><p>须先交授权说明</p></button>
           <button class="tile" data-go="heirs" type="button"><div class="ico">人</div><h3>受益人</h3><p>紧急取用与名册</p></button>
           <button class="tile" data-go="authvideo" type="button"><div class="ico">视</div><h3>授权说明视频</h3><p>执行前置留证</p></button>
-          <button class="tile gold" data-go="member" type="button"><div class="ico">¥</div><h3>会员中心</h3><p>报备通知与导出</p></button>
+          <button class="tile gold" data-go="member" type="button"><div class="ico">¥</div><h3>会员中心</h3><p>预售价与档位说明</p></button>
           <button class="tile" data-go="assets" type="button"><div class="ico">备</div><h3>资产备忘（完整）</h3><p>单独备忘列表</p></button>
           <button class="tile" data-go="legacy" type="button"><div class="ico">交</div><h3>交割安排（完整）</h3><p>单独交割列表</p></button>
-          <button class="tile" data-go="about" type="button"><div class="ico">界</div><h3>隐私与边界</h3><p>旁路托管说明</p></button>
+          <button class="tile" data-go="about" type="button"><div class="ico">界</div><h3>隐私说明</h3><p>线索 · 授权 · 可删</p></button>
           <button class="tile" data-go="appAbout" type="button"><div class="ico">关</div><h3>关于与自检</h3><p>版本 · 健康检查</p></button>
           <a class="tile" href="index-full.html" style="text-decoration:none;color:inherit"><div class="ico">全</div><h3>完整历史壳</h3><p>加载全部 round 叠加层</p></a>
         </div>
@@ -159,6 +161,7 @@
         <button class="btn ghost" type="button" data-go="assets">完整备忘</button>
         <button class="btn ghost" type="button" data-go="legacy">完整交割</button>
         <a class="btn" id="invExportLink" href="/export/handover.html" target="_blank" rel="noopener">导出手册</a>
+        <button class="btn ghost" type="button" id="invExportOfflineBtn">保存单文件</button>
       </div>
     </div>
   </section>
@@ -201,7 +204,12 @@
     <div class="card export-strip">
       <h3>导出交割手册</h3>
       <p class="muted" id="legacyExportMeta">生成时间与条目数将显示在这里。</p>
-      <a class="btn" id="legacyExportLink" href="/export/handover.html" target="_blank" rel="noopener">打开 /export/handover.html</a>
+      <p class="muted export-hint">单文件离线可打开 · 保存 / 打印 / 转发 · 不含明文密码</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
+        <a class="btn" id="legacyExportLink" href="/export/handover.html" target="_blank" rel="noopener">打开交割待办</a>
+        <button class="btn ghost" type="button" id="legacyExportOfflineBtn">保存单文件</button>
+      </div>
+    </div>
     <div class="card filter-card">
       <h3>搜索与筛选</h3>
       <label class="field">关键词<input id="lgFilterQ" placeholder="名称 / 接收人 / 备注"/></label>
@@ -379,14 +387,14 @@
   </section>
 
   <section class="panel" id="travel">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>差旅费预存</h2></div>
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>上门服务说明</h2></div>
     <div id="travelBox"></div>
   </section>
 
   <section class="panel" id="handover">
     <div class="panel-head"><button class="back" data-go="home">←</button><h2>交割手册</h2></div>
     <div class="card calm-note">
-      <p class="muted">冷手册：给执行人的客观待办清单（打印/快照）。区域加盟意向请走「执行人加盟」，勿与此页混淆。</p>
+      <p class="muted">冷手册：给执行人的客观待办清单。可保存为单文件离线打开与转发；不含明文密码。区域加盟意向请走「执行人加盟」。</p>
     </div>
     <div id="handoverBox"></div>
   </section>
@@ -547,18 +555,13 @@
   </section>
 
   <section class="panel" id="about">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>隐私与数据边界</h2></div>
-    <div class="card calm-note">
-      <h3>旁路托管，不恐吓</h3>
-      <p class="muted">电子继承做旁路托管与交割备忘：帮助您盘点与安排，不制造焦虑、不恐吓逾期。敏感口令只写提示，不明文堆密码。</p>
-      <a class="btn" href="privacy.html" target="_blank" rel="noopener">打开 privacy.html</a>
-    </div>
+    <div class="panel-head"><button class="back" data-go="home">←</button><h2>隐私说明</h2></div>
+    <div id="aboutPrivacyBox"></div>
     <div class="card">
       <h3>操作时间线（只读）</h3>
-      <p class="muted">报备、交割变更、工单、授权视频等关键动作，温和可追溯。</p>
+      <p class="muted">报备、交割变更等关键动作可追溯，便于核对。</p>
       <div class="timeline" id="auditTimeline"></div>
     </div>
-    <div class="list" id="exList"></div>
   </section>
 
   <footer class="env-footer" id="envFooter" aria-label="运行环境">

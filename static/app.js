@@ -64,6 +64,7 @@ function show(id) {
     executor: refreshExecutor,
     settings: refreshSettings,
     appAbout: refreshAppAbout,
+    about: refreshAbout,
   };
   if (loaders[id]) loaders[id]();
 }
@@ -126,8 +127,8 @@ function syncExportMeta(hand) {
   const n = hand.item_count != null ? hand.item_count : (hand.todos || []).length;
   const when = hand.generated_at_iso || "";
   const text = when
-    ? `生成于 ${when} · ${n} 条交割待办，可打开打印或转发。`
-    : `${n} 条交割待办，可打开打印或转发。`;
+    ? `生成于 ${when} · ${n} 条交割待办，可保存单文件后离线打开。`
+    : `${n} 条交割待办，可保存单文件后离线打开。`;
   ["exportMeta", "legacyExportMeta"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.textContent = text;
@@ -136,6 +137,94 @@ function syncExportMeta(hand) {
   ["exportHandLink", "legacyExportLink", "invExportLink"].forEach((id) => {
     const a = document.getElementById(id);
     if (a) a.setAttribute("href", exportUrl);
+  });
+  bindOfflineExportButtons();
+}
+
+function buildHandoverOfflineHtml(data) {
+  const todos = data.todos || [];
+  const heirs = data.heirs || [];
+  const heirLine =
+    heirs
+      .map((h) => `${h.name || ""}${h.relation || h.role ? `（${h.relation || h.role}）` : ""}`)
+      .filter(Boolean)
+      .join("、") || "尚未登记受益人";
+  const rows = todos.length
+    ? todos
+        .map((t, i) => {
+          const ops = (t.ops || []).join(" · ") || t.action || "—";
+          return `<tr>
+            <td>${i + 1}</td>
+            <td>${esc(t.title)}</td>
+            <td>${esc(ops)}</td>
+            <td>${esc(t.beneficiary || "—")}</td>
+            <td>${esc(DEPT_SHORT[t.dept] || DEPT_NAME[t.dept] || t.dept || "—")}</td>
+            <td>${esc(t.notes || "")}</td>
+          </tr>`;
+        })
+        .join("")
+    : `<tr><td colspan="6">暂无交割条目</td></tr>`;
+  const when = data.generated_at_iso || new Date().toLocaleString("zh-CN", { hour12: false });
+  return `<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>交割手册 · 电子继承</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;margin:0;padding:24px;color:#1a1a1a;line-height:1.55;background:#faf9f6}
+.wrap{max-width:820px;margin:0 auto}
+.tips{background:#eef4ef;border:1px solid #d5e4da;border-radius:12px;padding:12px 14px;margin-bottom:18px;font-size:13px;color:#2f4f3e}
+.tips strong{display:block;margin-bottom:4px}
+h1{font-size:22px;margin:0 0 8px}
+.meta{color:#666;font-size:13px;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+th,td{border:1px solid #ccc;padding:8px;text-align:left;vertical-align:top}
+th{background:#f5f5f5}
+.disclaimer{margin-top:24px;font-size:12px;color:#888}
+.footer-mark{margin-top:20px;padding-top:12px;border-top:1px dashed #ccc;font-size:12px;color:#666}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar button{font:inherit;padding:8px 14px;border-radius:10px;border:1px solid #c5d0c8;background:#fff;cursor:pointer}
+@media print{.toolbar,.tips{display:none!important} body{padding:0;background:#fff}}
+</style></head><body><div class="wrap">
+<div class="tips">
+  <strong>保存 / 打印 / 转发</strong>
+  本页为单文件离线手册：可用浏览器「另存为」保存；打印或导出 PDF；仅转发给指定执行人。默认只含线索与处置动作，不含明文密码。
+</div>
+<div class="toolbar">
+  <button type="button" onclick="window.print()">打印 / 另存 PDF</button>
+</div>
+<h1>电子继承 · 交割手册</h1>
+<div class="meta">品牌：${esc(data.brand || "E-Inherit 交割手册")} · 域名：einherit.cn</div>
+<div class="meta">执行人：${esc(data.executor || "未指定")} · 生成：${esc(when)} · 条目 ${todos.length}</div>
+<div class="meta">给谁：${esc(heirLine)}</div>
+<table><thead><tr><th>#</th><th>事项</th><th>处置动作</th><th>接收人</th><th>部门</th><th>备注/线索</th></tr></thead>
+<tbody>${rows}</tbody></table>
+<p class="disclaimer">本手册仅供授权执行人参考，不构成法律遗嘱或公证文件。敏感口令请写在密码管理器；此处只保留「如何找到」的线索。</p>
+<p class="footer-mark">电子继承 · 仅执行人持有 · 请勿转发群聊或公开渠道 · einherit.cn</p>
+</div></body></html>`;
+}
+
+async function downloadHandoverOffline() {
+  const data = await api("/api/handover");
+  const html = buildHandoverOfflineHtml(data);
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const stamp = (data.generated_at_iso || "").replace(/[^\d]/g, "").slice(0, 12) || "manual";
+  a.href = url;
+  a.download = `einherit-handover-${stamp}.html`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  toast("已保存单文件手册（可离线打开）");
+}
+
+function bindOfflineExportButtons() {
+  ["exportOfflineBtn", "legacyExportOfflineBtn", "handOfflineBtn", "invExportOfflineBtn"].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (!btn || btn.dataset.boundOffline) return;
+    btn.dataset.boundOffline = "1";
+    btn.onclick = () => downloadHandoverOffline().catch((e) => toast(e.message));
   });
 }
 
@@ -262,7 +351,7 @@ async function refreshSettings() {
       <button class="btn block" type="button" id="settingsFillDemo">一键填充演示数据</button>
     </div>
     <div class="card calm-note">
-      <button class="btn ghost" data-go="about" type="button">隐私与边界</button>
+      <button class="btn ghost" data-go="about" type="button">隐私说明</button>
       <button class="btn ghost" data-go="appAbout" type="button">关于与自检</button>
       <a class="btn ghost" href="index-full.html">打开完整历史壳</a>
     </div>`;
@@ -788,8 +877,10 @@ async function refreshHandover() {
         <div class="progress-bar"><i style="width:${prog.pct || 0}%"></i></div>
         <div class="action-progress">${byAction}</div>
       </div>
+      <p class="muted export-hint">单文件可离线打开与转发 · 浏览器「保存 / 打印」· 不含明文密码</p>
       <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">
-        <a class="btn" href="${exportUrl}" target="_blank" rel="noopener">打印 / 导出 PDF</a>
+        <a class="btn" href="${exportUrl}" target="_blank" rel="noopener">打开打印页</a>
+        <button class="btn" id="handOfflineBtn" type="button">保存单文件</button>
         <button class="btn ghost" id="snapHand">保存版本快照</button>
         <button class="btn ghost" data-go="legacy" type="button">去补交割</button>
       </div>
@@ -830,6 +921,55 @@ async function refreshHandover() {
       toast("已保存快照");
       refreshHandover();
     };
+  }
+  bindOfflineExportButtons();
+}
+
+async function refreshAbout() {
+  const box = $("#aboutPrivacyBox");
+  if (box) {
+    box.innerHTML = `
+      <div class="card calm-note">
+        <h3>信任优先 · 冷清晰</h3>
+        <p class="muted">电子继承做旁路托管与交割备忘：帮助你盘点与安排。不制造焦虑，不靠恐吓推动开通。</p>
+        <a class="btn ghost" href="privacy.html" target="_blank" rel="noopener">打开完整隐私说明</a>
+      </div>
+      <div class="card">
+        <h3>默认只记线索</h3>
+        <p class="muted">资产条目优先写「存在哪里 / 如何找到」，不明文堆放密码。密码请放在你信任的密码管理器里。</p>
+      </div>
+      <div class="card">
+        <h3>报备授权</h3>
+        <p class="muted">生存报备需你主动确认。若太久未回应，系统会先尝试联系你本人，再联系你指定的备用联系人，并留出冷静观察——不擅自下结论。</p>
+      </div>
+      <div class="card">
+        <h3>数据存放</h3>
+        <p class="muted">演示与验证期数据保存在本服务运行环境的本地库（当前部署机）；敏感备忘以线索为主。不会出售个人信息。</p>
+      </div>
+      <div class="card">
+        <h3>可导出 · 可删除</h3>
+        <p class="muted">交割手册可导出为单文件离线打开与转发；你可查阅、更正、导出或删除交割与备忘数据，也可关闭报备、撤回备用联系人授权。</p>
+      </div>`;
+  }
+  const tl = $("#auditTimeline");
+  if (tl) {
+    try {
+      const audit = await api("/api/audit").catch(() => ({ items: [] }));
+      const items = audit.items || [];
+      tl.innerHTML = items.length
+        ? items
+            .slice(0, 20)
+            .map(
+              (a) =>
+                `<div class="item"><strong>${esc(a.action || a.kind || "记录")}</strong><div class="muted">${esc(
+                  a.detail || a.note || ""
+                )} · ${fmtTime(a.created_at || a.at)}</div></div>`
+            )
+            .join("")
+        : "<p class='muted'>暂无操作记录</p>";
+    } catch (e) {
+      tl.innerHTML = `<p class='muted'>${esc(e.message)}</p>`;
+    }
   }
 }
 
@@ -997,20 +1137,35 @@ async function refreshMed(q = "", country = "") {
 async function refreshMember() {
   const { user, ledger } = await api("/api/me");
   $("#memberBox").innerHTML = `
-    <div class="card">
-      <h3>¥365 / 年 · 一天一块钱</h3>
-      <p class="muted">托管电子继承与资产处理方法，并按您设定频率做生存报备守望。</p>
+    <div class="card price-hero">
+      <p class="price-eyebrow">闲鱼验证期 · 预售价（仅展示说明，未接支付）</p>
+      <h3>¥49 定金 · 可抵 ¥99 买断</h3>
+      <p class="muted">先付定金看演示，合适再结清买断档。不满意演示、觉得不适合，定金按约定原路退。</p>
+      <ul class="price-list">
+        <li><strong>包含</strong>：当前可演示 Web 版使用权说明 · 一次线上演示答疑 · 正式版同权升级（以成交约定为准）</li>
+        <li><strong>不包含</strong>：强制差旅预存 · 医旅中介大礼包 · 人工值守上门</li>
+        <li><strong>交付物</strong>：数字家底清单 · 温和报备说明 · 可离线转发的交割手册</li>
+      </ul>
+      <button class="btn block" id="presaleExplain" type="button">了解预售（演示 · 未接支付）</button>
+    </div>
+    <div class="card price-secondary">
+      <h3>旗舰档（次要选项）· ¥365 / 年</h3>
+      <p class="muted">一天约一块钱的完整年费档，保留为可选旗舰，不再作为验证期主推。演示环境可本地标记开通，便于点通流程。</p>
       <div class="stat" style="margin-top:12px">
-        <div class="box"><span class="muted">会员</span><b>${user.is_member ? "已开通" : "未开通"}</b></div>
+        <div class="box"><span class="muted">状态</span><b>${user.is_member ? "已开通（演示）" : "未开通"}</b></div>
         <div class="box"><span class="muted">有效期</span><b style="font-size:16px">${user.member_until_iso || "—"}</b></div>
       </div>
-      <div class="row">
-        <button class="btn" id="payMember">${user.is_member ? "续费一年" : "开通 ¥365"}</button>
-        <button class="btn ghost" id="lapseMember">演示：断缴</button>
+      <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost" id="payMember" type="button">${user.is_member ? "演示续费旗舰档" : "演示开通旗舰档"}</button>
+        <button class="btn ghost" id="lapseMember" type="button">演示：断缴</button>
       </div>
     </div>
+    <div class="card calm-note">
+      <h3>年费档说明 · ¥68–¥128 / 年</h3>
+      <p class="muted">规划中的订阅进阶：短信报备通知、多执行人、手册高级导出与云备份。验证期先只作说明，暂不开放购买。</p>
+    </div>
     <div class="card">
-      <h3>账单流水</h3>
+      <h3>账单流水（演示）</h3>
       <div class="list">${
         ledger
           .map(
@@ -1020,9 +1175,14 @@ async function refreshMember() {
           .join("") || "<p class='muted'>暂无</p>"
       }</div>
     </div>`;
+  const explain = $("#presaleExplain");
+  if (explain) {
+    explain.onclick = () =>
+      toast("预售为展示说明：¥49 定金可抵 ¥99 买断；本页未接真实支付。");
+  }
   $("#payMember").onclick = async () => {
     await api("/api/membership/pay", { method: "POST", body: "{}" });
-    toast("会员已开通（演示）");
+    toast("旗舰档已标记开通（本地演示）");
     refreshMember();
     refreshHome();
   };
@@ -1031,61 +1191,72 @@ async function refreshMember() {
     toast(r.message);
     refreshMember();
     refreshHome();
-    // 退回状态只读展示在差旅页；状态机本身未改
+    // 退回状态只读；断缴退款状态机本身未改
   };
 }
 
 async function refreshTravel() {
   const { fund, ledger } = await api("/api/travel-fund");
   const threshold = fund.threshold != null ? fund.threshold : 2000;
-  const met = fund.met != null ? fund.met : Number(fund.balance || 0) >= threshold;
   const lastRefund = fund.last_refund;
   const refundCard = lastRefund
-    ? `<div class="ok">最近退回状态（只读）：已原路退回 ${fmtMoney(Math.abs(lastRefund.amount))} · ${fmtTime(lastRefund.created_at)}
+    ? `<div class="ok">服务版只读参考：最近退回 ${fmtMoney(Math.abs(lastRefund.amount))} · ${fmtTime(lastRefund.created_at)}
         <div class="muted">${esc(lastRefund.note || "")}</div></div>`
-    : `<div class="muted" style="margin-top:8px">断缴后退回状态会显示在这里（只读，不改退款流程）。</div>`;
+    : `<p class="muted" style="margin-top:8px">若将来使用上门服务履约金，断缴后退回状态会在此只读展示（不改退款流程）。</p>`;
   $("#travelBox").innerHTML = `
     <div class="card">
-      <h3>差旅费预存</h3>
-      <p class="muted">建议 ≥¥${threshold}，上不封顶。会员断缴后未消费余额自动原路退回。</p>
-      <div class="stat" style="margin-top:12px">
-        <div class="box"><span class="muted">余额</span><b>${fmtMoney(fund.balance)}</b></div>
-        <div class="box"><span class="muted">门槛</span><b>¥${threshold}</b></div>
-      </div>
-      ${met ? `<div class="ok">已达到建议门槛，可安心安排上门差旅。</div>` : `<div class="ok">还差一点点到达建议门槛，按自己节奏预存即可。</div>`}
-      ${refundCard}
-      <label class="field" style="margin-top:12px">充值金额
-        <input type="number" id="travelAmt" value="2000" min="1" step="100"/>
-      </label>
-      <button class="btn block" id="travelPay">预存入账</button>
+      <h3>上门服务 · 说明</h3>
+      <p class="muted">履约金只在你<strong>确实需要上门协助</strong>时再谈，不是开通软件的门槛，也不是闲鱼预售的必选项。</p>
+      <ul class="price-list">
+        <li>验证期主路径：清单 · 报备 · 交割手册导出——无需先预存。</li>
+        <li>上门清数据 / 协助变现等服务：按次沟通范围与费用；服务版场景里履约金建议参考 ≥¥${threshold}。</li>
+        <li>未消费余额在约定条件下可原路退回（服务版状态机保留，本页只改展示）。</li>
+      </ul>
     </div>
-    <div class="card">
-      <h3>相关流水</h3>
-      <div class="list">${
-        ledger
-          .filter((l) => String(l.kind).startsWith("travel") || l.kind === "membership")
-          .map((l) => {
-            const isRefund = l.kind === "travel_refund";
-            return `<div class="item ${isRefund ? "ledger-refund" : ""}"><span class="tag">${
-              isRefund ? "已原路退回" : l.kind
-            }</span><strong>${esc(l.note)}</strong><div class="muted">${fmtMoney(l.amount)} · ${fmtTime(l.created_at)}</div></div>`;
-          })
-          .join("") || "<p class='muted'>暂无</p>"
-      }</div>
+    <div class="card calm-note">
+      <h3>与预售的关系</h3>
+      <p class="muted">预售不包含强制差旅预存，也不捆医旅大礼包。需要上门时再单独说明即可。</p>
+      ${refundCard}
+      <details class="travel-demo" style="margin-top:12px">
+        <summary>服务版演示记账（非开通门槛）</summary>
+        <p class="muted">以下仅为本地演示流水，不影响验证期开通。</p>
+        <div class="stat" style="margin-top:8px">
+          <div class="box"><span class="muted">演示余额</span><b>${fmtMoney(fund.balance)}</b></div>
+          <div class="box"><span class="muted">服务参考</span><b>¥${threshold}</b></div>
+        </div>
+        <label class="field" style="margin-top:8px">演示金额
+          <input type="number" id="travelAmt" value="2000" min="1" step="100"/>
+        </label>
+        <button class="btn ghost block" id="travelPay" type="button">演示入账</button>
+        <div class="list" style="margin-top:10px">${
+          ledger
+            .filter((l) => String(l.kind).startsWith("travel") || l.kind === "membership")
+            .map((l) => {
+              const isRefund = l.kind === "travel_refund";
+              return `<div class="item ${isRefund ? "ledger-refund" : ""}"><span class="tag">${
+                isRefund ? "已原路退回" : l.kind
+              }</span><strong>${esc(l.note)}</strong><div class="muted">${fmtMoney(l.amount)} · ${fmtTime(l.created_at)}</div></div>`;
+            })
+            .join("") || "<p class='muted'>暂无演示流水</p>"
+        }</div>
+      </details>
     </div>`;
-  $("#travelPay").onclick = async () => {
-    const amount = Number($("#travelAmt").value || 0);
-    try {
-      await api("/api/travel-fund", {
-        method: "POST",
-        body: JSON.stringify({ amount, force: amount < 2000 }),
-      });
-      toast("预存成功");
-      refreshTravel();
-    } catch (e) {
-      toast(e.message);
-    }
-  };
+  const pay = $("#travelPay");
+  if (pay) {
+    pay.onclick = async () => {
+      const amount = Number($("#travelAmt").value || 0);
+      try {
+        await api("/api/travel-fund", {
+          method: "POST",
+          body: JSON.stringify({ amount, force: amount < 2000 }),
+        });
+        toast("演示入账成功（非开通门槛）");
+        refreshTravel();
+      } catch (e) {
+        toast(e.message);
+      }
+    };
+  }
 }
 
 document.addEventListener("click", (e) => {
@@ -1474,6 +1645,7 @@ const fillDemoBtn = $("#fillDemoBtn");
 if (fillDemoBtn) {
   fillDemoBtn.onclick = () => fillDemoData().catch((e) => toast(e.message));
 }
+bindOfflineExportButtons();
 
 const invAsAdd = $("#invAsAdd");
 if (invAsAdd) {

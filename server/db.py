@@ -2500,26 +2500,37 @@ def handover_export_html(user_id: int = 1) -> str:
     count = int(hand.get("item_count") or len(items))
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>交割手册 · { _esc(u.get('name') or '主人') }</title>
 <style>
-body{{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:24px;color:#1a1a1a}}
-h1{{font-size:22px;margin:0 0 8px}} .meta{{color:#666;font-size:13px;margin-bottom:20px}}
-table{{border-collapse:collapse;width:100%;font-size:13px}}
-th,td{{border:1px solid #ccc;padding:8px;text-align:left}} th{{background:#f5f5f5}}
+body{{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;margin:0;padding:24px;color:#1a1a1a;line-height:1.55;background:#faf9f6}}
+.wrap{{max-width:820px;margin:0 auto}}
+.tips{{background:#eef4ef;border:1px solid #d5e4da;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:#2f4f3e}}
+.tips strong{{display:block;margin-bottom:4px}}
+h1{{font-size:22px;margin:0 0 8px}} .meta{{color:#666;font-size:13px;margin-bottom:8px}}
+table{{border-collapse:collapse;width:100%;font-size:13px;background:#fff}}
+th,td{{border:1px solid #ccc;padding:8px;text-align:left;vertical-align:top}} th{{background:#f5f5f5}}
 .disclaimer{{margin-top:24px;font-size:12px;color:#888;line-height:1.5}}
 .footer-mark{{margin-top:28px;padding-top:12px;border-top:1px dashed #ccc;font-size:12px;color:#666}}
-@media print{{button{{display:none}}}}
-</style></head><body>
-<button onclick="window.print()">打印 / 另存 PDF</button>
+.toolbar{{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}}
+.toolbar button{{font:inherit;padding:8px 14px;border-radius:10px;border:1px solid #c5d0c8;background:#fff;cursor:pointer}}
+@media print{{.toolbar,.tips{{display:none!important}} body{{padding:0;background:#fff}}}}
+</style></head><body><div class="wrap">
+<div class="tips">
+  <strong>保存 / 打印 / 转发</strong>
+  本页为单文件离线交割手册：可用浏览器「另存为」保存后离线打开；打印或导出 PDF；仅转发给指定执行人。默认含执行人待办与每条资产处置动作，不含明文密码。
+</div>
+<div class="toolbar">
+  <button type="button" onclick="window.print()">打印 / 另存 PDF</button>
+</div>
 <h1>电子继承 · 交割手册</h1>
 <div class="meta">主人：{_esc(u.get('name'))} · 执行人：{_esc(u.get('executor_name') or '未指定')} · 生成：{when} · 条目 {count}</div>
 <div class="meta">给谁：{_esc(heir_line)}</div>
-<table><thead><tr><th>事项</th><th>动作</th><th>接收人</th><th>部门</th><th>备注</th></tr></thead>
+<table><thead><tr><th>事项</th><th>处置动作</th><th>接收人</th><th>部门</th><th>备注/线索</th></tr></thead>
 <tbody>{rows or '<tr><td colspan="5">暂无条目</td></tr>'}</tbody></table>
-<p class="disclaimer">本手册仅供授权执行人善后参考，不构成法律文件；紧急取用须经等待期或主人确认。
-对标开源：Legacy Vault 紧急等待期 · Morrígan 版本快照 · 打印交付。</p>
+<p class="disclaimer">本手册仅供授权执行人善后参考，不构成法律文件；紧急取用须经等待期或主人确认。敏感口令请放在密码管理器，此处只保留线索。</p>
 <p class="footer-mark">电子继承 · 仅执行人持有 · 请勿转发群聊或公开渠道 · einherit.cn</p>
-</body></html>"""
+</div></body></html>"""
 
 
 def icu_export_html(user_id: int = 1) -> str:
