@@ -46,6 +46,7 @@ function show(id) {
   window.scrollTo({ top: 0, behavior: "smooth" });
   const loaders = {
     home: refreshHome,
+    inventory: refreshInventory,
     brain: refreshBrain,
     authvideo: refreshAuthVideo,
     checkin: refreshCheckin,
@@ -61,6 +62,8 @@ function show(id) {
     icu: refreshIcu,
     aftercare: refreshAftercare,
     executor: refreshExecutor,
+    settings: refreshSettings,
+    appAbout: refreshAppAbout,
   };
   if (loaders[id]) loaders[id]();
 }
@@ -119,10 +122,32 @@ async function doQuickCheckin() {
   if ($("#checkin").classList.contains("active")) refreshCheckin();
 }
 
+function syncExportMeta(hand) {
+  const n = hand.item_count != null ? hand.item_count : (hand.todos || []).length;
+  const when = hand.generated_at_iso || "";
+  const text = when
+    ? `生成于 ${when} · ${n} 条交割待办，可打开打印或转发。`
+    : `${n} 条交割待办，可打开打印或转发。`;
+  ["exportMeta", "legacyExportMeta"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  });
+  const exportUrl = API_BASE.replace(/\/$/, "") + "/export/handover.html";
+  ["exportHandLink", "legacyExportLink", "invExportLink"].forEach((id) => {
+    const a = document.getElementById(id);
+    if (a) a.setAttribute("href", exportUrl);
+  });
+}
+
 async function refreshHome() {
   try {
     const { user } = await api("/api/me");
-    const [co, hand] = await Promise.all([api("/api/company"), api("/api/handover")]);
+    const [co, hand, assets, heirs] = await Promise.all([
+      api("/api/company"),
+      api("/api/handover"),
+      api("/api/assets").catch(() => ({ items: [] })),
+      api("/api/beneficiaries").catch(() => ({ items: [] })),
+    ]);
     const pill = $("#memberPill");
     if (user.is_member) {
       pill.className = "pill member";
@@ -137,23 +162,132 @@ async function refreshHome() {
     $("#todayTitle").textContent = clarity.title;
     $("#todayDetail").textContent = clarity.detail;
     const btn = $("#todayCheckinBtn");
-    btn.textContent = clarity.cta;
+    btn.textContent = clarity.cta.includes("我已安全") ? "我已安全" : clarity.cta;
     btn.className = clarity.highlightCta ? "btn sm" : "btn ghost sm";
     btn.onclick = () => doQuickCheckin().catch((e) => toast(e.message));
 
-    const hp = hand.progress || {};
-    const handBit = `交割类型 ${hp.filled_types || 0}/${hp.total_types || 4}`;
-    const gapBit =
-      (co.gaps || []).length > 0
-        ? ` · 还差 ${co.gaps.map((g) => g.short).join("、")}`
-        : "";
+    const pct = co.progress?.pct ?? 0;
+    const filled = co.progress?.filled ?? 0;
+    const progressPct = $("#progressPct");
+    if (progressPct) progressPct.textContent = `${pct}%`;
+    const bar = $("#progressBarFill");
+    if (bar) bar.style.width = `${pct}%`;
+    const assetN = (assets.items || []).length;
+    const handN = hand.item_count != null ? hand.item_count : (hand.todos || []).length;
+    const heirN = (heirs.items || []).length;
     $("#homeHint").textContent =
-      `einherit.cn · 盘点 ${co.progress.pct}%（${co.progress.filled}/5）· ${handBit}${gapBit}`;
+      `备忘 ${assetN} · 交割待办 ${handN} · 执行人 ${heirN} · 五部门 ${filled}/5`;
+    syncExportMeta(hand);
   } catch (e) {
     $("#homeHint").textContent = "服务未就绪：" + e.message;
     $("#todayTitle").textContent = "报备状态暂不可用";
     $("#todayDetail").textContent = e.message;
   }
+}
+
+async function refreshInventory() {
+  const box = $("#inventorySummary");
+  if (!box) return;
+  try {
+    const [assets, legacy, hand] = await Promise.all([
+      api("/api/assets"),
+      api("/api/legacy"),
+      api("/api/handover"),
+    ]);
+    const aN = (assets.items || []).length;
+    const lN = (legacy.items || []).length;
+    box.innerHTML = `备忘 ${aN} 条 · 交割待办 ${lN} 条。写好后可随时导出手册。`;
+    syncExportMeta(hand);
+  } catch (e) {
+    box.textContent = e.message;
+  }
+}
+
+async function fillDemoData() {
+  const assets = [
+    { platform: "微信", account_hint: "尾号演示", summary: "日常通讯线索", dispose_note: "销毁", tag: "账号", dept: "admin" },
+    { platform: "iPhone", account_hint: "本机", summary: "设备归属演示", dispose_note: "转赠", tag: "设备", dept: "admin" },
+    { platform: "某云盘", account_hint: "工作备份", summary: "相册与文档线索", dispose_note: "变现", tag: "虚拟资产", dept: "ip" },
+  ];
+  const legacies = [
+    {
+      title: "演示平板",
+      category: "电子设备",
+      action: "销毁数据后转赠",
+      beneficiary: "演示执行人",
+      notes: "先清除照片与聊天，再交亲属保管",
+      dept: "admin",
+      factory_reset: true,
+      clear_photos: true,
+      clear_chats: true,
+    },
+    {
+      title: "演示社交账号",
+      category: "社交账号",
+      action: "销毁",
+      beneficiary: "演示执行人",
+      notes: "交割待办：按平台流程注销，不公开告别",
+      dept: "ip",
+    },
+  ];
+  for (const a of assets) {
+    await api("/api/assets", { method: "POST", body: JSON.stringify(a) });
+  }
+  for (const l of legacies) {
+    await api("/api/legacy", { method: "POST", body: JSON.stringify(l) });
+  }
+  await api("/api/beneficiaries", {
+    method: "POST",
+    body: JSON.stringify({
+      name: "演示执行人",
+      role: "executor",
+      relation: "家人",
+      contact: "演示联系方式",
+      note: "闲鱼验证演示用执行人",
+      passphrase_hint: "生日后四位",
+    }),
+  });
+  toast("演示数据已就绪：3 备忘 · 2 交割 · 1 执行人");
+  refreshHome();
+  if ($("#inventory")?.classList.contains("active")) refreshInventory();
+}
+
+async function refreshSettings() {
+  const box = $("#settingsBox");
+  if (!box) return;
+  box.innerHTML = `
+    <div class="card">
+      <h3>闲鱼验证版</h3>
+      <p class="muted">主路径：今日报备 · 盘点进度 · 写清单 · 导出手册。次要模块在首页「更多」。完整历史壳见 index-full.html。</p>
+      <button class="btn block" type="button" id="settingsFillDemo">一键填充演示数据</button>
+    </div>
+    <div class="card calm-note">
+      <button class="btn ghost" data-go="about" type="button">隐私与边界</button>
+      <button class="btn ghost" data-go="appAbout" type="button">关于与自检</button>
+      <a class="btn ghost" href="index-full.html">打开完整历史壳</a>
+    </div>`;
+  const btn = $("#settingsFillDemo");
+  if (btn) btn.onclick = () => fillDemoData().catch((e) => toast(e.message));
+}
+
+async function refreshAppAbout() {
+  const btn = $("#aboutHealthBtn");
+  if (!btn || btn.dataset.bound) return;
+  btn.dataset.bound = "1";
+  btn.onclick = async () => {
+    try {
+      const h = await api("/api/health");
+      $("#aboutAppVer").textContent = h.version || "—";
+      $("#aboutSrvVer").textContent = h.server_version || "—";
+      $("#aboutHealthResult").textContent = `就绪 · ${h.app || "电子继承"} · ${
+        h.domain || "einherit.cn"
+      } · ${h.server_version || ""}`;
+      toast("服务就绪");
+    } catch (e) {
+      $("#aboutHealthResult").textContent = e.message;
+      toast(e.message);
+    }
+  };
 }
 
 let _mindmapCache = null;
@@ -378,7 +512,7 @@ async function refreshCheckin() {
       <h3>报备频率 / 冷静期 / 执行人</h3>
       <label class="field">间隔（小时）<input type="number" id="intervalHours" value="${user.checkin_interval_hours}" min="1"/></label>
       <label class="field">冷静期（小时）<input type="number" id="graceHours" value="${user.grace_hours || 72}" min="0"/></label>
-      <label class="field">遗产执行人<input id="executorName" value="${user.executor_name || ""}" placeholder="董事会指定 CEO"/></label>
+      <label class="field">交割执行人<input id="executorName" value="${user.executor_name || ""}" placeholder="董事会指定执行人"/></label>
       <button class="btn ghost" id="saveInterval">保存</button>
       <h3 style="margin-top:16px">备用联系人</h3>
       ${contactHint}
@@ -522,7 +656,7 @@ async function refreshCompany() {
   box.innerHTML = `
     <div class="card">
       <h3>${data.slogan}</h3>
-      <p class="muted">把自己当成无限责任公司运营，降低对死亡话题的抗拒。</p>
+      <p class="muted">用个人公司化语言，慢慢盘点数字家底。</p>
       <div class="progress-bar"><i style="width:${data.progress.pct}%"></i></div>
       <div class="muted">进度 ${data.progress.filled}/5 部门已有内容（交割 ${data.depts.reduce((s,d)=>s+d.legacy_count,0)} · 备忘 ${data.depts.reduce((s,d)=>s+d.asset_count,0)}）</div>
       ${gapHtml}
@@ -1087,7 +1221,7 @@ async function refreshAftercare() {
     checks[2].ok = !!top.has_plan;
   }
   const nextStep = av.ready
-    ? "三勾已齐，可以提交善后工单。"
+    ? "三勾已齐，可以提交协助工单。"
     : `下一步：补齐「${checks.filter((c) => !c.ok).map((c) => c.label).join("、") || "授权视频"}」后再提交。`;
   const gateBox = $("#acAuthGate");
   if (gateBox) {
@@ -1136,7 +1270,7 @@ async function refreshAftercare() {
     </div>`
         )
         .join("")
-    : `<div class="empty">暂无善后工单</div>`;
+    : `<div class="empty">暂无协助工单</div>`;
 }
 
 async function refreshExecutor() {
@@ -1163,7 +1297,7 @@ async function refreshAuthVideo() {
     .map((s) => `<li><b>${s.title}</b><div class="muted">${s.hint}</div></li>`)
     .join("");
   $("#avStatus").textContent = st.ready
-    ? "✅ 授权视频已通过门槛，可去提交善后工单"
+    ? "✅ 授权视频已通过门槛，可去提交协助工单"
     : st.gate || "请上传含三段内容的视频";
   $("#avList").innerHTML = (st.items || []).length
     ? st.items
@@ -1238,7 +1372,7 @@ $("#acAdd").onclick = async () => {
         notes: $("#acNotes").value,
       }),
     });
-    toast("善后工单已提交");
+    toast("协助工单已提交");
     $("#acTitle").value = "";
     refreshAftercare();
   } catch (e) {
@@ -1336,4 +1470,88 @@ $("#brainReset").onclick = async () => {
   }
 };
 
+const fillDemoBtn = $("#fillDemoBtn");
+if (fillDemoBtn) {
+  fillDemoBtn.onclick = () => fillDemoData().catch((e) => toast(e.message));
+}
+
+const invAsAdd = $("#invAsAdd");
+if (invAsAdd) {
+  invAsAdd.onclick = async () => {
+    try {
+      const dispose = ($("#invAsDispose") && $("#invAsDispose").value) || "";
+      if (!dispose) {
+        toast("请先选择处置意向");
+        return;
+      }
+      await api("/api/assets", {
+        method: "POST",
+        body: JSON.stringify({
+          platform: $("#invAsPlatform").value,
+          account_hint: $("#invAsHint").value,
+          summary: "清单入口录入",
+          dispose_note: dispose,
+          dept: "admin",
+        }),
+      });
+      $("#invAsPlatform").value = "";
+      $("#invAsHint").value = "";
+      $("#invAsDispose").value = "";
+      toast("备忘已保存");
+      refreshInventory();
+    } catch (e) {
+      toast(e.message);
+    }
+  };
+}
+
+const invLgAdd = $("#invLgAdd");
+if (invLgAdd) {
+  invLgAdd.onclick = async () => {
+    try {
+      await api("/api/legacy", {
+        method: "POST",
+        body: JSON.stringify({
+          title: $("#invLgTitle").value,
+          category: "其他",
+          action: $("#invLgAction").value,
+          beneficiary: $("#invLgBene").value,
+          notes: $("#invLgNotes").value,
+          dept: "admin",
+        }),
+      });
+      $("#invLgTitle").value = "";
+      $("#invLgBene").value = "";
+      $("#invLgNotes").value = "";
+      toast("交割待办已写入");
+      refreshInventory();
+    } catch (e) {
+      toast(e.message);
+    }
+  };
+}
+
+async function refreshEnvFooter() {
+  const badge = $("#envBadge");
+  const foot = $("#envFooter");
+  if (!badge) return;
+  try {
+    const h = await api("/api/health");
+    const host = location.hostname || "local";
+    const isLocal = host === "127.0.0.1" || host === "localhost";
+    badge.textContent = isLocal
+      ? `本地演示 · ${h.version || "0.5"} · ${h.domain || "einherit.cn"}`
+      : `在线 · ${h.version || "0.5"} · ${h.domain || "einherit.cn"}`;
+    if (foot) {
+      foot.classList.toggle("env-dev", isLocal);
+      foot.classList.toggle("env-prod", !isLocal);
+    }
+  } catch (e) {
+    badge.textContent = "服务未就绪";
+  }
+}
+
+/* 冻结说明：演示壳不再加载 round*.js；完整叠加见 index-full.html */
 refreshHome();
+refreshAppAbout();
+refreshEnvFooter();
