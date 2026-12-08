@@ -21380,3 +21380,15 @@ body.privacy-mode .privacy-hint { opacity: 0.85; }
 #inventory .card h3 {
   margin-top: 0;
 }
+
+/* === xianyu-mvp-phase2 price-trust 2026-12-08 === */
+.price-hero h3{margin:6px 0 8px;font-family:var(--font-serif);font-size:22px;font-weight:650;color:var(--sage-deep)}
+.price-eyebrow{margin:0;font-size:12px;letter-spacing:0.04em;color:var(--muted,#6b7280);text-transform:none}
+.price-list{margin:12px 0 16px;padding-left:1.15em;color:var(--text,#1c2430);font-size:14px;line-height:1.55}
+.price-list li{margin:0.45em 0}
+.price-secondary h3{margin-top:0;font-size:17px}
+.export-hint{margin:6px 0 0;font-size:13px}
+.travel-demo{margin-top:8px;border:1px solid rgba(60,80,70,0.12);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,0.55)}
+.travel-demo summary{cursor:pointer;font-weight:600;color:var(--sage-deep)}
+#aboutPrivacyBox .card{margin-bottom:12px}
+#memberBox .price-hero{background:linear-gradient(180deg,#f7fbf8 0
