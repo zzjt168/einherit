@@ -54,9 +54,28 @@ class Handler(BaseHTTPRequestHandler):
     def do_OPTIONS(self) -> None:  # noqa: N802
         self.send_response(204)
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Methods", "GET, HEAD, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
+
+    def do_HEAD(self) -> None:  # noqa: N802
+        """Uptime / CDN probes use HEAD; BaseHTTPRequestHandler defaults to 501."""
+        parsed = urlparse(self.path)
+        path = parsed.path
+        if path.startswith("/api/") or path in ("/", "") or path.startswith("/export/"):
+            self.send_response(200)
+            ctype = (
+                "application/json; charset=utf-8"
+                if path.startswith("/api/")
+                else "text/html; charset=utf-8"
+            )
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", "0")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            return
+        self.send_error(404, "Not Found")
 
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
@@ -74,6 +93,8 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/export/icu.html", "/export/icu"):
             html = db.icu_export_html(1).encode("utf-8")
             self._send(200, html, "text/html; charset=utf-8")
+            return
+
         if path == "/export/pack.json":
             pack = db.export_data_pack(1)
             code, body, ctype = json_bytes(pack)
@@ -197,7 +218,7 @@ class Handler(BaseHTTPRequestHandler):
                     "app": "电子继承 App",
                     "brand_en": "E-Inherit",
                     "domain": "einherit.cn",
-                    "version": "0.5.0",
+                    "version": "0.5.1",
                     "server_version": self.server_version,
                 }
             elif path == "/api/me":
