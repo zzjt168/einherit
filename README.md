@@ -1,5 +1,7 @@
 # 电子继承 App
 
+本项目所有产出严格遵循个人数字大脑全局规则（见 [DIGITAL_BRAIN_RULES.md](DIGITAL_BRAIN_RULES.md)）。
+
 > Mac 工作目录（对标泽众）：`/Users/admin/ai-hq/电子继承`  
 > 泽众人效 / ZZERP：`/Users/admin/ai-hq/泽众人效管理系统`  
 > 域名：**https://einherit.cn**（网页端正式入口）· 英文：E-Inherit  
