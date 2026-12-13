@@ -36,17 +36,25 @@ function toast(msg) {
   toast._timer = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
+const SLIM = document.body.classList.contains("slim");
+const TABS = ["home", "inventory", "disposal", "checkin", "more"];
+const TAB_OF = { assets: "inventory", legacy: "disposal", export: "home", member: "home", handover: "home" };
+
 function show(id) {
   $$(".panel").forEach((p) => p.classList.remove("active"));
   const panel = document.getElementById(id);
   if (panel) panel.classList.add("active");
+  const tab = TAB_OF[id] || (SLIM && !TABS.includes(id) ? "more" : id);
   $$(".tabbar button").forEach((b) => {
-    b.classList.toggle("active", b.dataset.go === id);
+    b.classList.toggle("active", b.dataset.go === tab);
   });
+  if (SLIM) document.body.dataset.panel = id;
   window.scrollTo({ top: 0, behavior: "smooth" });
   const loaders = {
     home: refreshHome,
     inventory: refreshInventory,
+    disposal: refreshDisposal,
+    export: refreshExport,
     brain: refreshBrain,
     authvideo: refreshAuthVideo,
     checkin: refreshCheckin,
@@ -228,6 +236,16 @@ function bindOfflineExportButtons() {
   });
 }
 
+function setText(id, text) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+
+function recentRows(items, mapper, emptyText) {
+  const rows = (items || []).slice(0, 5).map(mapper).join("");
+  return rows || `<p class="muted group-empty">${emptyText}</p>`;
+}
+
 async function refreshHome() {
   try {
     const { user } = await api("/api/me");
@@ -252,7 +270,8 @@ async function refreshHome() {
     $("#todayDetail").textContent = clarity.detail;
     const btn = $("#todayCheckinBtn");
     btn.textContent = clarity.cta.includes("我已安全") ? "我已安全" : clarity.cta;
-    btn.className = clarity.highlightCta ? "btn sm" : "btn ghost sm";
+    if (SLIM) btn.className = clarity.highlightCta ? "btn block cta" : "btn block cta quiet";
+    else btn.className = clarity.highlightCta ? "btn sm" : "btn ghost sm";
     btn.onclick = () => doQuickCheckin().catch((e) => toast(e.message));
 
     const pct = co.progress?.pct ?? 0;
@@ -267,6 +286,9 @@ async function refreshHome() {
     $("#homeHint").textContent =
       `备忘 ${assetN} · 交割待办 ${handN} · 执行人 ${heirN} · 五部门 ${filled}/5`;
     syncExportMeta(hand);
+    setText("tileInvSub", assetN ? `${assetN} 条备忘` : "记一条备忘线索");
+    setText("tileDisSub", handN ? `${handN} 条待办` : "写一条交割待办");
+    setText("tileExpSub", handN ? `${handN} 条 · 可离线打开` : "带走离线手册");
   } catch (e) {
     $("#homeHint").textContent = "服务未就绪：" + e.message;
     $("#todayTitle").textContent = "报备状态暂不可用";
@@ -285,10 +307,54 @@ async function refreshInventory() {
     ]);
     const aN = (assets.items || []).length;
     const lN = (legacy.items || []).length;
-    box.innerHTML = `备忘 ${aN} 条 · 交割待办 ${lN} 条。写好后可随时导出手册。`;
+    box.innerHTML = SLIM ? "" : `备忘 ${aN} 条 · 交割待办 ${lN} 条。写好后可随时导出手册。`;
+    setText("invCount", aN ? `共 ${aN} 条` : "");
+    const rec = $("#invRecent");
+    if (rec) {
+      rec.innerHTML = recentRows(
+        [...(assets.items || [])].reverse(),
+        (it) =>
+          `<div class="row-item"><div class="ri-main"><strong>${esc(it.platform)}</strong><span class="muted">${esc(
+            it.account_hint || it.summary || "—"
+          )}</span></div><span class="tag ${actionClass(it.dispose_note)}">${esc(
+            String(it.dispose_note || "待定").split(" · ")[0]
+          )}</span></div>`,
+        "还没有备忘。从上面写第一条。"
+      );
+    }
     syncExportMeta(hand);
   } catch (e) {
     box.textContent = e.message;
+  }
+}
+
+async function refreshDisposal() {
+  try {
+    const { items } = await api("/api/legacy");
+    const n = (items || []).length;
+    setText("disCount", n ? `共 ${n} 条` : "");
+    const rec = $("#disRecent");
+    if (rec) {
+      rec.innerHTML = recentRows(
+        [...(items || [])].reverse(),
+        (it) =>
+          `<div class="row-item"><div class="ri-main"><strong>${esc(it.title)}</strong><span class="muted">${esc(
+            it.beneficiary ? "接收人：" + it.beneficiary : it.category || "—"
+          )}</span></div><span class="tag ${actionClass(it.action)}">${esc(it.action)}</span></div>`,
+        "还没有待办。从上面写第一条。"
+      );
+    }
+  } catch (e) {
+    const rec = $("#disRecent");
+    if (rec) rec.innerHTML = `<p class="muted group-empty">${esc(e.message)}</p>`;
+  }
+}
+
+async function refreshExport() {
+  try {
+    syncExportMeta(await api("/api/handover"));
+  } catch (e) {
+    setText("exportMeta", e.message);
   }
 }
 
@@ -339,6 +405,7 @@ async function fillDemoData() {
   toast("演示数据已就绪：3 备忘 · 2 交割 · 1 执行人");
   refreshHome();
   if ($("#inventory")?.classList.contains("active")) refreshInventory();
+  if ($("#disposal")?.classList.contains("active")) refreshDisposal();
 }
 
 async function refreshSettings() {
@@ -583,7 +650,51 @@ async function refreshCheckin() {
     )
     .join("");
 
-  box.innerHTML = `
+  box.innerHTML = SLIM
+    ? `
+    ${statusHtml}
+    <button class="btn block cta" id="doCheckin">我已安全 · 完成报备</button>
+    <p class="muted center">漏报先进入冷静期；之后才会先联系您本人，再按序联系备用联系人。</p>
+    ${contactHint}
+    <details class="fold">
+      <summary>报备频率 · 冷静期 · 备用联系人</summary>
+      <div class="fold-body">
+        <label class="field">间隔（小时）<input type="number" id="intervalHours" value="${user.checkin_interval_hours}" min="1"/></label>
+        <label class="field">冷静期（小时）<input type="number" id="graceHours" value="${user.grace_hours || 72}" min="0"/></label>
+        <label class="field">交割执行人<input id="executorName" value="${user.executor_name || ""}" placeholder="董事会指定执行人"/></label>
+        <button class="btn ghost block" id="saveInterval">保存</button>
+        <div class="section-label">备用联系人</div>
+        <div id="bkList">${contactRows || ""}</div>
+        <div class="item">
+          <label class="field">新增姓名<input id="bkNameNew" placeholder="姓名"/></label>
+          <label class="field">关系<input id="bkRelNew" placeholder="如：配偶" value="备用"/></label>
+          <label class="field">电话<input id="bkPhoneNew" placeholder="手机号"/></label>
+        </div>
+        <button class="btn ghost block" id="saveBackup">保存备用联系人</button>
+      </div>
+    </details>
+    <details class="fold">
+      <summary>外呼记录</summary>
+      <div class="fold-body list">${
+        (calls || []).length
+          ? calls
+              .map(
+                (c) =>
+                  `<div class="item"><span class="tag">${c.result}</span><strong>${c.target}</strong><div class="muted">${c.note}<br/>${fmtTime(c.created_at)}</div></div>`
+              )
+              .join("")
+          : "<p class='muted'>暂无外呼记录</p>"
+      }</div>
+    </details>
+    <details class="fold">
+      <summary>演示操作（不影响真实通知）</summary>
+      <div class="fold-body">
+        <button class="btn ghost block" id="forceOverdue">演示：制造逾期</button>
+        <button class="btn ghost block" id="escOk">演示：本人接通</button>
+        <button class="btn ghost block" id="escFail">演示：本人未接通</button>
+      </div>
+    </details>`
+    : `
     ${statusHtml}
     <div class="card">
       <h3>一键报备</h3>
@@ -626,7 +737,6 @@ async function refreshCheckin() {
           : "<p class='muted'>暂无外呼记录</p>"
       }</div>
     </div>`;
-
   $("#doCheckin").onclick = async () => {
     try {
       await doQuickCheckin();
@@ -1136,7 +1246,56 @@ async function refreshMed(q = "", country = "") {
 
 async function refreshMember() {
   const { user, ledger } = await api("/api/me");
-  $("#memberBox").innerHTML = `
+  $("#memberBox").innerHTML = SLIM
+    ? `
+    <div class="card price-hero">
+      <p class="price-eyebrow">闲鱼验证期 · 预售价（仅展示说明，未接支付）</p>
+      <div class="price-steps">
+        <div class="price-step on">
+          <span class="ps-no">第 1 步</span>
+          <b>¥49</b>
+          <small>定金 · 先看演示</small>
+        </div>
+        <span class="price-arrow" aria-hidden="true">→</span>
+        <div class="price-step">
+          <span class="ps-no">第 2 步</span>
+          <b>¥99</b>
+          <small>买断 · 定金可抵</small>
+        </div>
+      </div>
+      <p class="muted">不满意演示、觉得不适合，定金按约定原路退。</p>
+      <ul class="price-list">
+        <li><strong>包含</strong>：Web 版使用权说明 · 一次线上演示答疑 · 正式版同权升级（以成交约定为准）</li>
+        <li><strong>不含</strong>：强制差旅预存 · 医旅中介大礼包 · 人工值守上门</li>
+        <li><strong>交付物</strong>：数字家底清单 · 温和报备说明 · 可离线转发的交割手册</li>
+      </ul>
+      <button class="btn block cta" id="presaleExplain" type="button">了解预售（演示 · 未接支付）</button>
+    </div>
+    <details class="fold price-secondary">
+      <summary>旗舰档（次要选项）· ¥365 / 年</summary>
+      <div class="fold-body">
+        <p class="muted">一天约一块钱的完整年费档，保留为可选旗舰，不再作为验证期主推。演示环境可本地标记开通，便于点通流程。</p>
+        <div class="stat">
+          <div class="box"><span class="muted">状态</span><b>${user.is_member ? "已开通（演示）" : "未开通"}</b></div>
+          <div class="box"><span class="muted">有效期</span><b>${user.member_until_iso || "—"}</b></div>
+        </div>
+        <button class="btn ghost block" id="payMember" type="button">${user.is_member ? "演示续费旗舰档" : "演示开通旗舰档"}</button>
+        <button class="btn ghost block" id="lapseMember" type="button">演示：断缴</button>
+        <p class="muted"><strong>年费档 ¥68–¥128 / 年</strong>：规划中的订阅进阶（短信报备通知、多执行人、高级导出与云备份），验证期暂不开放购买。</p>
+      </div>
+    </details>
+    <details class="fold">
+      <summary>账单流水（演示）</summary>
+      <div class="fold-body list">${
+        ledger
+          .map(
+            (l) =>
+              `<div class="item"><span class="tag">${l.kind}</span><strong>${l.note || l.kind}</strong><div class="muted">${fmtMoney(l.amount)} · ${fmtTime(l.created_at)}</div></div>`
+          )
+          .join("") || "<p class='muted'>暂无</p>"
+      }</div>
+    </details>`
+    : `
     <div class="card price-hero">
       <p class="price-eyebrow">闲鱼验证期 · 预售价（仅展示说明，未接支付）</p>
       <h3>¥49 定金 · 可抵 ¥99 买断</h3>
@@ -1647,6 +1806,29 @@ if (fillDemoBtn) {
 }
 bindOfflineExportButtons();
 
+function syncSeg(segId, val) {
+  const seg = document.getElementById(segId);
+  if (!seg) return;
+  $$("button", seg).forEach((b) => {
+    const on = b.dataset.val === val;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-checked", on ? "true" : "false");
+  });
+}
+
+[["invAsSeg", "invAsDispose"], ["invLgSeg", "invLgAction"]].forEach(([segId, inputId]) => {
+  const seg = document.getElementById(segId);
+  const input = document.getElementById(inputId);
+  if (!seg || !input) return;
+  seg.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-val]");
+    if (!b) return;
+    input.value = b.dataset.val;
+    syncSeg(segId, b.dataset.val);
+  });
+  syncSeg(segId, input.value);
+});
+
 const invAsAdd = $("#invAsAdd");
 if (invAsAdd) {
   invAsAdd.onclick = async () => {
@@ -1669,6 +1851,7 @@ if (invAsAdd) {
       $("#invAsPlatform").value = "";
       $("#invAsHint").value = "";
       $("#invAsDispose").value = "";
+      syncSeg("invAsSeg", "");
       toast("备忘已保存");
       refreshInventory();
     } catch (e) {
@@ -1697,6 +1880,7 @@ if (invLgAdd) {
       $("#invLgNotes").value = "";
       toast("交割待办已写入");
       refreshInventory();
+      refreshDisposal();
     } catch (e) {
       toast(e.message);
     }
