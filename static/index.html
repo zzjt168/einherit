@@ -7,167 +7,194 @@
   </script>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <meta name="theme-color" content="#5B7F6E"/>
+  <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)"/>
+  <meta name="theme-color" content="#1B2027" media="(prefers-color-scheme: dark)"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-title" content="电子继承"/>
   <meta name="description" content="电子继承 App E-Inherit · einherit.cn · 个人公司化生命资产盘点与交割手册"/>
   <title>电子继承 App · E-Inherit</title>
   <link rel="icon" href="favicon.svg"/>
-  <link rel="stylesheet" href="app.css?v=20261208mvp3"/>
+  <link rel="stylesheet" href="app.css?v=20261213slim4"/>
   <link rel="manifest" href="manifest.webmanifest"/>
 </head>
-<body>
+<body class="slim" data-panel="home">
 <div class="app" id="app">
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark">继</div>
       <div class="brand-text">
         <strong>电子继承</strong>
-        <span>E-Inherit · einherit.cn</span>
+        <span>E-Inherit</span>
       </div>
     </div>
     <div class="topbar-actions">
-      <button class="btn ghost sm" type="button" data-go="settings" title="设置">设置</button>
-      <div id="memberPill" class="pill guest">未开通会员</div>
+      <button id="memberPill" class="pill guest" type="button" data-go="member">未开通会员</button>
     </div>
   </header>
 
   <section class="panel active" id="home">
-    <div class="hero">
+    <div class="page-head">
       <h1>入口有温度，交割要冷静。</h1>
-      <p>数字家底盘点 · 温和报个平安 · 给信任的人一份冷清晰交割待办。</p>
     </div>
 
     <div class="today-checkin" id="todayCheckin" aria-live="polite">
-      <div class="today-checkin-body">
-        <div class="today-label">今日报备</div>
-        <div class="today-title" id="todayTitle">加载中…</div>
-        <p class="today-detail" id="todayDetail"></p>
-      </div>
-      <div class="today-actions">
-        <button class="btn sm" type="button" id="todayCheckinBtn">我已安全</button>
-        <button class="btn ghost sm" type="button" data-go="checkin">详情</button>
-      </div>
+      <div class="today-label">今日报备</div>
+      <div class="today-title" id="todayTitle">加载中…</div>
+      <p class="today-detail" id="todayDetail"></p>
+      <button class="btn block cta" type="button" id="todayCheckinBtn">我已安全</button>
     </div>
 
-    <div class="card home-progress" id="homeProgressCard">
+    <div class="home-progress" id="homeProgressCard">
       <div class="home-progress-head">
-        <div>
-          <div class="today-label">盘点进度</div>
-          <h3 id="progressTitle">生命资产盘点</h3>
-        </div>
+        <span class="section-label">盘点进度</span>
         <strong class="home-progress-pct" id="progressPct">—</strong>
       </div>
       <div class="progress-bar"><i id="progressBarFill" style="width:0%"></i></div>
       <p class="muted" id="homeHint">加载中…</p>
     </div>
 
-    <div class="home-main-actions">
-      <button class="btn block home-cta" type="button" data-go="inventory" id="goInventoryBtn">去写清单</button>
-      <p class="muted home-cta-sub">备忘线索与交割安排，一个入口慢慢写完。</p>
-    </div>
-
-    <div class="card export-strip" id="exportStrip">
-      <h3>导出手册</h3>
-      <p class="muted" id="exportMeta">加载生成时间与条目数…</p>
-      <p class="muted export-hint">单文件离线可打开；可用浏览器「保存 / 打印 / 转发」。不含明文密码。</p>
-      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
-        <a class="btn" id="exportHandLink" href="/export/handover.html" target="_blank" rel="noopener">打开交割待办</a>
-        <button class="btn ghost" type="button" id="exportOfflineBtn">保存单文件</button>
-        <button class="btn ghost" data-go="handover" type="button">手册详情</button>
-      </div>
-    </div>
-
-    <div class="card demo-fill-card" id="demoFillCard">
-      <h3>演示数据</h3>
-      <p class="muted">一键填充 3 条资产、2 条交割、1 位执行人，方便 30 秒演示导出。</p>
-      <button class="btn ghost block" type="button" id="fillDemoBtn">一键填充演示数据</button>
-    </div>
-
-    <div class="hubs">
-      <article class="hub hub-more" data-hub="more">
-        <button class="hub-toggle" type="button" aria-expanded="false">
-          <div class="hub-ico svc">多</div>
-          <div>
-            <h2>更多</h2>
-            <p>大脑图谱 · 七宗罪 · 医旅 · 上门服务 · 加盟 · 公司化等</p>
-          </div>
-          <span class="hub-chevron">▸</span>
-        </button>
-        <div class="hub-links">
-          <button class="tile" data-go="brain" type="button"><div class="ico">图</div><h3>大脑图谱</h3><p>总导航关系图</p></button>
-          <button class="tile" data-go="company" type="button"><div class="ico">司</div><h3>公司化五部门</h3><p>可选盘点骨架</p></button>
-          <button class="tile" data-go="guard" type="button"><div class="ico">护</div><h3>七宗罪自保</h3><p>可选生活模板</p></button>
-          <button class="tile" data-go="med" type="button"><div class="ico">醫</div><h3>医旅医院</h3><p>需求时可查阅</p></button>
-          <button class="tile" data-go="travel" type="button"><div class="ico">旅</div><h3>上门服务说明</h3><p>履约金场景另议</p></button>
-          <button class="tile" data-go="executor" type="button"><div class="ico">盟</div><h3>执行人加盟</h3><p>区域意向收集</p></button>
-          <button class="tile" data-go="icu" type="button"><div class="ico">急</div><h3>急症前清册</h3><p>入院前冷静清单</p></button>
-          <button class="tile" data-go="aftercare" type="button"><div class="ico">办</div><h3>协助工单</h3><p>须先交授权说明</p></button>
-          <button class="tile" data-go="heirs" type="button"><div class="ico">人</div><h3>受益人</h3><p>紧急取用与名册</p></button>
-          <button class="tile" data-go="authvideo" type="button"><div class="ico">视</div><h3>授权说明视频</h3><p>执行前置留证</p></button>
-          <button class="tile gold" data-go="member" type="button"><div class="ico">¥</div><h3>会员中心</h3><p>预售价与档位说明</p></button>
-          <button class="tile" data-go="assets" type="button"><div class="ico">备</div><h3>资产备忘（完整）</h3><p>单独备忘列表</p></button>
-          <button class="tile" data-go="legacy" type="button"><div class="ico">交</div><h3>交割安排（完整）</h3><p>单独交割列表</p></button>
-          <button class="tile" data-go="about" type="button"><div class="ico">界</div><h3>隐私说明</h3><p>线索 · 授权 · 可删</p></button>
-          <button class="tile" data-go="appAbout" type="button"><div class="ico">关</div><h3>关于与自检</h3><p>版本 · 健康检查</p></button>
-          <a class="tile" href="index-full.html" style="text-decoration:none;color:inherit"><div class="ico">全</div><h3>完整历史壳</h3><p>加载全部 round 叠加层</p></a>
-        </div>
-      </article>
-    </div>
+    <nav class="tile-grid" aria-label="主要功能">
+      <button class="big-tile" type="button" data-go="inventory">
+        <span class="bt-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M7 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M8 12h8M8 16h5"/></svg></span>
+        <strong>盘点</strong>
+        <small id="tileInvSub">记一条备忘线索</small>
+      </button>
+      <button class="big-tile" type="button" data-go="disposal">
+        <span class="bt-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></svg></span>
+        <strong>处置</strong>
+        <small id="tileDisSub">写一条交割待办</small>
+      </button>
+      <button class="big-tile" type="button" data-go="export">
+        <span class="bt-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
+        <strong>导出</strong>
+        <small id="tileExpSub">带走离线手册</small>
+      </button>
+      <button class="big-tile gold" type="button" data-go="member">
+        <span class="bt-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>
+        <strong>会员</strong>
+        <small>¥49 → ¥99</small>
+      </button>
+    </nav>
 
     <div class="onboard" id="onboardGuide" hidden></div>
   </section>
 
   <section class="panel" id="inventory">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>写清单</h2></div>
-    <div class="card">
-      <h3>数字家底 · 合一入口</h3>
-      <p class="muted">先记线索，再写交割待办。不必一次写完，也不必存明文密码。</p>
+    <div class="page-head">
+      <h2>盘点</h2>
+      <p class="lead">先记线索，不必存密码。写一条就算数。</p>
     </div>
     <div class="card">
-      <h3>① 记一条资产备忘</h3>
-      <label class="field">平台 / 设备<input id="invAsPlatform" placeholder="例如：微信 / iPhone"/></label>
-      <label class="field">线索提示<input id="invAsHint" placeholder="如：尾号后四位，勿写完整密码"/></label>
-      <label class="field">处置意向
-        <select id="invAsDispose">
-          <option value="">请选择</option>
-          <option>销毁</option>
-          <option>转赠</option>
-          <option>变现</option>
-        </select>
-      </label>
-      <button class="btn block" type="button" id="invAsAdd">保存备忘</button>
-    </div>
-    <div class="card">
-      <h3>② 写一条交割待办</h3>
-      <label class="field">名称<input id="invLgTitle" placeholder="例如：平板 / 某云盘"/></label>
-      <label class="field">处置方式
-        <select id="invLgAction">
-          <option>销毁</option>
-          <option>销售变现</option>
-          <option>销毁数据后转赠</option>
-          <option>清除密码/照片</option>
-        </select>
-      </label>
-      <label class="field">执行人 / 接收人<input id="invLgBene" placeholder="谁来执行或接收"/></label>
-      <label class="field">备注<textarea id="invLgNotes" rows="2" placeholder="是否出厂、是否清照片/聊天等"></textarea></label>
-      <button class="btn block" type="button" id="invLgAdd">写入交割待办</button>
-    </div>
-    <div class="card">
-      <h3>当前清单摘要</h3>
-      <div id="inventorySummary" class="muted">加载中…</div>
-      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
-        <button class="btn ghost" type="button" data-go="assets">完整备忘</button>
-        <button class="btn ghost" type="button" data-go="legacy">完整交割</button>
-        <a class="btn" id="invExportLink" href="/export/handover.html" target="_blank" rel="noopener">导出手册</a>
-        <button class="btn ghost" type="button" id="invExportOfflineBtn">保存单文件</button>
+      <label class="field">平台 / 设备<input id="invAsPlatform" placeholder="例如：微信 / iPhone" autocomplete="off"/></label>
+      <label class="field">线索提示<input id="invAsHint" placeholder="如：尾号后四位，勿写完整密码" autocomplete="off"/></label>
+      <div class="field-label" id="invAsLabel">处置意向</div>
+      <div class="seg" id="invAsSeg" role="radiogroup" aria-labelledby="invAsLabel">
+        <button type="button" role="radio" aria-checked="false" data-val="销毁">销毁</button>
+        <button type="button" role="radio" aria-checked="false" data-val="转赠">转赠</button>
+        <button type="button" role="radio" aria-checked="false" data-val="变现">变现</button>
       </div>
+      <input type="hidden" id="invAsDispose" value=""/>
+    </div>
+    <div class="sticky-cta"><button class="btn block cta" type="button" id="invAsAdd">保存备忘</button></div>
+    <div class="section-head">
+      <h3>最近备忘</h3>
+      <span class="muted" id="invCount"></span>
+    </div>
+    <div class="group" id="invRecent"><p class="muted group-empty">加载中…</p></div>
+    <button class="btn ghost block" type="button" data-go="assets">全部备忘</button>
+    <p class="muted" id="inventorySummary"></p>
+  </section>
+
+  <section class="panel" id="disposal">
+    <div class="page-head">
+      <h2>处置</h2>
+      <p class="lead">写清怎么处理、交给谁。</p>
+    </div>
+    <div class="card">
+      <label class="field">名称<input id="invLgTitle" placeholder="例如：平板 / 某云盘" autocomplete="off"/></label>
+      <div class="field-label" id="invLgLabel">处置方式</div>
+      <div class="seg seg-2" id="invLgSeg" role="radiogroup" aria-labelledby="invLgLabel">
+        <button type="button" role="radio" aria-checked="true" data-val="销毁">销毁</button>
+        <button type="button" role="radio" aria-checked="false" data-val="销售变现">销售变现</button>
+        <button type="button" role="radio" aria-checked="false" data-val="销毁数据后转赠">销毁数据后转赠</button>
+        <button type="button" role="radio" aria-checked="false" data-val="清除密码/照片">清除密码/照片</button>
+      </div>
+      <input type="hidden" id="invLgAction" value="销毁"/>
+      <label class="field">执行人 / 接收人<input id="invLgBene" placeholder="谁来执行或接收" autocomplete="off"/></label>
+      <label class="field">备注<textarea id="invLgNotes" rows="2" placeholder="是否出厂、是否清照片/聊天等"></textarea></label>
+    </div>
+    <div class="sticky-cta"><button class="btn block cta" type="button" id="invLgAdd">写入交割待办</button></div>
+    <div class="section-head">
+      <h3>最近待办</h3>
+      <span class="muted" id="disCount"></span>
+    </div>
+    <div class="group" id="disRecent"><p class="muted group-empty">加载中…</p></div>
+    <button class="btn ghost block" type="button" data-go="legacy">全部交割（含分类与勾选项）</button>
+  </section>
+
+  <section class="panel" id="export">
+    <div class="page-head">
+      <h2>导出</h2>
+      <p class="lead">把交割手册带走，离线可开、可打印。</p>
+    </div>
+    <div class="card export-card">
+      <div class="section-label">当前手册</div>
+      <p class="muted" id="exportMeta">加载生成时间与条目数…</p>
+      <p class="muted export-hint">不含明文密码，仅转发给指定执行人。</p>
+    </div>
+    <div class="sticky-cta stack">
+      <a class="btn block cta" id="exportHandLink" href="/export/handover.html" target="_blank" rel="noopener">打开交割待办</a>
+      <button class="btn ghost block" type="button" id="exportOfflineBtn">保存单文件</button>
+    </div>
+    <button class="link-btn" type="button" data-go="handover">手册详情与版本快照</button>
+  </section>
+
+  <section class="panel" id="more">
+    <div class="page-head">
+      <h2>更多</h2>
+      <p class="lead">不常用的功能都收在这里。</p>
+    </div>
+    <div class="section-label">常用</div>
+    <div class="group menu-group">
+      <button class="menu-row" type="button" data-go="member"><span>会员中心</span><small>¥49 → ¥99</small></button>
+      <button class="menu-row" type="button" data-go="heirs"><span>受益人与紧急取用</span></button>
+      <button class="menu-row" type="button" data-go="assets"><span>全部备忘</span></button>
+      <button class="menu-row" type="button" data-go="legacy"><span>全部交割</span></button>
+      <button class="menu-row" type="button" data-go="handover"><span>交割手册详情</span></button>
+    </div>
+    <div class="section-label">可选模块</div>
+    <div class="group menu-group">
+      <button class="menu-row" type="button" data-go="brain"><span>大脑图谱</span><small>总导航关系图</small></button>
+      <button class="menu-row" type="button" data-go="company"><span>公司化五部门</span><small>可选盘点骨架</small></button>
+      <button class="menu-row" type="button" data-go="guard"><span>七宗罪自保</span><small>可选生活模板</small></button>
+      <button class="menu-row" type="button" data-go="icu"><span>急症前清册</span><small>入院前冷静清单</small></button>
+      <button class="menu-row" type="button" data-go="med"><span>医旅医院</span><small>需求时查阅</small></button>
+    </div>
+    <div class="section-label">服务</div>
+    <div class="group menu-group">
+      <button class="menu-row" type="button" data-go="aftercare"><span>协助工单</span><small>须先交授权说明</small></button>
+      <button class="menu-row" type="button" data-go="authvideo"><span>授权说明视频</span></button>
+      <button class="menu-row" type="button" data-go="travel"><span>上门服务说明</span><small>履约金另议</small></button>
+      <button class="menu-row" type="button" data-go="executor"><span>执行人加盟</span><small>区域意向收集</small></button>
+    </div>
+    <div class="section-label">说明与设置</div>
+    <div class="group menu-group">
+      <button class="menu-row" type="button" data-go="about"><span>隐私说明</span></button>
+      <button class="menu-row" type="button" data-go="appAbout"><span>关于与自检</span></button>
+      <button class="menu-row" type="button" data-go="settings"><span>设置</span></button>
+      <a class="menu-row" href="index-full.html"><span>完整历史壳</span><small>加载全部叠加层</small></a>
+    </div>
+    <div class="card demo-fill-card" id="demoFillCard">
+      <div class="section-label">演示数据</div>
+      <p class="muted">一键填充 3 条备忘、2 条交割、1 位执行人，30 秒演示导出。</p>
+      <button class="btn ghost block" type="button" id="fillDemoBtn">一键填充演示数据</button>
     </div>
   </section>
 
   <section class="panel" id="brain">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>大脑图谱</h2></div>
+    <div class="panel-head"><button class="back" data-go="more" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>大脑图谱</h2></div>
     <div class="brain-hub card">
       <div class="brain-pin-head">
         <div>
@@ -195,12 +222,12 @@
   </section>
 
   <section class="panel" id="checkin">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>生存报备</h2></div>
+    <div class="panel-head"><button class="back" data-go="home" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>生存报备</h2></div>
     <div id="checkinBox"></div>
   </section>
 
   <section class="panel" id="legacy">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>电子继承 · 交割</h2></div>
+    <div class="panel-head"><button class="back" data-go="disposal" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>电子继承 · 交割</h2></div>
     <div class="card export-strip">
       <h3>导出交割手册</h3>
       <p class="muted" id="legacyExportMeta">生成时间与条目数将显示在这里。</p>
@@ -285,12 +312,12 @@
   </section>
 
   <section class="panel" id="company">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>个人公司化</h2></div>
+    <div class="panel-head"><button class="back" data-go="more" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>个人公司化</h2></div>
     <div id="companyBox"></div>
   </section>
 
   <section class="panel" id="guard">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>自保建议</h2></div>
+    <div class="panel-head"><button class="back" data-go="more" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>自保建议</h2></div>
     <div class="card"><p class="muted">七宗罪按危害程度排序：色欲 → 暴食 → 贪婪 → 懒惰 → 暴怒 → 嫉妒 → 傲慢。勾选表示已纳入个人自保动作。</p></div>
     <div id="guardReview"></div>
     <div class="card" id="guardSummary"></div>
@@ -298,7 +325,7 @@
   </section>
 
   <section class="panel" id="assets">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>电子资产备忘</h2></div>
+    <div class="panel-head"><button class="back" data-go="inventory" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>电子资产备忘</h2></div>
     <div class="card">
       <h3>记一笔资产</h3>
       <label class="field">平台<input id="asPlatform" placeholder="微信 / 网盘 / 交易所…"/></label>
@@ -343,7 +370,7 @@
   </section>
 
   <section class="panel" id="med">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>医旅医院</h2></div>
+    <div class="panel-head"><button class="back" data-go="more" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>医旅医院</h2></div>
     <div class="card">
       <p class="muted">国内外医院筛选（信息中介，不做疗效承诺）。</p>
       <div class="chip-row" id="medRegionChips" role="group" aria-label="国家快捷筛选">
@@ -377,22 +404,22 @@
   </section>
 
   <section class="panel" id="medDetail">
-    <div class="panel-head"><button class="back" data-go="med">←</button><h2>医院详情</h2></div>
+    <div class="panel-head"><button class="back" data-go="med" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>医院详情</h2></div>
     <div id="medDetailBox"></div>
   </section>
 
   <section class="panel" id="member">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>会员中心</h2></div>
+    <div class="panel-head"><button class="back" data-go="home" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>会员中心</h2></div>
     <div id="memberBox"></div>
   </section>
 
   <section class="panel" id="travel">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>上门服务说明</h2></div>
+    <div class="panel-head"><button class="back" data-go="more" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>上门服务说明</h2></div>
     <div id="travelBox"></div>
   </section>
 
   <section class="panel" id="handover">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>交割手册</h2></div>
+    <div class="panel-head"><button class="back" data-go="export" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>交割手册</h2></div>
     <div class="card calm-note">
       <p class="muted">冷手册：给执行人的客观待办清单。可保存为单文件离线打开与转发；不含明文密码。区域加盟意向请走「执行人加盟」。</p>
     </div>
@@ -400,7 +427,7 @@
   </section>
 
   <section class="panel" id="heirs">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>受益人 · 紧急取用</h2></div>
+    <div class="panel-head"><button class="back" data-go="more" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>受益人 · 紧急取用</h2></div>
     <div class="card">
       <h3>受益人 / 继承人名册</h3>
       <p class="muted">可增删改。交割页能看到「给谁」；关系写清，便于执行人核对。</p>
@@ -438,7 +465,7 @@
   </section>
 
   <section class="panel" id="icu">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>急症前清册</h2></div>
+    <div class="panel-head"><button class="back" data-go="more" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>急症前清册</h2></div>
     <div class="card">
       <h3>进 ICU / 入院前一键写入</h3>
       <p class="muted">对标真实病友场景：先清相册与聊天，再写设备出厂与虚拟资产处置。写入后可打开冷静摘要带走打印。</p>
@@ -451,7 +478,7 @@
   </section>
 
   <section class="panel" id="authvideo">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>授权说明视频</h2></div>
+    <div class="panel-head"><button class="back" data-go="more" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>授权说明视频</h2></div>
     <div class="card" id="avUploadCard">
       <h3>善后前置门槛（对标案例逐帧要点）</h3>
       <p class="muted">王洋律师案例：启动处置前，用户须先提交一段说明视频。视频须同时覆盖下面三段，作为对我司执行的留证。</p>
@@ -476,7 +503,7 @@
   </section>
 
   <section class="panel" id="aftercare">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>协助办理</h2></div>
+    <div class="panel-head"><button class="back" data-go="more" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>协助办理</h2></div>
     <div class="card" id="acAuthGate"></div>
     <div class="card" id="aftercarePlaybook"></div>
     <div class="card">
@@ -525,12 +552,12 @@
   </section>
 
   <section class="panel" id="settings">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>设置总控</h2></div>
+    <div class="panel-head"><button class="back" data-go="more" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>设置总控</h2></div>
     <div id="settingsBox"></div>
   </section>
 
   <section class="panel" id="executor">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>执行人加盟</h2></div>
+    <div class="panel-head"><button class="back" data-go="more" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>执行人加盟</h2></div>
     <div class="card">
       <h3>区域执行 · 意向登记</h3>
       <p class="muted">本地想参与上门协助？留下意向即可，我们再人工审核培训与合规。交割待办请走「导出手册」入口。</p>
@@ -555,7 +582,7 @@
   </section>
 
   <section class="panel" id="about">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>隐私说明</h2></div>
+    <div class="panel-head"><button class="back" data-go="more" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>隐私说明</h2></div>
     <div id="aboutPrivacyBox"></div>
     <div class="card">
       <h3>操作时间线（只读）</h3>
@@ -568,7 +595,7 @@
     <span id="envBadge">环境检测中…</span>
   </footer>
   <section class="panel" id="appAbout">
-    <div class="panel-head"><button class="back" data-go="home">←</button><h2>关于与自检</h2></div>
+    <div class="panel-head"><button class="back" data-go="more" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>关于与自检</h2></div>
     <div class="card" id="appAboutBox">
       <h3>电子继承 App · E-Inherit</h3>
       <p class="muted">海南润邦电子有限公司 · einherit.cn</p>
@@ -593,15 +620,16 @@
   </form>
 </dialog>
 
-<nav class="tabbar">
-  <button class="active" data-go="home"><span>⌂</span>首页</button>
-  <button data-go="checkin"><span>◎</span>报备</button>
-  <button data-go="inventory"><span>单</span>清单</button>
-  <button data-go="handover"><span>冊</span>手册</button>
+<nav class="tabbar" aria-label="主导航">
+  <button class="active" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首页</span></button>
+  <button data-go="inventory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M7 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M8 12h8M8 16h5"/></svg><span>盘点</span></button>
+  <button data-go="disposal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></svg><span>处置</span></button>
+  <button data-go="checkin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 5-5"/></svg><span>报备</span></button>
+  <button data-go="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>更多</span></button>
 </nav>
 
 <div class="toast" id="toast"></div>
 <!-- 闲鱼验证版演示壳：只加载 app.js。round*.js 叠加层已冻结，完整版见 index-full.html -->
-<script src="app.js?v=20261208mvp3"></script>
+<script src="app.js?v=20261213slim4"></script>
 </body>
 </html>
